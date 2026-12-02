@@ -51,7 +51,7 @@ function Switch({
       aria-label={label}
       onClick={onChange}
       className={cn(
-        "relative h-5 w-9 shrink-0 rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+        "relative h-5 w-9 shrink-0 rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         checked ? "border-tone-sel-border bg-tone-done" : "border-border-strong bg-bg-sunken",
       )}
     >

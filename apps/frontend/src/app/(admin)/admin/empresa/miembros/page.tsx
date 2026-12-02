@@ -519,7 +519,7 @@ function MembersContent() {
                           }
                           disabled={busy}
                           onClick={() => void sendOne(m)}
-                          className="rounded-md p-1.5 text-primary hover:bg-hg-green-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-40"
+                          className="rounded-md p-1.5 text-primary hover:bg-hg-green-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:opacity-40"
                         >
                           {m.invite_status === "expired" ? (
                             <RefreshCw size={16} strokeWidth={1.75} />
@@ -535,7 +535,7 @@ function MembersContent() {
                           title="Descartar invitado"
                           disabled={busy}
                           onClick={() => setDiscardModal(m)}
-                          className="rounded-md p-1.5 text-fg-muted hover:bg-bg-sunken hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/40 disabled:opacity-40"
+                          className="rounded-md p-1.5 text-fg-muted hover:bg-bg-sunken hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:opacity-40"
                         >
                           <UserMinus size={16} strokeWidth={1.75} />
                         </button>
@@ -549,7 +549,7 @@ function MembersContent() {
                             setConfirmEmail("");
                             setDeleteModal(m);
                           }}
-                          className="rounded-md p-1.5 text-danger hover:bg-danger/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/40"
+                          className="rounded-md p-1.5 text-danger hover:bg-danger/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                         >
                           <Trash2 size={16} strokeWidth={1.75} />
                         </button>
@@ -586,7 +586,7 @@ function MembersContent() {
               id="org"
               value={form.org_id}
               onChange={(e) => setForm({ ...form, org_id: e.target.value })}
-              className="h-10 w-full rounded-md border border-border bg-bg-raised px-3 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40"
+              className="h-10 w-full rounded-md border border-border bg-bg-raised px-3 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
             >
               <option value="">Elegí una organización…</option>
               {orgs.map((o) => (
@@ -619,7 +619,7 @@ function MembersContent() {
               id="role"
               value={form.role}
               onChange={(e) => setForm({ ...form, role: e.target.value })}
-              className="h-10 w-full rounded-md border border-border bg-bg-raised px-3 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40"
+              className="h-10 w-full rounded-md border border-border bg-bg-raised px-3 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
             >
               <option value="collaborator">Colaborador</option>
               <option value="manager">Manager</option>

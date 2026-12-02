@@ -292,7 +292,7 @@ function UpcomingStep({ step }: { step: PathStep }) {
   return (
     <Link
       href={stepHref(step)}
-      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl border border-dashed border-border-strong px-4 py-3 transition-colors hover:bg-bg-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl border border-dashed border-border-strong px-4 py-3 transition-colors hover:bg-bg-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
     >
       <span className="min-w-0">
         <span className="line-clamp-1 block font-heading text-sm font-medium text-fg">{step.title}</span>
@@ -434,7 +434,7 @@ function RouteTimeline({ data, heroUnit }: { data: MyPath; heroUnit: LearningUni
                 aria-label="Próximos pasos"
                 tabIndex={0}
                 data-visible-steps={VISIBLE_UPCOMING}
-                className="max-h-[26rem] overflow-y-auto overscroll-contain pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+                className="max-h-[26rem] overflow-y-auto overscroll-contain pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
                 <ol className="flex flex-col">
                   {upcoming.map((s, i) => {

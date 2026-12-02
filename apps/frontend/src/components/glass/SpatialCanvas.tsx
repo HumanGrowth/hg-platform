@@ -32,7 +32,7 @@ function DockLink({ item, pathname }: { item: NavItem; pathname: string }) {
       aria-current={active ? "page" : undefined}
       data-tour-id={`nav-${item.href.slice(1)}`}
       className={cn(
-        "relative inline-flex h-[46px] w-[46px] items-center justify-center rounded-2xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+        "relative inline-flex h-[46px] w-[46px] items-center justify-center rounded-2xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         active ? "bg-hg-green-100/90 shadow-[inset_0_0_0_1px_rgba(74,122,84,0.35)]" : "glass-hover-bg",
       )}
     >
@@ -152,7 +152,7 @@ export function SpatialCanvas({ children }: { children: React.ReactNode }) {
                       role="menuitem"
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-3 rounded-xl px-3 py-2.5 font-sans text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+                        "flex items-center gap-3 rounded-xl px-3 py-2.5 font-sans text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
                         isAdminEntry
                           ? "bg-hg-amber/15 text-fg shadow-[inset_0_0_0_1px_rgba(232,160,48,0.45)]"
                           : active
@@ -188,7 +188,7 @@ export function SpatialCanvas({ children }: { children: React.ReactNode }) {
                 data-tour-id="nav-perfil"
                 onClick={() => setGroupOpen((v) => !v)}
                 className={cn(
-                  "relative inline-flex h-[46px] w-[46px] items-center justify-center rounded-2xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+                  "relative inline-flex h-[46px] w-[46px] items-center justify-center rounded-2xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
                   groupOpen || groupActive
                     ? "bg-hg-green-100/90 shadow-[inset_0_0_0_1px_rgba(74,122,84,0.35)]"
                     : "glass-hover-bg",

@@ -212,18 +212,18 @@ function EditorInner() {
             <div>
               <Label htmlFor="challenge">Desafío</Label>
               <textarea id="challenge" rows={3} value={f.challenge} onChange={(e) => set("challenge", e.target.value)}
-                className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40" />
+                className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2" />
             </div>
             <div>
               <Label htmlFor="solution">Solución</Label>
               <textarea id="solution" rows={3} value={f.solution} onChange={(e) => set("solution", e.target.value)}
-                className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40" />
+                className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2" />
             </div>
             <div>
               <Label htmlFor="metrics">Métricas (una por línea, formato «etiqueta: valor»)</Label>
               <textarea id="metrics" rows={3} value={f.metrics} onChange={(e) => set("metrics", e.target.value)}
                 placeholder={"Retención: +12%\nTiempo de ramp-up: -30%"}
-                className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-mono text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40" />
+                className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-mono text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2" />
             </div>
           </div>
         )}
@@ -238,7 +238,7 @@ function EditorInner() {
             <div>
               <Label htmlFor="abstract">Abstract</Label>
               <textarea id="abstract" rows={4} value={f.abstract} onChange={(e) => set("abstract", e.target.value)}
-                className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40" />
+                className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2" />
             </div>
             <label className="flex items-center gap-2 text-sm text-fg">
               <input type="checkbox" checked={f.gated_email_required}

@@ -134,7 +134,7 @@ export function DimensionCatalog({
           aria-selected={mode === "dimension"}
           onClick={() => setMode("dimension")}
           className={cn(
-            "rounded px-3 py-1.5 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+            "rounded px-3 py-1.5 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
             mode === "dimension" ? "bg-hg-green-100 text-primary" : "text-fg-muted hover:bg-bg-sunken",
           )}
         >
@@ -146,7 +146,7 @@ export function DimensionCatalog({
           aria-selected={mode === "skill"}
           onClick={() => setMode("skill")}
           className={cn(
-            "rounded px-3 py-1.5 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+            "rounded px-3 py-1.5 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
             mode === "skill" ? "bg-hg-green-100 text-primary" : "text-fg-muted hover:bg-bg-sunken",
           )}
         >
@@ -370,7 +370,7 @@ function DimensionSection({
                 onClick={() => setPicked(p)}
                 className={cn(
                   "flex shrink-0 items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left font-sans text-sm transition-colors",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
                   // hg-orange-700: el naranja de marca (#e8530a) no llega a 4.5:1 con texto blanco.
                   active
                     ? "border-hg-orange-700 bg-hg-orange-700 font-semibold text-white"

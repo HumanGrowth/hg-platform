@@ -172,7 +172,7 @@ export function CompanyStatusDialog({
                 rows={3}
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="glass-fill-strong w-full rounded-md border border-border bg-bg-raised px-4 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40"
+                className="glass-fill-strong w-full rounded-md border border-border bg-bg-raised px-4 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               />
               <p className="mt-1 text-xs text-fg-muted">
                 {confirm ? c.dialog.reasonRequired : c.dialog.reasonOptional}

@@ -9,24 +9,25 @@ import { useShouldAnimate } from "@/lib/motion/useShouldAnimate";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md font-sans font-semibold whitespace-nowrap " +
+  "inline-flex items-center justify-center gap-2 rounded-md font-heading font-semibold whitespace-nowrap " +
     "transition-[background-color,transform] duration-fast ease-state " +
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber focus-visible:ring-offset-2 focus-visible:ring-offset-bg " +
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 " +
     "disabled:pointer-events-none disabled:opacity-40 active:scale-[0.98]",
   {
     variants: {
       variant: {
         // Primary se mantiene sólido en todos los temas — contraste garantizado.
-        primary: "bg-primary text-white hover:bg-primary-hover active:bg-hg-green-700",
+        primary: "bg-primary text-on-primary hover:bg-primary-hover active:bg-hg-green-700",
         secondary:
           "glass-fill-strong glass-hover bg-transparent text-fg border border-border-strong hover:bg-bg-sunken active:bg-surface-sunken",
         ghost:
           "glass-fill-strong glass-hover bg-transparent text-fg hover:bg-bg-sunken active:bg-surface-sunken",
-        destructive: "bg-danger text-white hover:opacity-90 active:opacity-80",
+        destructive: "bg-danger-fill text-white hover:opacity-90 active:opacity-80",
       },
       size: {
-        sm: "h-8 px-3 text-sm",
-        md: "h-10 px-5 text-sm",
+        // 36px solo en escritorio (contextos densos); en móvil, objetivo táctil de 44px.
+        sm: "h-11 px-3 text-sm md:h-9",
+        md: "h-11 px-5 text-sm",
         lg: "h-12 px-6 text-base",
       },
     },

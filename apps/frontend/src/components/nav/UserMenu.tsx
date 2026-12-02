@@ -39,7 +39,7 @@ export function UserMenu({ adminMode = false }: { adminMode?: boolean }) {
         aria-haspopup="menu"
         aria-expanded={menuOpen}
         onClick={() => setMenuOpen((v) => !v)}
-        className="glass-fill-strong rounded-full glass-edge border shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+        className="glass-fill-strong rounded-full glass-edge border shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
       >
         <Avatar name={user?.full_name ?? "?"} size="md" />
       </button>

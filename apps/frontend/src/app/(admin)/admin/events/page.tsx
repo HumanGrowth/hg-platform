@@ -219,7 +219,7 @@ function AdminEventsContent() {
                 id="ev-type"
                 value={form.type}
                 onChange={(e) => set("type", e.target.value as CommunityEventType)}
-                className="h-10 w-full rounded-md border border-border bg-bg-raised px-3 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40"
+                className="h-10 w-full rounded-md border border-border bg-bg-raised px-3 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
                 {(Object.keys(TYPE_LABELS) as CommunityEventType[]).map((t) => (
                   <option key={t} value={t}>
@@ -245,7 +245,7 @@ function AdminEventsContent() {
               value={form.description ?? ""}
               onChange={(e) => set("description", e.target.value)}
               rows={2}
-              className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40"
+              className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
             />
           </div>
           <div>

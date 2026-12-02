@@ -72,7 +72,7 @@ export function UnitCardCompact({
   return (
     <Link
       href={unitCanonicalPath(unit)}
-      className="glass-surface-strong group flex items-center gap-4 rounded-lg border border-border bg-bg-raised p-4 transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+      className="glass-surface-strong group flex items-center gap-4 rounded-lg border border-border bg-bg-raised p-4 transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
     >
       {body}
     </Link>

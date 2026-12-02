@@ -109,7 +109,7 @@ export function AttachmentPicker({
                   setError(null);
                   onChange(files.filter((_, j) => j !== i));
                 }}
-                className="shrink-0 rounded p-1 text-fg-muted hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+                className="shrink-0 rounded p-1 text-fg-muted hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
                 <X size={14} strokeWidth={2} />
               </button>

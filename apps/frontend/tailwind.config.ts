@@ -76,6 +76,8 @@ const config: Config = {
           brand: "var(--surface-brand)",
         },
 
+        "overlay-scrim": "var(--overlay-scrim)",
+
         // Feedback (semantic pairs)
         // DEFAULT = texto · fill = relleno · bg = fondo tenue.
         // Son CSS vars: NO admiten modificador de opacidad (`bg-danger/10` sale inválido).

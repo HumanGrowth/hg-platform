@@ -25,7 +25,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
       className={cn(
         "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-border-strong",
         "transition-colors duration-fast ease-state motion-reduce:transition-none",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber/60 focus-visible:ring-offset-2",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         "disabled:cursor-not-allowed disabled:opacity-40",
         checked ? "border-primary bg-primary" : "bg-bg-raised",
         className,

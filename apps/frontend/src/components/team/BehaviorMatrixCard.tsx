@@ -287,7 +287,7 @@ function PillarFeedbackBox({
         maxLength={FEEDBACK_MAX_CHARS}
         rows={4}
         placeholder="Qué viste, qué sigue y cómo impulsarlo…"
-        className="w-full resize-y rounded-md border border-border bg-bg-raised p-3 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-hg-amber"
+        className="w-full resize-y rounded-md border border-border bg-bg-raised p-3 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
       />
       <div className="mt-2 flex items-center justify-between gap-3">
         <span className="text-xs text-fg-subtle">

@@ -195,7 +195,7 @@ export function OrgUsersTab({ org, onMutated }: { org: Org | null; onMutated: ()
                         setMenuAnchor(e.currentTarget);
                         setMenuFor(menuFor === u.id ? null : u.id);
                       }}
-                      className="rounded-md p-1 text-fg-muted hover:bg-bg-sunken hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+                      className="rounded-md p-1 text-fg-muted hover:bg-bg-sunken hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                     >
                       <MoreHorizontal size={18} strokeWidth={1.75} />
                     </button>

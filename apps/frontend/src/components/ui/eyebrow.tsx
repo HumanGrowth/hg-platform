@@ -13,8 +13,8 @@ export function Eyebrow({ className, accent = false, as: Comp = "p", ...props }:
   return (
     <Comp
       className={cn(
-        "font-sans text-micro font-semibold uppercase tracking-meta",
-        accent ? "text-hg-orange" : "text-fg-muted",
+        "font-heading text-micro font-semibold uppercase tracking-meta",
+        accent ? "text-accent" : "text-fg-muted",
         className,
       )}
       {...props}

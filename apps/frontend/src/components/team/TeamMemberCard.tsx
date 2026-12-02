@@ -76,7 +76,7 @@ export function TeamMemberCard({ member: m }: { member: TeamMember }) {
   return (
     <Link
       href={`/team/${m.id}` as NextRoute}
-      className="glass-surface-strong glass-hover group block rounded-xl border border-border bg-bg-raised p-5 transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+      className="glass-surface-strong glass-hover group block rounded-xl border border-border bg-bg-raised p-5 transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
     >
       <div className="flex items-start gap-4">
         <Avatar name={m.full_name} size="md" />

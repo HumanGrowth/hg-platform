@@ -26,7 +26,9 @@
    Las font-family vars (--font-*) las inyecta next/font en <html> (layout.tsx).
    =========================================================================== */
 
-:root {
+/* [data-theme="light"] también acá: permite un subárbol claro dentro de una página oscura. */
+:root,
+[data-theme="light"] {
   /* =========================================================================
      BRAND CORE — hex transcripto verbatim del Brand Book p.05
      ========================================================================= */
@@ -77,6 +79,7 @@
   /* Base sobre la que se tiñe el fondo de los badges de dimensión (8 %). */
   --dim-tint-base: var(--hg-white);
 
+  --overlay-scrim: rgba(42, 40, 38, 0.45);  /* fondo de modales */
   --mosaic-grout: #f7f3e8;    /* junta del mosaico */
 
   /* =========================================================================
@@ -224,6 +227,7 @@
   --border-subtle: rgba(250, 243, 232, 0.1);
 
   --focus-ring: #faf3e8;
+  --border-focus: var(--focus-ring);
   --shadow-focus: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--focus-ring);
   --shadow-dock: 0 12px 32px rgba(0, 0, 0, 0.35);
 
@@ -235,6 +239,7 @@
   --dim-paz-ink: #7f9bb8;
   --dim-estabilidad-ink: #e8a030;
   --dim-tint-base: var(--surface-sunken);
+  --overlay-scrim: rgba(0, 0, 0, 0.6);
 
   --color-success: #a8c4a0;
   --color-success-bg: rgba(74, 122, 84, 0.22);

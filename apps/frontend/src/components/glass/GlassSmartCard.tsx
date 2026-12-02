@@ -108,7 +108,7 @@ export function GlassSmartCard({
             // per stack" en glass.css).
             "glass-fill-strong-flat flex items-center gap-2 overflow-hidden rounded-full glass-edge border text-xs font-medium text-fg shadow-sm",
             "transition-[width,border-radius,padding] duration-300 ease-out",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber focus-visible:ring-offset-2",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
             expanded ? "w-[190px] justify-start rounded-2xl px-3 py-2.5" : "h-9 w-9 justify-center px-0 py-0",
           )}
         >
@@ -145,7 +145,7 @@ export function GlassSmartCard({
                         action.onSelect();
                         collapse();
                       }}
-                      className="flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left font-sans text-xs text-fg transition-colors hover:bg-hg-green-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+                      className="flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left font-sans text-xs text-fg transition-colors hover:bg-hg-green-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                     >
                       {action.icon ?? (
                         <ArrowRight size={14} strokeWidth={1.9} className="shrink-0 text-primary" aria-hidden />

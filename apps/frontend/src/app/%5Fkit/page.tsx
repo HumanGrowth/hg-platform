@@ -13,6 +13,8 @@ import { Display } from "@/components/ui/display";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Input, Label } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
+import { Select } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -33,24 +35,37 @@ const DIMENSIONS_META = [
   "dimension-p6",
 ] as const;
 
+/** Vitrina de los primitivos en claro y oscuro (el tema sale del `data-theme` del contenedor). */
 export default function KitPage() {
+  return (
+    <div>
+      {(["light", "dark"] as const).map((theme) => (
+        <div key={theme} data-theme={theme} className="bg-surface-page text-fg">
+          <Kit theme={theme} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Kit({ theme }: { theme: "light" | "dark" }) {
   const [open, setOpen] = React.useState(false);
+  const [on, setOn] = React.useState(true);
   const [chip, setChip] = React.useState("L2");
 
   return (
     <main className="mx-auto max-w-prose px-6 py-10">
       <BetaBanner />
       <Display variant="display-2" className="mt-8">
-        Design kit
+        Design kit · {theme === "light" ? "claro" : "oscuro"}
       </Display>
       <p className="mt-2 font-sans text-fg-muted">
-        Preview de primitives sobre tokens del DS (v1, pendiente DEC-03).
+        Primitivos sobre los tokens del design system v1.
       </p>
 
-      <Section title="Display + serif">
+      <Section title="Display">
         <Display variant="display-1">Crecé en serio</Display>
         <Display variant="display-3">Sección</Display>
-        <p className="font-serif text-2xl italic text-fg">Una nota editorial, con criterio.</p>
       </Section>
 
       <Section title="Buttons">
@@ -65,9 +80,16 @@ export default function KitPage() {
 
       <Section title="Inputs">
         <div className="w-full max-w-xs">
-          <Label htmlFor="k-email">Email</Label>
-          <Input id="k-email" type="email" placeholder="nombre@empresa.com" />
+          <Label htmlFor={`k-email-${theme}`}>Email</Label>
+          <Input id={`k-email-${theme}`} type="email" placeholder="nombre@empresa.com" />
         </div>
+        <div className="w-40">
+          <Select aria-label="Nivel">
+            <option>L1</option>
+            <option>L2</option>
+          </Select>
+        </div>
+        <Switch checked={on} onCheckedChange={setOn} aria-label="Recordatorios" />
       </Section>
 
       <Section title="Badges">
@@ -76,6 +98,7 @@ export default function KitPage() {
         <Badge variant="success">Activa</Badge>
         <Badge variant="warning">Pendiente</Badge>
         <Badge variant="danger">Vencida</Badge>
+        <Badge variant="info">Info</Badge>
         {DIMENSIONS_META.map((p, i) => (
           <Badge key={p} variant={p}>
             P{i + 1}
@@ -131,8 +154,8 @@ export default function KitPage() {
         >
           <div className="flex flex-col gap-4">
             <div>
-              <Label htmlFor="k-org">Nombre</Label>
-              <Input id="k-org" placeholder="Acme Corp" />
+              <Label htmlFor={`k-org-${theme}`}>Nombre</Label>
+              <Input id={`k-org-${theme}`} placeholder="Acme Corp" />
             </div>
             <div className="flex justify-end gap-3">
               <Button variant="secondary" onClick={() => setOpen(false)}>

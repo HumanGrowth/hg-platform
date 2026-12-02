@@ -14,12 +14,12 @@ export const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
       type={type ?? "button"}
       aria-pressed={active}
       className={cn(
-        "glass-fill-strong inline-flex items-center gap-1 rounded-md border px-3 py-2 font-sans text-xs font-semibold uppercase tracking-meta",
+        "inline-flex items-center gap-1 rounded-md border px-3 py-2 font-heading text-xs font-semibold uppercase tracking-meta",
         "transition-[background-color,border-color] duration-fast ease-state",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         active
-          ? "border-primary bg-hg-green-100 text-primary"
-          : "border-border text-fg-muted hover:bg-bg-sunken",
+          ? "border-hg-green bg-hg-green-100 text-hg-green-700 dark:border-tone-sel-border dark:bg-tone-sel-bg dark:text-link"
+          : "glass-fill-strong border-border text-fg-muted hover:bg-bg-sunken",
         className,
       )}
       {...props}

@@ -111,15 +111,15 @@ Separá con cuidado **relleno** y **texto**: hoy `success`/`warning` se usan par
 - [x] Comentario en `globals.css` que indique que la fuente es el design system v1 y la fecha.
 - [x] `docs/design-system/DS_v1_tokens.md` (o actualizar el delta existente en `docs/design-system/`) con la tabla final de tokens y el mapeo a clases.
 
-### DSV-02 · Componentes base (`components/ui/*`) — ⬜ TODO
-- [ ] **Button:** label en Poppins (`font-heading`) 600; anillo de foco del design system (`focus-visible:ring-2 ring-[color:var(--focus-ring)] ring-offset-2`); `primary` = `bg-primary text-on-primary`; `destructive` = `bg-danger-fill text-white`; tamaños según §6 decisión 2 (por defecto: `md` = 44 px, `lg` = 48 px, `sm` = 36 px solo para contextos de escritorio denso).
-- [ ] **Eyebrow:** Poppins 12/600, tracking `meta`, MAYÚSCULAS; `accent` → `text-accent` (no `text-hg-orange`).
-- [ ] **CardTitle** y título de **Dialog**: Poppins 600 (`font-heading`). Overlay del Dialog con token (crear `--overlay-scrim`: `rgba(42,40,38,.45)` claro / `rgba(0,0,0,.6)` oscuro) en vez del `rgba` suelto.
-- [ ] **Badge:** `earned` → `bg-hg-orange-700 text-white`; variantes `dimension-p1..p6` → fondo tenue de la dimensión + texto `dim-*-ink`, sin hex arbitrarios; `success`/`warning`/`info`/`danger` con los tokens de texto corregidos. Verificá ≥ 4.5:1 en claro y oscuro.
-- [ ] **Chip** seleccionado: `bg-hg-green-100 text-hg-green-700 border-hg-green` (claro) y su par oscuro.
-- [ ] **Progress:** relleno por defecto `bg-primary`.
-- [ ] **Switch, Tabs, Input, Select, Dialog close, info-tip:** mismo anillo de foco; reemplazar `ring-hg-amber` en todo `components/` y `app/`.
-- [ ] Actualizar `app/%5Fkit/page.tsx` para mostrar cada variante en claro y oscuro.
+### DSV-02 · Componentes base (`components/ui/*`) — ✅ DONE
+- [x] **Button:** label en Poppins (`font-heading`) 600; anillo de foco del design system (`focus-visible:ring-2 ring-[color:var(--focus-ring)] ring-offset-2`); `primary` = `bg-primary text-on-primary`; `destructive` = `bg-danger-fill text-white`; tamaños según §6 decisión 2 (por defecto: `md` = 44 px, `lg` = 48 px, `sm` = 36 px solo para contextos de escritorio denso).
+- [x] **Eyebrow:** Poppins 12/600, tracking `meta`, MAYÚSCULAS; `accent` → `text-accent` (no `text-hg-orange`).
+- [x] **CardTitle** y título de **Dialog**: Poppins 600 (`font-heading`). Overlay del Dialog con token (crear `--overlay-scrim`: `rgba(42,40,38,.45)` claro / `rgba(0,0,0,.6)` oscuro) en vez del `rgba` suelto.
+- [x] **Badge:** `earned` → `bg-hg-orange-700 text-white`; variantes `dimension-p1..p6` → fondo tenue de la dimensión + texto `dim-*-ink`, sin hex arbitrarios; `success`/`warning`/`info`/`danger` con los tokens de texto corregidos. Verificá ≥ 4.5:1 en claro y oscuro.
+- [x] **Chip** seleccionado: `bg-hg-green-100 text-hg-green-700 border-hg-green` (claro) y su par oscuro.
+- [x] **Progress:** relleno por defecto `bg-primary`.
+- [x] **Switch, Tabs, Input, Select, Dialog close, info-tip:** mismo anillo de foco; reemplazar `ring-hg-amber` en todo `components/` y `app/`.
+- [x] Actualizar `app/%5Fkit/page.tsx` para mostrar cada variante en claro y oscuro.
 
 ### DSV-03 · Dimensión como texto — ⬜ TODO
 - [ ] `lib/dimension-styles.ts`: `DimensionStyle.text` pasa a usar `dim-*-ink` (los rellenos `bg`/`border`/`glow` no cambian). Agregá `ink` si conviene separar.
@@ -194,7 +194,7 @@ Commits sugeridos: `refactor(DSV-01): tokens del design system v1` · `refactor(
 | TASK | Estado |
 |---|---|
 | DSV-01 Tokens | ✅ |
-| DSV-02 Componentes base | ⬜ |
+| DSV-02 Componentes base | ✅ |
 | DSV-03 Dimensión como texto | ⬜ |
 | DSV-04 Tipografía | ⬜ |
 | DSV-05 Contraste y color | ⬜ |

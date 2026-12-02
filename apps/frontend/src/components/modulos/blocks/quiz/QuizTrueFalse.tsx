@@ -42,7 +42,7 @@ export function QuizTrueFalse({
               aria-pressed={value === option}
               className={cn(
                 "rounded-md border px-4 py-6 text-center font-sans text-base font-semibold transition-colors",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber disabled:cursor-default",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:cursor-default",
                 state === "correct" && "border-success bg-success-bg text-success motion-safe:animate-star-glow",
                 // TASK polish-06: incorrecta en neutro, no rojo.
                 state === "wrong" && "border-border-strong bg-bg-sunken text-fg-muted",

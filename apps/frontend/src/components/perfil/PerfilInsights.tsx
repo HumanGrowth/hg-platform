@@ -115,7 +115,7 @@ export function StoryTimeline({ events }: { events: TimelineEvent[] }) {
         role="list"
         aria-label="Tu historia"
         tabIndex={0}
-        className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+        className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
       >
         {events.map((e, i) => {
           const Icon = KIND_ICON[e.kind];

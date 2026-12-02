@@ -235,7 +235,7 @@ function OrganizacionesContent() {
                       onChange={(e) =>
                         setQuotaEdit((q) => ({ ...q, [o.id]: e.target.value }))
                       }
-                      className="h-8 w-20 rounded-md border border-border bg-bg-raised px-2 font-mono text-sm text-fg tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+                      className="h-8 w-20 rounded-md border border-border bg-bg-raised px-2 font-mono text-sm text-fg tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                     />
                     {editing && (
                       <Button
@@ -414,7 +414,7 @@ function OrganizacionesContent() {
               id="org-country"
               value={form.country}
               onChange={(e) => setForm((f) => ({ ...f, country: e.target.value }))}
-              className="h-10 w-full rounded-md border border-border bg-bg-raised px-4 py-3 font-sans text-base text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40"
+              className="h-10 w-full rounded-md border border-border bg-bg-raised px-4 py-3 font-sans text-base text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
             >
               <option value="">Sin especificar</option>
               {COUNTRIES.map((c) => (

@@ -22,7 +22,7 @@ export function BetaBanner() {
         type="button"
         aria-label="Descartar aviso"
         onClick={() => setDismissed(true)}
-        className="rounded-sm p-0.5 transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning"
+        className="rounded-sm p-0.5 transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
       >
         <X size={14} strokeWidth={1.75} />
       </button>

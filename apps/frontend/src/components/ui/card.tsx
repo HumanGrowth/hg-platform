@@ -60,7 +60,7 @@ export const CardHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDiv
 );
 
 export const CardTitle = ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
-  <h3 className={cn("font-sans text-xl font-semibold text-fg", className)} {...props} />
+  <h3 className={cn("font-heading text-xl font-semibold text-fg", className)} {...props} />
 );
 
 export const CardDescription = ({
