@@ -64,7 +64,7 @@ describe("Fase 5 · un solo nivel de encabezado (metáfora del pilar sólo en el
     const { container } = render(<UnitStoriesPlayer unit={{ ...unit, blocks: blocks.slice(1) }} attempt={attempt} onClose={() => {}} />);
     expect(screen.getByText("PRIMERO")).toBeTruthy();
     expect(pillarMark(container)).not.toBeNull();
-    fireEvent.click(screen.getByLabelText("Siguiente bloque"));
+    fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
     expect(screen.getByText("SEGUNDO")).toBeTruthy();
     expect(pillarMark(container)).toBeNull();
   });
@@ -72,17 +72,17 @@ describe("Fase 5 · un solo nivel de encabezado (metáfora del pilar sólo en el
   it("player desktop: idem", () => {
     const { container } = render(<UnitBackToBackPlayer unit={{ ...unit, blocks: blocks.slice(1) }} attempt={attempt} onClose={() => {}} />);
     expect(pillarMark(container)).not.toBeNull();
-    fireEvent.click(screen.getByText(/Siguiente/));
+    fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
     expect(pillarMark(container)).toBeNull();
   });
 });
 
 describe("Fases 1-4 · chrome glass de los players", () => {
-  it("SegmentedProgress: mismo alto y lógica de activo en ambos players (track .glass-track, h-1.5)", () => {
+  it("SegmentedProgress: mismo alto y lógica de activo en ambos players (track .glass-track, 4 px)", () => {
     const { container } = render(<SegmentedProgress blocks={blocks} blockProgress={[done[0]]} currentIndex={1} />);
     const tracks = container.querySelectorAll(".glass-track");
     expect(tracks).toHaveLength(3);
-    tracks.forEach((t) => expect(t.className).toContain("h-1.5"));
+    tracks.forEach((t) => expect(t.className).toContain("h-1 "));
     const fills = [...tracks].map((t) => t.firstElementChild!.className);
     expect(fills[0]).toContain("w-full");
     expect(fills[1]).toContain("w-1/2");
@@ -120,11 +120,11 @@ describe("Fases 1-4 · chrome glass de los players", () => {
     expect(screen.getByText("Cerrar").className).toContain("glass-fill");
   });
 
-  it("apertura: fondo ambiental y contenido dentro de glass-surface-strong", () => {
+  it("apertura: escenario claro y pasos sobre vidrio", () => {
     const { container } = render(<UnitOpeningScreen unit={unit} onStart={() => {}} />);
-    expect((container.firstElementChild as HTMLElement).className).toContain("glass-ambient");
-    expect(container.querySelector(".glass-surface-strong")).not.toBeNull();
+    expect(container.querySelector<HTMLElement>("[data-stage]")?.dataset.theme).toBe("light");
+    expect(container.querySelector("section.glass-fill-strong")).not.toBeNull();
     expect(screen.getByRole("heading", { name: "Unidad" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Comenzar" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Empezar" })).toBeTruthy();
   });
 });

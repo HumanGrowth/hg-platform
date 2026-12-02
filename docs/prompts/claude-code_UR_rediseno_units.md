@@ -169,14 +169,16 @@ Hoy las units sin tags siguen por `TextBlockView` con DOM congelado por el test 
 
 > **Notas:** no existen popovers de citas: hoy los marcadores [n] se borran y así queda. Lo que faltaba (checks persistentes, nivel de evidencia y texto de la cita) se cubre solo para bloques sin tags.
 
-### TASK UR-04 · Chrome del player y apertura — ⬜ TODO
+### TASK UR-04 · Chrome del player y apertura — ✅ DONE
 
-- [ ] **Barra de progreso segmentada** arriba (un segmento por bloque, `N` variable, 4 px de alto, gap 4, radio 2; completado verde, actual verde parcial, pendiente `track`). Tappable solo hacia atrás (a segmentos completados), nunca hacia adelante. `role="progressbar"` o `img` con `aria-label="Paso X de N"`.
-- [ ] Botón cerrar como chip de vidrio 44 px (blur-chrome) arriba a la izquierda, eyebrow del tipo de bloque al centro.
-- [ ] Abajo: botón «Volver» (chip 44 px) + botón primario verde «Continuar» de 52 px, siempre visibles (los gestos quedan como aceleradores). En bloques que requieren acción (quiz, reflexión), el primario cambia de label según el estado («Enviar», «Continuar») y nunca auto-avanza.
-- [ ] **Apertura** (`UnitOpeningScreen`): pieza ancla del mosaico de la dimensión (96 px, radio 12, sombra cálida) + hexágono de 40 px; eyebrow «Dimensión · Nivel · Unidad N»; título Anton ~46 px con acento `==…==` si el título lo trae (Fase 2 agrega el campo; en Fase 1, sin acento); bajada body-lg; tarjeta de vidrio «En esta unidad» con duración estimada y la lista de pasos **derivada de los bloques reales** (label por `block_type`/plantilla, en grilla de 2 columnas, numerada). Botón primario «Empezar».
-- [ ] Mobile-first (390–430 px de ancho) y verificado en la columna de desktop con sidebar.
-- [ ] Tests: barra con N variable (3, 5, 9 bloques), navegación atrás permitida/adelante bloqueada, apertura con bloques en distinto orden.
+- [x] **Barra de progreso segmentada** arriba (un segmento por bloque, `N` variable, 4 px de alto, gap 4, radio 2; completado verde, actual verde parcial, pendiente `track`). Tappable solo hacia atrás (a segmentos completados), nunca hacia adelante. `role="progressbar"` o `img` con `aria-label="Paso X de N"`.
+- [x] Botón cerrar como chip de vidrio 44 px (blur-chrome) arriba a la izquierda, eyebrow del tipo de bloque al centro.
+- [x] Abajo: botón «Volver» (chip 44 px) + botón primario verde «Continuar» de 52 px, siempre visibles (los gestos quedan como aceleradores). En bloques que requieren acción (quiz, reflexión), el primario cambia de label según el estado («Enviar», «Continuar») y nunca auto-avanza.
+- [x] **Apertura** (`UnitOpeningScreen`): pieza ancla del mosaico de la dimensión (96 px, radio 12, sombra cálida) + hexágono de 40 px; eyebrow «Dimensión · Nivel · Unidad N»; título Anton ~46 px con acento `==…==` si el título lo trae (Fase 2 agrega el campo; en Fase 1, sin acento); bajada body-lg; tarjeta de vidrio «En esta unidad» con duración estimada y la lista de pasos **derivada de los bloques reales** (label por `block_type`/plantilla, en grilla de 2 columnas, numerada). Botón primario «Empezar».
+- [x] Mobile-first (390–430 px de ancho) y verificado en la columna de desktop con sidebar.
+- [x] Tests: barra con N variable (3, 5, 9 bloques), navegación atrás permitida/adelante bloqueada, apertura con bloques en distinto orden.
+
+> **Notas:** pieza del mosaico al azar por unit (hash del slug, estable entre servidor y cliente; decisión de Andy). Sin bajada de la unit: no hay campo con ese dato, solo se muestra la nota de «retomar» o «repasar». Los bloques opcionales con envío pendiente suman «Saltar». Quiz y reflexión van sobre vidrio solo si la unit ya tiene pantallas nuevas (algún bloque con tags, o el flag).
 
 ---
 
@@ -372,7 +374,7 @@ Si un test ya fallaba antes del cambio, decilo explícitamente; no lo arregles e
 | UR-01 UnitStage y registros | ✅ |
 | UR-02 Plantillas de texto | ✅ |
 | UR-03 Flag para units sin presentation | ✅ |
-| UR-04 Chrome del player y apertura | ⬜ |
+| UR-04 Chrome del player y apertura | ✅ |
 | UR-05 Backend de cierre y feedback | ⬜ |
 | UR-06 Cierre con Hugie y feedback | ⬜ |
 | UR-07 Admin | ⬜ |

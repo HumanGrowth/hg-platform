@@ -5,6 +5,7 @@ import { Check, Sparkles } from "lucide-react";
 import * as React from "react";
 
 import { BlockScreenLayout } from "@/components/modulos/blocks/BlockScreenLayout";
+import { useBlockAction } from "@/components/modulos/stage/block-action";
 import { AISoonBadge } from "@/components/shared/AISoonBadge";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -160,6 +161,13 @@ export function QuizBlockView({
     }
   }
 
+  // En el player el envío es el botón primario de abajo.
+  const hosted = useBlockAction(
+    results || alreadySubmitted
+      ? null
+      : { label: submitting ? "Enviando…" : "Enviar", disabled: !allAnswered || submitting, run: () => void submit() },
+  );
+
   if (alreadySubmitted) {
     return (
       <BlockScreenLayout dimensionCode={dimensionCode}>
@@ -264,7 +272,7 @@ export function QuizBlockView({
         );
       })}
 
-      {!results && (
+      {!results && !hosted && (
         <Button onClick={() => void submit()} disabled={!allAnswered || submitting} className="self-start">
           {submitting ? "Enviando…" : "Enviar respuestas"}
         </Button>

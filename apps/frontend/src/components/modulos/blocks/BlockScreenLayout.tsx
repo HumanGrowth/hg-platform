@@ -4,7 +4,8 @@ import * as React from "react";
 
 import { DimensionMetaphor } from "@/components/modulos/DimensionMetaphor";
 import { usePillarMark } from "@/components/modulos/blocks/pillar-mark-context";
-import { UnitStage } from "@/components/modulos/stage/UnitStage";
+import { GLASS_SURFACE } from "@/components/modulos/stage/surface";
+import { UnitStage, useInStage } from "@/components/modulos/stage/UnitStage";
 import { TemplateFrameContext } from "@/components/modulos/templates/frame-context";
 import type { ResolvedPresentation } from "@/components/modulos/templates/style";
 import { QuoteMark } from "@/components/ui/brand";
@@ -34,11 +35,22 @@ export function BlockScreenLayout({
   presentation?: ResolvedPresentation;
 }) {
   const showPillarMark = usePillarMark();
+  const inStage = useInStage();
   if (presentation) {
     return (
       <SocialFrame presentation={presentation} dimensionCode={dimensionCode} className={className}>
         {children}
       </SocialFrame>
+    );
+  }
+  // Quiz y reflexión dentro del escenario del player: registro `vidrio`.
+  if (inStage) {
+    return (
+      <div className="flex h-full w-full flex-col overflow-y-auto">
+        <div className="mx-auto my-auto w-full max-w-xl px-4 py-6">
+          <div className={cn(GLASS_SURFACE, "flex flex-col gap-6 p-5 sm:p-8", className)}>{children}</div>
+        </div>
+      </div>
     );
   }
   const style = dimensionStyle(dimensionCode);

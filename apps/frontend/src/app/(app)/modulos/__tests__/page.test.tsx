@@ -108,7 +108,7 @@ describe("ModulosPage (launcher)", () => {
     render(<ModulosPage />);
 
     // La apertura del módulo llega sola; el attempt no se toca.
-    await screen.findByText("Comenzar");
+    await screen.findByText("Empezar");
     expect(getAttempt).toHaveBeenCalledWith(unit.slug);
     expect(startAttempt).not.toHaveBeenCalled();
   });

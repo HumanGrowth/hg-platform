@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 
 import { AmbientBackdrop } from "@/components/marketing/fx/AmbientBackdrop";
@@ -8,6 +10,7 @@ import type { StageBoost, StageTheme } from "./registers";
 
 /** ¿Ya hay un escenario arriba? Evita dibujar dos fondos (player + bloque). */
 const InStageContext = React.createContext(false);
+export const useInStage = () => React.useContext(InStageContext);
 
 /**
  * Escenario común de las pantallas de una unit: fondo `surface-page` del tema +

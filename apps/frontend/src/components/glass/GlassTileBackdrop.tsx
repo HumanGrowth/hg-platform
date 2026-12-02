@@ -2,20 +2,7 @@
 
 import * as React from "react";
 
-/**
- * Biblioteca de tiles del artifact glass — copiada a public/brand/tiles/
- * desde HG/Artifacts/Renovación glassmorphic HG/assets/tiles/.
- */
-const TILE_FILES = [
-  "tile_A1.svg",
-  "tile_B2.svg",
-  "tile_C3.svg",
-  "tile_D4.svg",
-  "tile_E1.svg",
-  "tile_F2.svg",
-  "tile_G3.svg",
-  "tile_H4.svg",
-];
+import { TILE_FILES } from "@/lib/brand-tiles";
 
 const TILE_COUNT = 5;
 

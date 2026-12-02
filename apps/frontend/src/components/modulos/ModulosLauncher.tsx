@@ -100,7 +100,7 @@ export function ModulosLauncher() {
   }
 
   // `resumeScreen`: al entrar por Módulos siempre se ve primero la apertura del
-  // módulo (Comenzar / Continuar / Repasar). Los deep links a un módulo puntual
+  // módulo (Empezar / Continuar / Repasar). Los deep links a un módulo puntual
   // siguen entrando directo al player si ya tenían progreso.
   return <ModuloDetailView slug={slug} resumeScreen />;
 }

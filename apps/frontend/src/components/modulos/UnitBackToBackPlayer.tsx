@@ -1,15 +1,18 @@
 "use client";
 
-import { Check, ChevronLeft, ChevronRight, Maximize2, Minimize2 } from "lucide-react";
+import { Check, Maximize2, Minimize2 } from "lucide-react";
 import * as React from "react";
 
 import { BlockRenderer } from "@/components/modulos/BlockRenderer";
 import { isPillarMarkBlock } from "@/components/modulos/blocks/pillar-mark-context";
 import { BlockTransition } from "@/components/modulos/BlockTransition";
-import { SegmentedProgress } from "@/components/modulos/SegmentedProgress";
+import { CHIP, PlayerFooter, PlayerHeader } from "@/components/modulos/PlayerChrome";
+import { BlockActionProvider, type BlockAction } from "@/components/modulos/stage/block-action";
+import { blockLabel } from "@/components/modulos/stage/block-labels";
+import { blockStage } from "@/components/modulos/stage/block-stage";
+import { UnitStage } from "@/components/modulos/stage/UnitStage";
 import { UnitCompletionCard } from "@/components/modulos/UnitCompletionCard";
 import { AISoonBadge } from "@/components/shared/AISoonBadge";
-import { Button } from "@/components/ui/button";
 import { apiCompleteBlock, apiSubmitQuiz, apiSubmitReflection } from "@/lib/api";
 import type {
   BlockProgressOut,
@@ -18,18 +21,6 @@ import type {
   QuizSubmitPayload,
 } from "@/lib/types";
 import { cn } from "@/lib/utils";
-
-const BLOCK_TYPE_LABEL: Record<string, string> = {
-  video_intro: "Video",
-  video_teaching: "Video",
-  video_closing: "Video",
-  text_context: "Contexto",
-  text_evidence: "Evidencia",
-  text_solution: "Solución",
-  text_reflection: "Práctica",
-  quiz_recall: "Quiz",
-  reflection_write: "Reflexión",
-};
 
 export interface UnitBackToBackPlayerProps {
   unit: LearningUnitDetail;
@@ -43,6 +34,7 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
   const [blockProgress, setBlockProgress] = React.useState<BlockProgressOut[]>(attempt.block_progress);
   const [focusMode, setFocusMode] = React.useState(false);
   const [showCompletion, setShowCompletion] = React.useState(false);
+  const [action, setAction] = React.useState<BlockAction | null>(null);
   const [quizStats, setQuizStats] = React.useState({ correct: 0, total: 0 });
 
   const currentBlock = unit.blocks[currentIndex];
@@ -140,10 +132,39 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
     );
   }
 
+  const stage = blockStage(unit, currentBlock);
+  const blockEl = (
+    <BlockTransition
+      blockKey={currentBlock.id}
+      tone={unit.narrative_tone}
+      className="h-full w-full"
+    >
+      <BlockActionProvider value={setAction}>
+      <BlockRenderer
+        block={currentBlock}
+        dimensionCode={unit.dimension_code}
+        narrativeTone={unit.narrative_tone}
+        showPillarMark={isPillarMarkBlock(unit.blocks, currentIndex)}
+        isCompleted={isCurrentCompleted}
+        onCompleteBlock={onCompleteBlock}
+        onSubmitQuiz={onSubmitQuiz}
+        onSubmitReflection={onSubmitReflection}
+        onAdvance={goNext}
+      />
+      </BlockActionProvider>
+    </BlockTransition>
+  );
+
   return (
-    <div className={cn(focusMode ? "glass-ambient fixed inset-0 z-50 flex flex-col p-8" : "flex h-full flex-col gap-4")}>
+    <div className={cn(focusMode ? "glass-ambient fixed inset-0 z-50 flex flex-col gap-4 p-8" : "flex h-full flex-col gap-4")}>
       {!focusMode && (
-        <SegmentedProgress blocks={unit.blocks} blockProgress={blockProgress} currentIndex={currentIndex} />
+        <PlayerHeader
+          unit={unit}
+          blockProgress={blockProgress}
+          currentIndex={currentIndex}
+          onJumpBack={setCurrentIndex}
+          onClose={onClose}
+        />
       )}
 
       <div className={cn("grid min-h-0 gap-6", focusMode ? "flex-1 grid-cols-1 place-items-center" : "flex-1 grid-cols-[1fr_280px]")}>
@@ -160,27 +181,17 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
                 "mx-auto aspect-[9/16] h-[85vh] max-h-full self-start overflow-hidden bg-black"
               : // TASK 3: sin card/borde — el BlockScreenLayout (h-full + overflow-y-auto)
                 // scrollea el texto largo adentro; el botón "Siguiente" no se mueve.
-                "h-full overflow-hidden rounded-lg",
+                "h-full overflow-hidden rounded-glass",
             !isVideoBlock && focusMode && "w-full max-w-2xl",
           )}
         >
-          <BlockTransition
-            blockKey={currentBlock.id}
-            tone={unit.narrative_tone}
-            className="h-full w-full"
-          >
-            <BlockRenderer
-              block={currentBlock}
-              dimensionCode={unit.dimension_code}
-              narrativeTone={unit.narrative_tone}
-              showPillarMark={isPillarMarkBlock(unit.blocks, currentIndex)}
-              isCompleted={isCurrentCompleted}
-              onCompleteBlock={onCompleteBlock}
-              onSubmitQuiz={onSubmitQuiz}
-              onSubmitReflection={onSubmitReflection}
-              onAdvance={goNext}
-            />
-          </BlockTransition>
+          {stage && !isVideoBlock ? (
+            <UnitStage theme={stage.theme} boost={stage.boost} dimensionCode={unit.dimension_code}>
+              {blockEl}
+            </UnitStage>
+          ) : (
+            blockEl
+          )}
         </div>
 
         {!focusMode && (
@@ -216,7 +227,7 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
                       )}
                     />
                   )}
-                  {BLOCK_TYPE_LABEL[b.block_type] ?? b.block_type}
+                  {blockLabel(b)}
                 </button>
               );
             })}
@@ -230,37 +241,33 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
         )}
       </div>
 
-      <div className="flex items-center justify-between">
-        <Button variant="secondary" onClick={goPrev} disabled={currentIndex === 0}>
-          <ChevronLeft size={18} strokeWidth={1.75} /> Anterior
-        </Button>
-        <div className="flex items-center gap-2">
+      <PlayerFooter
+        action={action}
+        required={currentBlock.required}
+        canAdvance={canAdvance}
+        isFirst={currentIndex === 0}
+        onPrev={goPrev}
+        onNext={goNext}
+        className="mx-auto w-full max-w-2xl"
+      >
+        <button
+          type="button"
+          onClick={() => setFocusMode((v) => !v)}
+          aria-label={focusMode ? "Salir de modo foco" : "Modo foco"}
+          className={CHIP}
+        >
+          {focusMode ? <Minimize2 size={18} strokeWidth={1.8} /> : <Maximize2 size={18} strokeWidth={1.8} />}
+        </button>
+        {focusMode && (
           <button
             type="button"
-            onClick={() => setFocusMode((v) => !v)}
-            aria-label={focusMode ? "Salir de modo foco" : "Modo foco"}
-            className="glass-fill glass-edge flex h-9 w-9 items-center justify-center rounded-full border text-fg"
+            onClick={onClose}
+            className="glass-fill glass-edge h-11 rounded-full border px-4 font-sans text-sm font-semibold text-fg"
           >
-            {focusMode ? (
-              <Minimize2 size={18} strokeWidth={1.75} />
-            ) : (
-              <Maximize2 size={18} strokeWidth={1.75} />
-            )}
+            Cerrar
           </button>
-          {focusMode && (
-            <button
-              type="button"
-              onClick={onClose}
-              className="glass-fill glass-edge rounded-full border px-4 py-2 font-sans text-sm font-semibold text-fg"
-            >
-              Cerrar
-            </button>
-          )}
-        </div>
-        <Button onClick={goNext} disabled={!canAdvance}>
-          Siguiente <ChevronRight size={18} strokeWidth={1.75} />
-        </Button>
-      </div>
+        )}
+      </PlayerFooter>
     </div>
   );
 }

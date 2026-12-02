@@ -18,8 +18,7 @@ export interface TemplateProps {
   p: ResolvedPresentation;
 }
 
-/** Superficie del registro `vidrio`: lo que se toca, se elige o se escribe. */
-export const GLASS_SURFACE = "rounded-glass border glass-fill-strong glass-edge shadow-glass";
+export { GLASS_SURFACE } from "@/components/modulos/stage/surface";
 
 /** Eyebrow del DS: los dos puntos de marca (verde + ámbar) + label. */
 export function TemplateEyebrow({ label }: { label: string }) {
