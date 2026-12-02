@@ -605,6 +605,38 @@
 @media (hover: none) { .fx-cursor-glow { display: none; } }
 [data-theme="dark"] .fx-blob { opacity: 0.28; }
 
+/* Fondo vivo dentro de una unit (UnitStage): mismo efecto, a escala del escenario
+   (el marco es el contenedor de tamaño) y con deriva lenta en vez de parallax. */
+.fx-stage { container-type: size; }
+.fx-stage .fx-blob {
+  filter: blur(48px);
+  opacity: 0.35;
+  transform: none;
+  animation: fx-drift 22s ease-in-out infinite;
+}
+[data-theme="dark"] > .fx-stage .fx-blob { opacity: 0.24; }
+.fx-stage .fx-blob-a {
+  width: clamp(240px, 74cqmin, 520px); height: clamp(240px, 74cqmin, 520px); left: -18%; top: 2%;
+  background: color-mix(in srgb, var(--fx-hue, var(--hg-green)) 40%, transparent);
+}
+.fx-stage[data-strong] .fx-blob-a { background: color-mix(in srgb, var(--fx-hue, var(--hg-green)) 55%, transparent); }
+.fx-stage .fx-blob-b {
+  width: clamp(240px, 66cqmin, 480px); height: clamp(240px, 66cqmin, 480px); right: -16%; top: 34%;
+  animation-duration: 26s; animation-delay: -9s;
+}
+.fx-stage .fx-blob-c {
+  width: clamp(240px, 60cqmin, 440px); height: clamp(240px, 60cqmin, 440px); left: 24%; top: 74%;
+  animation-duration: 18s; animation-delay: -5s;
+}
+.fx-stage[data-paused="true"] .fx-blob { animation-play-state: paused; }
+@keyframes fx-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(15px, -10px, 0); }
+  66% { transform: translate3d(-10px, 15px, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .fx-stage .fx-blob { animation: none; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .fx-stage { display: none; } }
+
 /* Flotación suave (mockups, orbes) */
 @keyframes fx-float {
   0%, 100% { transform: translateY(0); }

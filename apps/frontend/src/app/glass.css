@@ -368,3 +368,20 @@
   outline-offset: 2px;
   box-shadow: var(--glass-shadow), 0 0 0 4px var(--glass-focus-halo);
 }
+
+/* ---------------------------------------------------------------------------
+   Escenario de las units (UnitStage, UR-01). El texto va «al aire» sobre los blobs
+   de AmbientBackdrop, que le restan contraste: acá el texto chico es un paso más
+   oscuro que en el resto de la app para cumplir AA en el peor blob de las 6
+   dimensiones (medido en stage/__tests__/stage-contrast.test.ts). En oscuro el
+   acento es ámbar, no naranja.
+   --------------------------------------------------------------------------- */
+.unit-stage[data-theme="light"] {
+  --text-body: #555a4c;
+  --fg-muted: var(--text-body);
+  --text-link: #375b3f;
+  --text-accent: #993506;
+}
+.unit-stage[data-theme="dark"] {
+  --text-accent: var(--hg-amber);
+}

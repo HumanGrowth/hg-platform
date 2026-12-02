@@ -26,6 +26,13 @@ export type QuoteMarkTone = "orange" | "amber" | "green" | "gold";
 export type PencilTone = "sage" | "green" | "orange" | "amber" | "gold";
 
 // ─────────────────────────── tone → fondo/tinta ───────────────────────────
+//
+// UR-01: `tone` ya no elige un fondo plano, elige tema y luz del escenario
+// (`stage/registers.ts` · `stageFor`). El contrato del backend no cambia:
+//   cream     → claro
+//   charcoal  → oscuro (registro pausa)
+//   green     → oscuro, con el blob A en verde de marca reforzado
+//   dimension → claro, con el blob A de la dimensión reforzado
 
 export interface ToneClasses {
   bg: string;
