@@ -49,7 +49,7 @@ export function QuizOrdering({
                   : "border-border-strong bg-bg-sunken"),
             )}
           >
-            <span className="font-mono text-xs text-fg-muted">{index + 1}</span>
+            <span className="font-sans tabular-nums text-xs text-fg-muted">{index + 1}</span>
             <span className="flex-1">{textById.get(id)}</span>
             <div className="flex gap-1">
               <button

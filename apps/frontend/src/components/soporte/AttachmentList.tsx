@@ -55,7 +55,7 @@ export function AttachmentList({
               type="button"
               onClick={() => void open(a)}
               disabled={busy === a.id}
-              className="flex items-center gap-2 rounded-md border border-border bg-bg-raised px-3 py-1.5 text-sm text-fg hover:bg-bg-sunken disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+              className="flex items-center gap-2 rounded-md border border-border bg-bg-raised px-3 py-1.5 text-sm text-fg hover:bg-bg-sunken disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
             >
               {a.content_type.startsWith("image/") ? (
                 <ImageIcon size={14} strokeWidth={1.75} />

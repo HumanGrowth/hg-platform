@@ -68,9 +68,9 @@ function AdminNavLink({
       href={href as Route}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex items-center gap-2 rounded-xl px-3 py-2 font-sans text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+        "flex items-center gap-2 rounded-xl px-3 py-2 font-sans text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         active
-          ? "bg-hg-green-100/90 text-primary shadow-[inset_0_0_0_1px_rgba(74,122,84,0.35)]"
+          ? "bg-hg-green-100/90 text-hg-green-700 shadow-selected"
           : "glass-hover-bg text-fg",
       )}
     >
@@ -153,7 +153,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       type="button"
                       onClick={() => setSuperOpen((v) => !v)}
                       aria-expanded={superOpen}
-                      className="glass-hover-bg flex w-full items-center justify-between rounded-xl px-3 py-2 font-sans text-xs font-semibold uppercase tracking-meta text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+                      className="glass-hover-bg flex w-full items-center justify-between rounded-xl px-3 py-2 font-sans text-xs font-semibold uppercase tracking-meta text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                     >
                       Superadmin
                       <ChevronDown
@@ -193,7 +193,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   eventos de puntero para no bloquear lo que hay debajo. */}
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-bg/40 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
+                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-bg-veil backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
               />
               {/* Chip de usuario: se mantiene en modo admin (tema, perfil, logout). */}
               <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-end px-3 py-2 md:px-4">

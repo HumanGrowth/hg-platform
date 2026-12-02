@@ -81,7 +81,7 @@ export function PerspectiveDetailContent({ post }: { post: Perspective }) {
                   <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                     {post.business_case.metrics.map((m, i) => (
                       <div key={i} className="glass-surface-strong p-4 text-center">
-                        <div className="font-mono text-2xl font-semibold text-primary">{m.value}</div>
+                        <div className="font-sans tabular-nums text-2xl font-semibold text-link">{m.value}</div>
                         <div className="mt-1 text-xs text-fg-muted">{m.label}</div>
                       </div>
                     ))}
@@ -104,7 +104,7 @@ export function PerspectiveDetailContent({ post }: { post: Perspective }) {
                     href={post.whitepaper.pdf_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="fx-cta fx-cta-shine group relative inline-flex w-fit items-center gap-2 overflow-hidden rounded-xl bg-primary px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_30px_-10px_rgba(74,122,84,0.8)] hover:bg-primary-hover"
+                    className="fx-cta fx-cta-shine group relative inline-flex w-fit items-center gap-2 overflow-hidden rounded-xl bg-primary px-6 py-3.5 text-[15px] font-semibold text-white shadow-cta hover:bg-primary-hover"
                   >
                     <span className="relative z-10">
                       <Tr k="perspectivesUi.downloadPdf" />
@@ -123,7 +123,7 @@ export function PerspectiveDetailContent({ post }: { post: Perspective }) {
 
           {post.body_markdown && (
             <Reveal delay={0.3}>
-              <div className="mt-10 text-[17px] leading-[1.7] text-fg-muted [&_a]:text-primary [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-border-strong [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:mb-3 [&_h2]:mt-8 [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-fg [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-fg [&_li]:ml-5 [&_li]:list-disc [&_p]:my-4">
+              <div className="mt-10 text-[17px] leading-[1.7] text-fg-muted [&_a]:text-link [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-border-strong [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:mb-3 [&_h2]:mt-8 [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-fg [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-fg [&_li]:ml-5 [&_li]:list-disc [&_p]:my-4">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.body_markdown}</ReactMarkdown>
               </div>
             </Reveal>

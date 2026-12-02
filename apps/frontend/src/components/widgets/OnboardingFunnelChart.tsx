@@ -3,17 +3,19 @@
 import * as React from "react";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+import { BRAND, CHART } from "@/lib/brand-colors";
 import type { OnboardingFunnel } from "@/lib/types";
 import { usePrefersReducedMotion } from "@/lib/widget-utils";
 
 import { WidgetSrTable } from "./WidgetSrTable";
 
+// Excepción a los 12 px mínimos: los ejes usan 10 px para que entren las etiquetas.
 const STAGES: { key: keyof OnboardingFunnel; label: string; fill: string }[] = [
-  { key: "invited", label: "Invitados", fill: "#2C3E50" },
-  { key: "accepted", label: "Aceptados", fill: "#4A7A54" },
-  { key: "first_login", label: "Primer login", fill: "#5E8A66" },
-  { key: "first_course", label: "Primer curso", fill: "#C8A76E" },
-  { key: "first_completion", label: "Primera completion", fill: "#E8530A" },
+  { key: "invited", label: "Invitados", fill: BRAND.slate },
+  { key: "accepted", label: "Aceptados", fill: BRAND.green },
+  { key: "first_login", label: "Primer login", fill: CHART.greenMid },
+  { key: "first_course", label: "Primer curso", fill: BRAND.gold },
+  { key: "first_completion", label: "Primera completion", fill: BRAND.orange },
 ];
 
 interface TooltipProps {
@@ -60,9 +62,9 @@ export function OnboardingFunnelChart({ funnel }: { funnel: OnboardingFunnel }) 
               type="category"
               dataKey="label"
               width={100}
-              tick={{ fontSize: 10, fill: "var(--fg-muted)" }}
+              tick={{ fontSize: 10, fill: "var(--text-body)" }}
             />
-            <Tooltip content={<StageTooltip />} cursor={{ fill: "var(--bg-sunken)" }} />
+            <Tooltip content={<StageTooltip />} cursor={{ fill: "var(--surface-sunken)" }} />
             <Bar dataKey="value" radius={[0, 3, 3, 0]} isAnimationActive={!reduced}>
               {rows.map((r) => (
                 <Cell key={r.label} fill={r.fill} />

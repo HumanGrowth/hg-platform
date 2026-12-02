@@ -81,7 +81,7 @@ export default function PrivacySettingsPage() {
             checked={manager}
             disabled={saving}
             onChange={(e) => save(e.target.checked, hr)}
-            className="mt-1 h-5 w-5 shrink-0 rounded border-hg-line"
+            className="mt-1 h-5 w-5 shrink-0 rounded border-border"
           />
         </label>
         <label className="flex cursor-pointer items-start justify-between gap-4 p-5">
@@ -97,7 +97,7 @@ export default function PrivacySettingsPage() {
             checked={hr}
             disabled={saving}
             onChange={(e) => save(manager, e.target.checked)}
-            className="mt-1 h-5 w-5 shrink-0 rounded border-hg-line"
+            className="mt-1 h-5 w-5 shrink-0 rounded border-border"
           />
         </label>
       </Card>
@@ -110,7 +110,7 @@ export default function PrivacySettingsPage() {
         </div>
       ) : null}
 
-      <p className="mt-8 border-t border-hg-line pt-4 text-xs text-fg-muted">
+      <p className="mt-8 border-t border-border pt-4 text-xs text-fg-muted">
         Este consentimiento se rige por la Ley N.° 8968 de Costa Rica. Revocarlo no afecta tu acceso
         a HumanGrowth.
       </p>

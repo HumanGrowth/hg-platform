@@ -16,7 +16,7 @@ export function FilterChip({
       aria-pressed={active}
       className={cn(
         "rounded-full px-4 py-2 text-[13px] font-semibold transition-all duration-300 active:scale-95",
-        active ? "scale-105 bg-fg text-bg shadow-lg" : "glass-fill-strong text-fg hover:-translate-y-0.5 hover:text-primary",
+        active ? "scale-105 bg-fg text-bg shadow-lg" : "glass-fill-strong text-fg hover:-translate-y-0.5 hover:text-link",
         className,
       )}
       {...props}

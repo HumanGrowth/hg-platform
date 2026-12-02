@@ -69,7 +69,7 @@ export function SaveTipButton({
         )}
       >
         <Check size={16} strokeWidth={2} /> Guardado ·{" "}
-        <Link href={"/plan-accion" as Route} className="underline hover:text-primary">
+        <Link href={"/plan-accion" as Route} className="underline hover:text-link">
           Ver en Plan de Acción
         </Link>
       </span>
@@ -87,7 +87,7 @@ export function SaveTipButton({
         className={cn(
           tone === "onDark"
             ? "inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/15 px-3 py-1.5 font-sans text-sm font-medium text-hg-cream hover:bg-white/25"
-            : "inline-flex items-center gap-1.5 rounded-full border border-border bg-bg-raised px-3 py-1.5 font-sans text-sm font-medium text-fg hover:border-primary hover:text-primary",
+            : "inline-flex items-center gap-1.5 rounded-full border border-border bg-bg-raised px-3 py-1.5 font-sans text-sm font-medium text-fg hover:border-primary hover:text-link",
           className,
         )}
       >
@@ -102,7 +102,7 @@ export function SaveTipButton({
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={5}
-            className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40"
+            className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
           />
           <div className="flex justify-end gap-3">
             <Button variant="secondary" onClick={() => setOpen(false)}>

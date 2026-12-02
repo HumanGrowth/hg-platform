@@ -16,8 +16,8 @@ import { cn } from "@/lib/utils";
 /** Textura de cuaderno: renglones tenues sobre un papel cálido (Sprint UI T8). */
 const NOTEBOOK_TEXTURE: React.CSSProperties = {
   backgroundImage:
-    "repeating-linear-gradient(to bottom, transparent, transparent 27px, color-mix(in srgb, var(--fg) 8%, transparent) 27px, color-mix(in srgb, var(--fg) 8%, transparent) 28px)",
-  backgroundColor: "color-mix(in srgb, var(--hg-amber) 4%, var(--bg))",
+    "repeating-linear-gradient(to bottom, transparent, transparent 27px, color-mix(in srgb, var(--text-strong) 8%, transparent) 27px, color-mix(in srgb, var(--text-strong) 8%, transparent) 28px)",
+  backgroundColor: "color-mix(in srgb, var(--hg-amber) 4%, var(--surface-page))",
 };
 
 export function ReflectionBlockView({
@@ -72,7 +72,7 @@ export function ReflectionBlockView({
         <button
           type="button"
           onClick={finish}
-          style={{ "--glow-color": "color-mix(in srgb, var(--color-success) 55%, transparent)" } as React.CSSProperties}
+          style={{ "--glow-color": "color-mix(in srgb, var(--color-success-fill) 55%, transparent)" } as React.CSSProperties}
           className={cn(
             "flex items-center gap-2 self-start rounded-md border-2 border-success px-4 py-2 font-heading text-sm font-bold uppercase tracking-wide text-success transition-colors hover:bg-success-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success",
             finishing && shouldAnimate && "animate-star-glow",

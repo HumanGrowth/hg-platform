@@ -30,7 +30,7 @@ export function HugieTeaser() {
           </Reveal>
           <WordReveal text={c.title} as="h2" className="display mb-4 m-0 text-[36px] leading-[0.98] text-fg sm:text-5xl" />
           <Reveal delay={0.15}>
-            <p className="mb-6 font-heading text-xl font-semibold text-primary">{c.tagline}</p>
+            <p className="mb-6 font-heading text-xl font-semibold text-link">{c.tagline}</p>
             <p className="body-lg mb-4 text-fg-muted">{c.body}</p>
             <p className="glass-surface inline-block px-4 py-2 text-sm font-medium text-fg">{c.note}</p>
           </Reveal>

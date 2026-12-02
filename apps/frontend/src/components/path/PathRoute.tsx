@@ -164,7 +164,7 @@ function LevelSummary({
               value={pct}
               label={`${levelLabel}: ${done} de ${total} módulos completados`}
               className="h-2 rounded-full"
-              indicatorClassName="rounded-full bg-hg-orange"
+              indicatorClassName="rounded-full"
             />
             {markers.map(({ milestone: m, at }) => (
               <span
@@ -292,13 +292,13 @@ function UpcomingStep({ step }: { step: PathStep }) {
   return (
     <Link
       href={stepHref(step)}
-      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl border border-dashed border-border-strong px-4 py-3 transition-colors hover:bg-bg-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl border border-dashed border-border-strong px-4 py-3 transition-colors hover:bg-bg-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
     >
       <span className="min-w-0">
         <span className="line-clamp-1 block font-heading text-sm font-medium text-fg">{step.title}</span>
         <span className="mt-0.5 block text-xs text-fg-muted">{stepMeta(step)}</span>
       </span>
-      <span className="font-heading text-sm font-medium text-primary">Empezar</span>
+      <span className="font-heading text-sm font-medium text-link">Empezar</span>
     </Link>
   );
 }
@@ -306,7 +306,7 @@ function UpcomingStep({ step }: { step: PathStep }) {
 /** Un hito intercalado en la línea: la insignia que ganás al llegar a ese punto. */
 function MilestoneRow({ milestone }: { milestone: PathMilestone }) {
   return (
-    <div className="flex items-center gap-4 rounded-2xl border border-dashed border-primary/40 bg-primary/[0.04] px-4 py-3">
+    <div className="flex items-center gap-4 rounded-2xl border border-dashed border-primary-line bg-primary-tint px-4 py-3">
       <MilestoneBadge milestone={milestone} size={40} />
       <div className="min-w-0">
         <p className="font-heading text-sm font-medium text-fg">{milestone.title}</p>
@@ -361,7 +361,7 @@ function FeedbackPanel({
 
       {current?.pillar_code && (
         <div className="mt-3">
-          <p className="text-xs text-fg-subtle">
+          <p className="text-xs text-fg-muted">
             {subPillarName(current.dimension_code, current.pillar_code)}
           </p>
           {currentFeedback ? (
@@ -387,7 +387,7 @@ function FeedbackPanel({
           <ul className="mt-2 flex flex-col gap-3">
             {others.map((f) => (
               <li key={feedbackKey(f.dimension_code, f.pillar_code)}>
-                <p className="text-xs text-fg-subtle">
+                <p className="text-xs text-fg-muted">
                   {subPillarName(f.dimension_code, f.pillar_code)}
                 </p>
                 <p className="mt-0.5 whitespace-pre-line text-sm text-fg">{f.text}</p>
@@ -434,7 +434,7 @@ function RouteTimeline({ data, heroUnit }: { data: MyPath; heroUnit: LearningUni
                 aria-label="Próximos pasos"
                 tabIndex={0}
                 data-visible-steps={VISIBLE_UPCOMING}
-                className="max-h-[26rem] overflow-y-auto overscroll-contain pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+                className="max-h-[26rem] overflow-y-auto overscroll-contain pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
                 <ol className="flex flex-col">
                   {upcoming.map((s, i) => {

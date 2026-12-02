@@ -1,6 +1,6 @@
 "use client";
 
-import { DIM_COLORS, hexToRgbTriplet } from "@/components/marketing/fx/dim-colors";
+import { DIM_COLORS, hexToRgbTriplet } from "@/lib/brand-colors";
 import { RevealGroup } from "@/components/marketing/fx/Reveal";
 import { SpotlightCard } from "@/components/marketing/fx/SpotlightCard";
 import { HexIcon } from "@/components/ui/hex-icon";
@@ -27,7 +27,7 @@ export function MethodDimensions({ pillars }: { pillars: readonly MethodPillar[]
         >
           <div className="flex items-center justify-between gap-3">
             <HexIcon pillar={p.code} size={40} alt={p.name} />
-            <span className="font-mono text-xs text-fg-subtle">{p.tag}</span>
+            <span className="font-sans tabular-nums text-xs text-fg-muted">{p.tag}</span>
           </div>
           <h3 className="font-heading text-lg font-semibold leading-tight text-fg">{p.name}</h3>
           <p className="text-sm leading-[1.55] text-fg-muted">{p.desc}</p>

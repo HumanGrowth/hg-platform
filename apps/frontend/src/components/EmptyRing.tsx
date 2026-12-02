@@ -19,7 +19,7 @@ export function EmptyRing({ label, className, size = 48 }: EmptyRingProps) {
         style={{
           width: size,
           height: size,
-          border: `${Math.max(3, size / 12)}px solid var(--border)`,
+          border: `${Math.max(3, size / 12)}px solid var(--border-subtle)`,
           borderTopColor: "var(--color-primary)",
           borderRightColor: "var(--color-primary)",
         }}

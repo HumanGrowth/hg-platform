@@ -199,11 +199,11 @@ export default function PerfilPage() {
                     Mostrar tu última evaluación
                   </label>
                 ) : (
-                  <p className="mt-3 text-center text-xs text-fg-subtle">
+                  <p className="mt-3 text-center text-xs text-fg-muted">
                     Reevaluá una dimensión para ver tu evolución.
                   </p>
                 )}
-                <p className="mt-2 text-center text-xs text-fg-subtle">
+                <p className="mt-2 text-center text-xs text-fg-muted">
                   Tocá un vértice para ver esa dimensión.
                 </p>
               </Card>

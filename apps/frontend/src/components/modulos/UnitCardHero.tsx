@@ -40,7 +40,7 @@ export function UnitCardHero({ unit }: { unit: LearningUnitFeedItem }) {
         </Link>
         <div className="min-w-0 flex-1">
           <Eyebrow accent>Tu módulo de hoy</Eyebrow>
-          <h2 className="mt-2 line-clamp-2 font-sans text-xl font-semibold text-fg sm:text-2xl">
+          <h2 className="mt-2 line-clamp-2 font-heading text-xl font-semibold text-fg sm:text-2xl">
             {unit.title}
           </h2>
           <div className="mt-3 flex flex-wrap items-center gap-2">

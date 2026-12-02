@@ -111,7 +111,7 @@ export default function ConsentScreen() {
           type="button"
           onClick={() => save(false, false)}
           disabled={saving}
-          className="rounded-md border border-border px-8 py-4 font-sans text-base font-semibold text-fg transition-colors hover:bg-hg-line/10 disabled:opacity-50"
+          className="rounded-md border border-border px-8 py-4 font-sans text-base font-semibold text-fg transition-colors hover:bg-bg-sunken disabled:opacity-50"
         >
           Ahora no
         </button>

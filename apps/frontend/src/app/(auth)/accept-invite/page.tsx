@@ -117,7 +117,7 @@ function AcceptInviteInner() {
             {errors.usernameOrEmail ? (
               <p className="mt-1 text-xs text-danger">{errors.usernameOrEmail.message}</p>
             ) : (
-              <p className="mt-1 text-xs text-fg-subtle">Elegí un usuario o tu nombre para mostrar.</p>
+              <p className="mt-1 text-xs text-fg-muted">Elegí un usuario o tu nombre para mostrar.</p>
             )}
           </div>
           <div>
@@ -131,7 +131,7 @@ function AcceptInviteInner() {
             {errors.password ? (
               <p className="mt-1 text-xs text-danger">{errors.password.message}</p>
             ) : (
-              <p className="mt-1 text-xs text-fg-subtle">Mínimo 6 caracteres.</p>
+              <p className="mt-1 text-xs text-fg-muted">Mínimo 6 caracteres.</p>
             )}
           </div>
 

@@ -88,7 +88,7 @@ export function GlassTileBackdrop() {
             height: t.size,
             opacity: t.opacity,
             transform: `rotate(${t.rotate}deg)`,
-            filter: "blur(38px)",
+            filter: "blur(26px)" /* tope del DS: --glass-blur-deep */,
           }}
         />
       ))}

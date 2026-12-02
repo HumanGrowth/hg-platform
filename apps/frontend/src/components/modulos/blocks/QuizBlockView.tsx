@@ -178,7 +178,7 @@ export function QuizBlockView({
   return (
     <BlockScreenLayout dimensionCode={dimensionCode}>
     <div className="flex flex-col gap-6">
-      <div className="flex items-center gap-2 text-hg-amber">
+      <div className="flex items-center gap-2 text-accent">
         <Sparkles size={16} strokeWidth={2} aria-hidden />
         <Eyebrow accent>{block.eyebrow}</Eyebrow>
       </div>

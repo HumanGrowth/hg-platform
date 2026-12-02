@@ -29,9 +29,9 @@ const CITATION_TIER_LABEL: Record<string, string> = {
  * evidencia ámbar, solución verde primary. */
 const EYEBROW_COLOR: Record<TextBlock["variant"], string> = {
   context: "text-fg-muted",
-  evidence: "text-hg-amber",
-  solution: "text-primary",
-  reflection: "text-primary",
+  evidence: "text-warning",
+  solution: "text-link",
+  reflection: "text-link",
 };
 
 /** Icono lateral por variante (TASK polish-03) — situación / evidencia / acción. */
@@ -241,14 +241,14 @@ function SolutionBody({
           )}
           // Glow POSITIVO (verde success), no el color del pilar — "Probá esto"
           // es una acción/logro, no una alerta.
-          style={{ "--glow-color": "color-mix(in srgb, var(--color-success) 55%, transparent)" } as React.CSSProperties}
+          style={{ "--glow-color": "color-mix(in srgb, var(--color-success-fill) 55%, transparent)" } as React.CSSProperties}
           aria-hidden
         >
           <Lightbulb size={18} strokeWidth={2} />
         </span>
         {/* El círculo con glow ya es el ícono de esta sección → el eyebrow va sin
             su ícono chico para no repetir el Lightbulb (títulos de sección). */}
-        <span className="font-sans text-micro font-semibold uppercase tracking-meta text-primary">
+        <span className="font-sans text-micro font-semibold uppercase tracking-meta text-link">
           {block.eyebrow}
         </span>
       </div>
@@ -276,7 +276,7 @@ function CitationCard({ citation }: { citation: NonNullable<TextBlock["citation"
           href={citation.doi_or_url}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex w-fit items-center gap-1 font-sans text-xs font-semibold text-primary hover:underline"
+          className="inline-flex w-fit items-center gap-1 font-sans text-xs font-semibold text-link hover:underline"
         >
           Ver fuente <ExternalLink size={12} strokeWidth={1.75} />
         </a>

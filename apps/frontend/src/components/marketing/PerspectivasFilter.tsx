@@ -90,7 +90,7 @@ export function PerspectivasFilter() {
                   </span>
                   <h3 className="font-heading text-lg font-semibold leading-tight text-fg">{p.title}</h3>
                   {p.subtitle && <p className="mt-2 line-clamp-2 text-sm text-fg-muted">{p.subtitle}</p>}
-                  <div className="mt-auto pt-3 text-xs text-fg-subtle">
+                  <div className="mt-auto pt-3 text-xs text-fg-muted">
                     {p.author_name ? `${p.author_name} · ` : ""}
                     {p.published_at ? new Date(p.published_at).toLocaleDateString() : ""}
                     {p.read_minutes_estimated ? ` · ${p.read_minutes_estimated} min` : ""}
@@ -105,7 +105,7 @@ export function PerspectivasFilter() {
                 type="button"
                 disabled={loading}
                 onClick={() => void load(items.length)}
-                className="glass-fill-strong rounded-xl px-6 py-2.5 font-sans text-sm font-semibold text-fg transition-colors hover:text-primary disabled:opacity-60"
+                className="glass-fill-strong rounded-xl px-6 py-2.5 font-sans text-sm font-semibold text-fg transition-colors hover:text-link disabled:opacity-60"
               >
                 {loading ? ui.loading : ui.loadMore}
               </button>

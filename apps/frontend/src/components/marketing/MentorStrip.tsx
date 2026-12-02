@@ -5,9 +5,9 @@ import Image from "next/image";
 import { useMarketingCopy } from "@/components/marketing/LanguageProvider";
 
 const mentors = [
-  { name: "Jorge Araya",   role: "Liderazgo Ejecutivo", co: "CEO - HumanGrowth", img: "/marketing/mentors/jorge.jpg", ring: "var(--hg-orange)" },
+  { name: "Jorge Araya",   role: "Liderazgo Ejecutivo", co: "CEO - HumanGrowth", img: "/marketing/mentors/jorge.jpg", ring: "var(--hg-orange-700)" },
   { name: "Andrés Aiello", role: "Transformación Digital", co: "CTO - HumanGrowth", img: "/marketing/mentors/andres.jpg", ring: "var(--hg-ink)" },
-  { name: "Maria Desanti", role: "Propósito y Desarrollo", co: "Life coach - Inside Out", img: "/marketing/mentors/karina.jpg", ring: "var(--hg-orange)" },
+  { name: "Maria Desanti", role: "Propósito y Desarrollo", co: "Life coach - Inside Out", img: "/marketing/mentors/karina.jpg", ring: "var(--hg-orange-700)" },
 ];
 
 /** @deprecated Removido del home (web-v2). Reutilizable en el track Individual. */
@@ -24,7 +24,7 @@ export default function MentorStrip() {
               <br />
               {c.mentors.titleLine2}
             </h2>
-            <p className="text-[18px] leading-[1.5] mt-5 max-w-[560px]" style={{ color: "#B3B0A8" }}>
+            <p className="text-[18px] leading-[1.5] mt-5 max-w-[560px] text-hg-cream/70">
               {c.mentors.subtitle}
             </p>
           </div>
@@ -42,10 +42,10 @@ export default function MentorStrip() {
               >
                 <Image src={m.img} alt={m.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                 <div
-                  className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase z-10"
+                  className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-micro font-bold uppercase z-10"
                   style={{
                     background: m.ring,
-                    color: m.ring === "var(--hg-orange)" ? "#fff" : "var(--surface-page)",
+                    color: "var(--hg-cream)",
                     letterSpacing: "0.08em",
                   }}
                 >
@@ -54,7 +54,7 @@ export default function MentorStrip() {
               </div>
               <div>
                 <div className="font-bold text-base">{m.name}</div>
-                <div className="body-sm" style={{ color: "#B3B0A8" }}>
+                <div className="body-sm text-hg-cream/70">
                   {m.role} · {m.co}
                 </div>
               </div>

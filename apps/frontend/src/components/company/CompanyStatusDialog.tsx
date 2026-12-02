@@ -143,17 +143,17 @@ export function CompanyStatusDialog({
             </p>
             <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm">
               <dt className="text-fg-muted">{c.dialog.activeUsers}</dt>
-              <dd className="font-mono text-fg">{preview.active_users_total}</dd>
+              <dd className="font-sans tabular-nums text-fg">{preview.active_users_total}</dd>
               {Object.entries(preview.active_users_by_role).map(([role, n]) => (
                 <React.Fragment key={role}>
-                  <dt className="pl-4 text-fg-subtle">{ROLE_LABELS[role] ?? role}</dt>
-                  <dd className="font-mono text-fg-muted">{n}</dd>
+                  <dt className="pl-4 text-fg-muted">{ROLE_LABELS[role] ?? role}</dt>
+                  <dd className="font-sans tabular-nums text-fg-muted">{n}</dd>
                 </React.Fragment>
               ))}
               <dt className="text-fg-muted">{c.dialog.pendingInvites}</dt>
-              <dd className="font-mono text-fg">{preview.pending_invitations}</dd>
+              <dd className="font-sans tabular-nums text-fg">{preview.pending_invitations}</dd>
               <dt className="text-fg-muted">{c.dialog.admins}</dt>
-              <dd className="font-mono text-fg">{preview.admins}</dd>
+              <dd className="font-sans tabular-nums text-fg">{preview.admins}</dd>
             </dl>
             {preview.grace_ends_at ? (
               <p className="mt-3 text-sm font-semibold text-warning">
@@ -172,7 +172,7 @@ export function CompanyStatusDialog({
                 rows={3}
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="glass-fill-strong w-full rounded-md border border-border bg-bg-raised px-4 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40"
+                className="glass-fill-strong w-full rounded-md border border-border bg-bg-raised px-4 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               />
               <p className="mt-1 text-xs text-fg-muted">
                 {confirm ? c.dialog.reasonRequired : c.dialog.reasonOptional}

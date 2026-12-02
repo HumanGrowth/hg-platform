@@ -100,7 +100,7 @@ export function TabsTrigger({ value, className, variant = "underline", ...props 
       aria-selected={selected}
       onClick={() => setValue(value)}
       className={cn(
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         variant === "underline" && [
           "-mb-px border-b-2 px-1 pb-3 font-sans text-sm font-semibold transition-colors duration-fast ease-state",
           selected

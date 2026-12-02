@@ -28,7 +28,7 @@ export function ActingAsBanner() {
             clearActingCompany();
             router.push("/admin/companies");
           }}
-          className="rounded-md border border-warning/40 px-3 py-1 font-semibold hover:bg-warning/10"
+          className="rounded-md border border-warning-line px-3 py-1 font-semibold hover:bg-warning-bg"
         >
           Salir
         </button>
@@ -48,7 +48,7 @@ export function ActingAsBanner() {
             clearActingOrg();
             router.push("/admin/companies");
           }}
-          className="rounded-md border border-warning/40 px-3 py-1 font-semibold hover:bg-warning/10"
+          className="rounded-md border border-warning-line px-3 py-1 font-semibold hover:bg-warning-bg"
         >
           Volver a HG
         </button>

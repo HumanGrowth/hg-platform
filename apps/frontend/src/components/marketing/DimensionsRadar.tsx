@@ -1,6 +1,6 @@
 "use client";
 
-import { DIM_COLORS } from "@/components/marketing/fx/dim-colors";
+import { DIM_COLORS } from "@/lib/brand-colors";
 import { Reveal, RevealGroup } from "@/components/marketing/fx/Reveal";
 import { SectionHeader } from "@/components/marketing/fx/SectionHeader";
 import { useMarketingCopy } from "@/components/marketing/LanguageProvider";

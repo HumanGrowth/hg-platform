@@ -13,10 +13,10 @@ const alertVariants = cva(
   {
     variants: {
       variant: {
-        info: "border-info/30 bg-info-bg text-info",
-        success: "border-success/30 bg-success-bg text-success",
-        warning: "border-warning/30 bg-warning-bg text-warning",
-        danger: "border-danger/30 bg-danger-bg text-danger",
+        info: "border-info-line bg-info-bg text-info",
+        success: "border-success-line bg-success-bg text-success",
+        warning: "border-warning-line bg-warning-bg text-warning",
+        danger: "border-danger-line bg-danger-bg text-danger",
       },
     },
     defaultVariants: { variant: "info" },

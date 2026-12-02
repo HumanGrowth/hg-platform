@@ -180,7 +180,7 @@ function Player() {
         <h1 className="font-heading text-2xl font-semibold">Plantillas de learning units</h1>
         {Object.entries(UNITS).flatMap(([name, bs]) =>
           bs.map((_, i) => (
-            <Link key={`${name}-${i}`} className="text-primary underline" href={`?unit=${name}&block=${i}`}>
+            <Link key={`${name}-${i}`} className="text-link underline" href={`?unit=${name}&block=${i}`}>
               {name} · bloque {i}
             </Link>
           )),

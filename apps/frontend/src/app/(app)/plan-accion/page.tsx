@@ -143,7 +143,7 @@ export default function PlanAccionPage() {
             Cuando encuentres una idea que quieras aplicar, dale al botón “Guardar en mi cuaderno” en
             cualquier módulo.
           </p>
-          <Link href={"/modulos" as Route} className="mt-2 font-sans text-sm font-semibold text-primary">
+          <Link href={"/modulos" as Route} className="mt-2 font-sans text-sm font-semibold text-link">
             Explorar módulos →
           </Link>
         </Card>
@@ -161,7 +161,7 @@ export default function PlanAccionPage() {
               glass="strong"
               className={cn("mb-6 flex break-inside-avoid flex-col gap-2", t.is_completed && "opacity-60")}
             >
-              <span className="self-start rounded-full bg-bg-sunken px-2 py-0.5 font-sans text-[10.5px] font-semibold uppercase tracking-meta text-fg-muted">
+              <span className="self-start rounded-full bg-bg-sunken px-2 py-0.5 font-sans text-micro font-semibold uppercase tracking-meta text-fg-muted">
                 {dimName(t.dimension_code)}
               </span>
               <p className={cn("whitespace-pre-line text-sm text-fg", t.is_completed && "line-through")}>
@@ -171,12 +171,12 @@ export default function PlanAccionPage() {
                 {t.unit_slug ? (
                   <Link
                     href={`/modulos/${t.unit_slug}` as Route}
-                    className="line-clamp-1 text-xs text-fg-subtle hover:text-primary"
+                    className="line-clamp-1 text-xs text-fg-muted hover:text-link"
                   >
                     {t.unit_title ?? "Ver módulo"}
                   </Link>
                 ) : (
-                  <span className="text-xs text-fg-subtle">Nota propia</span>
+                  <span className="text-xs text-fg-muted">Nota propia</span>
                 )}
                 <div className="flex shrink-0 items-center gap-1">
                   <button
@@ -186,8 +186,8 @@ export default function PlanAccionPage() {
                     className={cn(
                       "flex h-7 w-7 items-center justify-center rounded-md border",
                       t.is_completed
-                        ? "border-success bg-success text-white"
-                        : "border-border text-fg-muted hover:border-primary hover:text-primary",
+                        ? "border-success-fill bg-success-fill text-white"
+                        : "border-border text-fg-muted hover:border-primary hover:text-link",
                     )}
                   >
                     <Check size={15} strokeWidth={2.5} />

@@ -96,7 +96,7 @@ function AreasContent() {
           <tbody>
             {areas?.map((a) => (
               <tr key={a.code} className="border-b border-border last:border-0">
-                <td className="px-5 py-3 font-mono text-sm font-semibold text-fg">{a.code}</td>
+                <td className="px-5 py-3 font-sans text-sm font-semibold text-fg">{a.code}</td>
                 <td className="px-5 py-3 text-sm text-fg">{a.name}</td>
                 <td className="px-5 py-3 text-sm text-fg-muted">{a.description ?? "—"}</td>
                 <td className="px-5 py-3">

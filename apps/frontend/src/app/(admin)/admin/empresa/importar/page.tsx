@@ -55,7 +55,7 @@ function ReportTables({ report }: { report: BulkImportResponse }) {
             <tbody>
               {report.organizaciones.map((r) => (
                 <tr key={r.fila} className="border-b border-border last:border-0">
-                  <td className="px-5 py-3 font-mono text-xs text-fg-muted">{r.fila}</td>
+                  <td className="px-5 py-3 font-sans tabular-nums text-xs text-fg-muted">{r.fila}</td>
                   <td className="px-5 py-3 text-sm text-fg">{r.organizacion}</td>
                   <td className="px-5 py-3">
                     <Badge variant={stateVariant(r.estado)}>{r.estado.replace("_", " ")}</Badge>
@@ -89,8 +89,8 @@ function ReportTables({ report }: { report: BulkImportResponse }) {
             <tbody>
               {report.filas.map((r) => (
                 <tr key={r.fila} className="border-b border-border last:border-0">
-                  <td className="px-5 py-3 font-mono text-xs text-fg-muted">{r.fila}</td>
-                  <td className="px-5 py-3 font-mono text-xs text-fg">{r.email}</td>
+                  <td className="px-5 py-3 font-sans tabular-nums text-xs text-fg-muted">{r.fila}</td>
+                  <td className="px-5 py-3 font-sans text-xs text-fg">{r.email}</td>
                   <td className="px-5 py-3">
                     <Badge variant={stateVariant(r.estado)}>{r.estado}</Badge>
                   </td>
@@ -124,9 +124,9 @@ function ReportTables({ report }: { report: BulkImportResponse }) {
             <tbody>
               {report.modulos.map((r) => (
                 <tr key={r.fila} className="border-b border-border last:border-0">
-                  <td className="px-5 py-3 font-mono text-xs text-fg-muted">{r.fila}</td>
+                  <td className="px-5 py-3 font-sans tabular-nums text-xs text-fg-muted">{r.fila}</td>
                   <td className="px-5 py-3 text-sm text-fg">{r.organizacion}</td>
-                  <td className="px-5 py-3 font-mono text-xs text-fg">{r.modulo}</td>
+                  <td className="px-5 py-3 font-sans text-xs text-fg">{r.modulo}</td>
                   <td className="px-5 py-3">
                     <Badge variant={stateVariant(r.estado)}>{r.estado.replace("_", " ")}</Badge>
                   </td>

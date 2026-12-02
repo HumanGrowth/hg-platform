@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { AlertTriangle, ArrowRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import * as React from "react";
@@ -71,10 +71,10 @@ export function DimensionStatesGrid({
             <h3 className="font-sans text-md font-semibold text-fg">
               {DIMENSION_FULL_LABEL[r.dimension_code]}
             </h3>
-            <p className="font-sans text-sm font-semibold text-primary">{r.state_label}</p>
+            <p className="font-sans text-sm font-semibold text-link">{r.state_label}</p>
             {r.recaida_detected && (
-              <span className="w-fit rounded-full bg-warning-bg px-2 py-0.5 text-xs font-semibold text-warning">
-                ⚠ Recaída detectada
+              <span className="inline-flex w-fit items-center gap-1 rounded-full bg-warning-bg px-2 py-0.5 text-xs font-semibold text-warning">
+                <AlertTriangle size={12} strokeWidth={2} aria-hidden /> Recaída detectada
               </span>
             )}
             {r.suggested_next_step && (
@@ -85,7 +85,7 @@ export function DimensionStatesGrid({
               <button
                 type="button"
                 onClick={() => setConfirming(r)}
-                className="w-fit rounded-md bg-hg-green-100 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-hg-green-100"
+                className="w-fit rounded-md bg-hg-green-100 px-3 py-1.5 text-xs font-semibold text-hg-green-700 hover:bg-hg-green-100"
               >
                 ¿Te reconocés en este perfil? Confirmá tu nivel
               </button>

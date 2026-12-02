@@ -28,7 +28,7 @@ export function ForTeamsContent() {
         <RevealGroup className="grid grid-cols-1 gap-5 md:grid-cols-2" step={0.1}>
           {p.valueProps.map((v, i) => (
             <SpotlightCard key={v.title} className="flex h-full flex-col gap-3 p-8">
-              <span className="display text-5xl leading-none text-fg/15">{String(i + 1).padStart(2, "0")}</span>
+              <span className="display text-5xl leading-none text-fg-ghost">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="display m-0 text-[32px] leading-[0.98] text-fg">{v.title}</h3>
               <p className="text-base leading-normal text-fg-muted">{v.body}</p>
             </SpotlightCard>

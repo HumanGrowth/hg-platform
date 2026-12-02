@@ -35,7 +35,7 @@ export function ProgressionSection() {
       <Eyebrow>Tu nivel por dimensión</Eyebrow>
       <p className="mt-1 text-sm text-fg-muted">
         Cada dimensión avanza por niveles. El % combina tu aprendizaje y tu evaluación; al llegar
-        al 100% (y con la aprobación de tu manager, si tu empresa la usa) ganás el badge de ese
+        al 100% (y con la aprobación de tu manager, si tu empresa la usa) ganás la insignia de ese
         nivel.
       </p>
       <ProgressionList rows={rows} />
@@ -62,7 +62,7 @@ export function ProgressionList({
   return (
     <>
       {learningOnly && (
-        <p className="mt-2 text-xs text-fg-subtle">
+        <p className="mt-2 text-xs text-fg-muted">
           Solo se muestra el avance de aprendizaje: esta persona no autorizó compartir su evaluación.
         </p>
       )}
@@ -98,10 +98,10 @@ export function ProgressionList({
                   style={{ width: `${ratio}%` }}
                 />
               </div>
-              <p className="text-xs text-fg-subtle">
+              <p className="text-xs text-fg-muted">
                 {allEarned
-                  ? "Nivel máximo alcanzado 🎉"
-                  : `Falta ${Math.round(remaining)}% para el badge ${r.current_level_name ?? ""}.`}
+                  ? "Nivel máximo alcanzado"
+                  : `Falta ${Math.round(remaining)}% para la insignia ${r.current_level_name ?? ""}.`}
               </p>
             </Card>
           );

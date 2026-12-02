@@ -84,6 +84,7 @@ export function dimensionBaseCode(code: string): string {
 // Clases Tailwind estáticas (no dinámicas, para no romper el purge) + la CSS
 // var del hue de la dimensión (para glows/gradients vía `--glow-color`).
 export interface DimensionStyle {
+  /** Texto o ícono: ink de la dimensión (AA). `bg`/`border`/`glow` son relleno (hue). */
   text: string;
   bg: string;
   border: string;
@@ -92,12 +93,12 @@ export interface DimensionStyle {
 }
 
 const DIMENSION_STYLE: Record<string, DimensionStyle> = {
-  P1: { text: "text-dimension-p1", bg: "bg-dimension-p1", border: "border-dimension-p1", glow: "var(--dimension-p1)" },
-  P2: { text: "text-dimension-p2", bg: "bg-dimension-p2", border: "border-dimension-p2", glow: "var(--dimension-p2)" },
-  P3: { text: "text-dimension-p3", bg: "bg-dimension-p3", border: "border-dimension-p3", glow: "var(--dimension-p3)" },
-  P4: { text: "text-dimension-p4", bg: "bg-dimension-p4", border: "border-dimension-p4", glow: "var(--dimension-p4)" },
-  P5: { text: "text-dimension-p5", bg: "bg-dimension-p5", border: "border-dimension-p5", glow: "var(--dimension-p5)" },
-  P6: { text: "text-dimension-p6", bg: "bg-dimension-p6", border: "border-dimension-p6", glow: "var(--dimension-p6)" },
+  P1: { text: "text-dimension-ink-p1", bg: "bg-dimension-p1", border: "border-dimension-p1", glow: "var(--dimension-p1)" },
+  P2: { text: "text-dimension-ink-p2", bg: "bg-dimension-p2", border: "border-dimension-p2", glow: "var(--dimension-p2)" },
+  P3: { text: "text-dimension-ink-p3", bg: "bg-dimension-p3", border: "border-dimension-p3", glow: "var(--dimension-p3)" },
+  P4: { text: "text-dimension-ink-p4", bg: "bg-dimension-p4", border: "border-dimension-p4", glow: "var(--dimension-p4)" },
+  P5: { text: "text-dimension-ink-p5", bg: "bg-dimension-p5", border: "border-dimension-p5", glow: "var(--dimension-p5)" },
+  P6: { text: "text-dimension-ink-p6", bg: "bg-dimension-p6", border: "border-dimension-p6", glow: "var(--dimension-p6)" },
 };
 
 // ─────────── Dimensión del Drive (CP…) → career-path del DS (P1..P6) ───────────

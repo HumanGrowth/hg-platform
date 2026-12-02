@@ -156,7 +156,7 @@
     radial-gradient(50% 50% at 86% 12%, rgba(232, 160, 48, 0.26), transparent 70%),
     radial-gradient(55% 62% at 80% 88%, rgba(168, 196, 160, 0.2), transparent 72%),
     radial-gradient(46% 46% at 24% 90%, rgba(232, 83, 10, 0.16), transparent 70%),
-    var(--bg-sunken, #100f0e);
+    var(--surface-sunken, #100f0e);
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
@@ -164,7 +164,7 @@
     --glass-fill: var(--surface-card);
     --glass-fill-strong: var(--surface-card);
     --glass-fill-deep: var(--surface-card);
-    --glass-track-fill: var(--bg-sunken);
+    --glass-track-fill: var(--surface-sunken);
     --glass-blur: none;
     --glass-blur-deep: none;
   }

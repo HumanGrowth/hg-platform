@@ -39,7 +39,7 @@ export function CircularCounter({ current, min, reached, size = 44 }: Props) {
           strokeLinecap="round"
           strokeDasharray={circ}
           strokeDashoffset={offset}
-          className={cn("transition-[stroke-dashoffset] duration-300 ease-out", reached ? "stroke-success" : "stroke-hg-amber")}
+          className={cn("transition-[stroke-dashoffset] duration-300 ease-out", reached ? "stroke-success-fill" : "stroke-hg-amber")}
         />
       </svg>
       <span

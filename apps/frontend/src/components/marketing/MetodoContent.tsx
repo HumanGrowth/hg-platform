@@ -1,7 +1,7 @@
 "use client";
 
 import { CtaLink } from "@/components/marketing/fx/CtaLink";
-import { DIM_COLORS } from "@/components/marketing/fx/dim-colors";
+import { DIM_COLORS } from "@/lib/brand-colors";
 import { PageHero } from "@/components/marketing/fx/PageHero";
 import { Reveal, RevealGroup } from "@/components/marketing/fx/Reveal";
 import { SectionHeader } from "@/components/marketing/fx/SectionHeader";
@@ -150,7 +150,7 @@ export function MetodoContent() {
             <div
               aria-hidden
               className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full opacity-50 blur-3xl"
-              style={{ background: "radial-gradient(circle, rgba(232,83,10,0.5), transparent 70%)" }}
+              style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--hg-orange) 50%, transparent), transparent 70%)" }}
             />
             <WordReveal
               text={c.cta.title}

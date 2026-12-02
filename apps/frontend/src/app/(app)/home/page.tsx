@@ -183,10 +183,10 @@ export default function HomePage() {
             <MiniRadar values={radarValues} />
             <div>
               <Eyebrow>Tu radar</Eyebrow>
-              <h2 className="mt-1 font-sans text-lg font-semibold text-fg">Vista rápida</h2>
+              <h2 className="mt-1 font-heading text-lg font-semibold text-fg">Vista rápida</h2>
               <Link
                 href={"/perfil" as Route}
-                className="mt-1 inline-flex items-center gap-1 font-sans text-sm font-semibold text-primary"
+                className="mt-1 inline-flex items-center gap-1 font-sans text-sm font-semibold text-link"
               >
                 Ver radar completo
                 <ArrowRight size={16} strokeWidth={1.75} />
@@ -201,7 +201,7 @@ export default function HomePage() {
         </>
       )}
 
-      <p className="mt-10 text-xs text-fg-subtle">
+      <p className="mt-10 text-xs text-fg-muted">
         <Link href={"/perfil" as Route} className="underline underline-offset-2">
           Ver tu perfil y radar completo →
         </Link>

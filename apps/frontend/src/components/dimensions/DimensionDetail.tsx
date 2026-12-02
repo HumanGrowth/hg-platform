@@ -88,7 +88,7 @@ export function DimensionDetail({ dimension }: { dimension: Dimension }) {
             </Link>
             {/* Panel de vidrio para que el ícono + título tengan legibilidad
                 sobre el fondo de blobs. */}
-            <div className="glass-surface-strong flex flex-col items-center gap-5 rounded-[28px] px-8 py-8">
+            <div className="glass-surface-strong flex flex-col items-center gap-5 rounded-glass px-8 py-8">
               <div
                 className="flex h-28 w-28 items-center justify-center rounded-full"
                 style={{
@@ -349,7 +349,7 @@ function HistorySection({
           <p className="text-sm text-fg-muted">Todavía no reevaluaste esta dimensión.</p>
           <Link
             href={`/onboarding/detail/${dimension.assessmentDimension}` as Route}
-            className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-primary"
+            className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-link"
           >
             Hacé tu primera evaluación
             <ArrowRight size={16} strokeWidth={1.75} />

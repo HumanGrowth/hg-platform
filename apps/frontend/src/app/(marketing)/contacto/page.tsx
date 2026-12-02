@@ -25,7 +25,7 @@ export default function ContactoPage() {
               <Tr k="contact.otherWays" />
             </div>
             <div className="flex flex-col gap-6 sm:flex-row sm:gap-10">
-              <a href="mailto:admin@humangrowth.io" className="flex items-center gap-2 text-fg transition-colors hover:text-primary">
+              <a href="mailto:admin@humangrowth.io" className="flex items-center gap-2 text-fg transition-colors hover:text-link">
                 <Mail size={18} strokeWidth={1.75} />
                 <span className="text-sm font-medium">admin@humangrowth.io</span>
               </a>
@@ -33,7 +33,7 @@ export default function ContactoPage() {
                 href="https://www.linkedin.com/company/humangrowthlatam"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-fg transition-colors hover:text-primary"
+                className="flex items-center gap-2 text-fg transition-colors hover:text-link"
               >
                 <Linkedin size={18} strokeWidth={1.75} />
                 <span className="text-sm font-medium">linkedin.com/company/humangrowthlatam</span>

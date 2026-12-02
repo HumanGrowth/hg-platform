@@ -63,7 +63,7 @@ function ResetPasswordInner() {
         <p className="mb-6 text-fg-muted">
           Este enlace venció, ya se usó o no es correcto. Pedí uno nuevo.
         </p>
-        <Link href="/forgot-password" className="font-semibold text-primary hover:underline">
+        <Link href="/forgot-password" className="font-semibold text-link hover:underline">
           Pedir un enlace nuevo
         </Link>
       </Card>
@@ -92,7 +92,7 @@ function ResetPasswordInner() {
           {errors.password ? (
             <p className="mt-1 text-xs text-danger">{errors.password.message}</p>
           ) : (
-            <p className="mt-1 text-xs text-fg-subtle">Mínimo 6 caracteres.</p>
+            <p className="mt-1 text-xs text-fg-muted">Mínimo 6 caracteres.</p>
           )}
         </div>
         <div>

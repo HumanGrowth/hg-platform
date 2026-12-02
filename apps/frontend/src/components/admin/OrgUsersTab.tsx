@@ -178,7 +178,7 @@ export function OrgUsersTab({ org, onMutated }: { org: Org | null; onMutated: ()
                 <td className="hidden px-3 py-3 sm:px-5 text-sm text-fg-muted lg:table-cell">
                   {u.manager_id ? (nameById.get(u.manager_id) ?? "—") : "—"}
                 </td>
-                <td className="hidden px-3 py-3 sm:px-5 font-mono text-xs text-fg-muted lg:table-cell">
+                <td className="hidden px-3 py-3 sm:px-5 font-sans tabular-nums text-xs text-fg-muted lg:table-cell">
                   {u.last_active_at ? fmtDate(u.last_active_at) : "Nunca"}
                 </td>
                 <td className="px-3 py-3 sm:px-5">
@@ -195,7 +195,7 @@ export function OrgUsersTab({ org, onMutated }: { org: Org | null; onMutated: ()
                         setMenuAnchor(e.currentTarget);
                         setMenuFor(menuFor === u.id ? null : u.id);
                       }}
-                      className="rounded-md p-1 text-fg-muted hover:bg-bg-sunken hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+                      className="rounded-md p-1 text-fg-muted hover:bg-bg-sunken hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                     >
                       <MoreHorizontal size={18} strokeWidth={1.75} />
                     </button>
@@ -258,7 +258,7 @@ export function OrgUsersTab({ org, onMutated }: { org: Org | null; onMutated: ()
                               setConfirmEmail("");
                               setDeleteModal(u);
                             }}
-                            className="mt-1 block w-full rounded-md border-t border-border px-3 py-2 text-left font-sans text-sm text-danger hover:bg-danger/10"
+                            className="mt-1 block w-full rounded-md border-t border-border px-3 py-2 text-left font-sans text-sm text-danger hover:bg-danger-bg"
                           >
                             Eliminar usuario
                           </button>
@@ -401,7 +401,7 @@ export function OrgUsersTab({ org, onMutated }: { org: Org | null; onMutated: ()
           setConfirmEmail("");
         }}
         title="Eliminar usuario"
-        description="Acción irreversible: borra al usuario y TODOS sus datos (evaluaciones, progreso, badges, consentimientos…)."
+        description="Acción irreversible: borra al usuario y TODOS sus datos (evaluaciones, progreso, insignias, consentimientos…)."
       >
         {deleteModal ? (
           <div className="flex flex-col gap-3">

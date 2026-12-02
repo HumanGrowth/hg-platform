@@ -162,7 +162,7 @@ export default function TeamPage() {
           <Card className="flex flex-col items-center gap-3 py-16 text-center">
             <Users size={32} strokeWidth={1.75} className="text-fg-subtle" />
             <p className="font-sans text-md font-semibold text-fg">
-              {inactiveOnly ? "Nadie inactivo por ahora 🎉" : "Aún no tenés personas a tu cargo."}
+              {inactiveOnly ? "Nadie inactivo por ahora" : "Aún no tenés personas a tu cargo."}
             </p>
             {!inactiveOnly && (
               <p className="max-w-sm text-sm text-fg-muted">

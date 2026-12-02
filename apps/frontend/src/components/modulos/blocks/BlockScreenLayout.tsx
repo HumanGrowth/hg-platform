@@ -91,6 +91,9 @@ function SocialFrame({
     <div className="h-full min-h-full w-full">
       <div
         ref={ref}
+        // El fondo de `tone` es fijo (no sigue el tema): los inks de dimensión tienen que
+        // resolverse con los valores claros también cuando la app está en oscuro.
+        data-theme="light"
         data-template={p.template}
         data-tone={p.tone}
         data-format={p.format}

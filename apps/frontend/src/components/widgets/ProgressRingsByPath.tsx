@@ -3,24 +3,15 @@
 import * as React from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
 
+import { BRAND, DIMENSION_HEX, type DimensionPathCode } from "@/lib/brand-colors";
 import type { Enrollment } from "@/lib/types";
 import { usePrefersReducedMotion } from "@/lib/widget-utils";
 
 import { WidgetSrTable } from "./WidgetSrTable";
 
-type CareerPathCode = "P1" | "P2" | "P3" | "P4" | "P5" | "P6";
+const REMAINING = BRAND.linen;
 
-const PILLAR_HEX: Record<CareerPathCode, string> = {
-  P1: "#E8530A",
-  P2: "#C8A76E",
-  P3: "#4A7A54",
-  P4: "#A8C4A0",
-  P5: "#2C3E50",
-  P6: "#E8A030", // DS v2 §4.2: Estabilidad pasó de gris a ámbar
-};
-const REMAINING = "#F0EDE6"; // cream-200
-
-function Ring({ code, pct }: { code: CareerPathCode; pct: number }) {
+function Ring({ code, pct }: { code: DimensionPathCode; pct: number }) {
   const reduced = usePrefersReducedMotion();
   const data = [
     { name: "done", value: pct },
@@ -41,16 +32,16 @@ function Ring({ code, pct }: { code: CareerPathCode; pct: number }) {
               stroke="none"
               isAnimationActive={!reduced}
             >
-              <Cell fill={PILLAR_HEX[code]} />
+              <Cell fill={DIMENSION_HEX[code]} />
               <Cell fill={REMAINING} />
             </Pie>
           </PieChart>
         </ResponsiveContainer>
-        <span className="absolute inset-0 flex items-center justify-center font-mono text-sm font-semibold text-fg">
+        <span className="absolute inset-0 flex items-center justify-center font-sans tabular-nums text-sm font-semibold text-fg">
           {pct}%
         </span>
       </div>
-      <span className="font-mono text-xs text-fg-muted">{code}</span>
+      <span className="font-sans tabular-nums text-xs text-fg-muted">{code}</span>
     </div>
   );
 }
@@ -66,7 +57,7 @@ export function ProgressRingsByPath({
   const labelId = React.useId();
   const active = enrollments.filter((e) => e.is_active);
   const rings = active.map((e) => ({
-    code: e.career_path_code as CareerPathCode,
+    code: e.career_path_code as DimensionPathCode,
     pct: Math.round((dimensionCompletionRates[e.career_path_code] ?? 0) * 100),
   }));
 

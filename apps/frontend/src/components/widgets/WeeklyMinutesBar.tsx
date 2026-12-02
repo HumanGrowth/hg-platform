@@ -3,12 +3,14 @@
 import * as React from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+import { BRAND } from "@/lib/brand-colors";
 import type { WeeklyMinutesBar as WeeklyBar } from "@/lib/types";
 import { formatDayShort, usePrefersReducedMotion } from "@/lib/widget-utils";
 
 import { WidgetSrTable } from "./WidgetSrTable";
 
-const PILLAR_P1 = "#E8530A";
+// Excepción a los 12 px mínimos: los ejes usan 10 px para que entren las etiquetas.
+const PILLAR_P1 = BRAND.orange;
 
 interface TooltipPayload {
   active?: boolean;
@@ -54,10 +56,10 @@ export function WeeklyMinutesBar({ data }: { data: WeeklyBar[] }) {
       <div className="h-40 w-full" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={rows} margin={{ top: 4, right: 4, bottom: 0, left: -20 }}>
-            <CartesianGrid vertical={false} stroke="var(--border)" />
-            <XAxis dataKey="label" tick={{ fontSize: 10, fill: "var(--fg-muted)" }} interval={1} />
-            <YAxis tick={{ fontSize: 10, fill: "var(--fg-muted)" }} allowDecimals={false} />
-            <Tooltip content={<WeeklyTooltip />} cursor={{ fill: "var(--bg-sunken)" }} />
+            <CartesianGrid vertical={false} stroke="var(--border-subtle)" />
+            <XAxis dataKey="label" tick={{ fontSize: 10, fill: "var(--text-body)" }} interval={1} />
+            <YAxis tick={{ fontSize: 10, fill: "var(--text-body)" }} allowDecimals={false} />
+            <Tooltip content={<WeeklyTooltip />} cursor={{ fill: "var(--surface-sunken)" }} />
             <Bar
               dataKey="minutes"
               fill={PILLAR_P1}

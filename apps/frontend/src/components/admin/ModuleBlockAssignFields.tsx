@@ -96,7 +96,7 @@ export function ModuleBlockAssignFields({
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-xs text-fg-subtle">
+      <p className="text-xs text-fg-muted">
         Solo contenido de Carrera Profesional, por pilar o skill — las demás dimensiones se
         asignan según el score del assessment.
       </p>
@@ -110,7 +110,7 @@ export function ModuleBlockAssignFields({
             onClick={() => { setMode("pillar"); setSelectedKeys(new Set()); }}
             className={cn(
               "px-3 py-1.5 font-sans text-xs font-semibold transition-colors",
-              mode === "pillar" ? "bg-hg-green-100 text-primary" : "text-fg-muted hover:bg-bg-sunken",
+              mode === "pillar" ? "bg-hg-green-100 text-hg-green-700" : "text-fg-muted hover:bg-bg-sunken",
             )}
           >
             Pilar
@@ -122,7 +122,7 @@ export function ModuleBlockAssignFields({
             onClick={() => { setMode("skill"); setSelectedKeys(new Set()); }}
             className={cn(
               "border-l border-border px-3 py-1.5 font-sans text-xs font-semibold transition-colors",
-              mode === "skill" ? "bg-hg-green-100 text-primary" : "text-fg-muted hover:bg-bg-sunken",
+              mode === "skill" ? "bg-hg-green-100 text-hg-green-700" : "text-fg-muted hover:bg-bg-sunken",
             )}
           >
             Skill

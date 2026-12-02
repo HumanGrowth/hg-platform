@@ -72,7 +72,7 @@ export function UnitCompletionCard({ unit, attempt, quizStats }: UnitCompletionC
           color: style.glow,
           background: `color-mix(in srgb, ${style.glow} 10%, transparent)`,
           // Glow POSITIVO verde (logro), aunque la metáfora mantenga el color del pilar.
-          ["--glow-color" as string]: "color-mix(in srgb, var(--color-success) 50%, transparent)",
+          ["--glow-color" as string]: "color-mix(in srgb, var(--color-success-fill) 50%, transparent)",
         } as React.CSSProperties}
         className={cn(
           "flex h-20 w-20 items-center justify-center rounded-full",
@@ -93,7 +93,7 @@ export function UnitCompletionCard({ unit, attempt, quizStats }: UnitCompletionC
               Respondiste bien {quizStats.correct} de {quizStats.total}
             </p>
             <div className="h-1.5 w-40 overflow-hidden rounded-full bg-bg-sunken">
-              <div className="h-full rounded-full bg-success" style={{ width: `${quizPct}%` }} />
+              <div className="h-full rounded-full bg-success-fill" style={{ width: `${quizPct}%` }} />
             </div>
           </div>
         )}

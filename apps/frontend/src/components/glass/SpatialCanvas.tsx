@@ -32,11 +32,11 @@ function DockLink({ item, pathname }: { item: NavItem; pathname: string }) {
       aria-current={active ? "page" : undefined}
       data-tour-id={`nav-${item.href.slice(1)}`}
       className={cn(
-        "relative inline-flex h-[46px] w-[46px] items-center justify-center rounded-2xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
-        active ? "bg-hg-green-100/90 shadow-[inset_0_0_0_1px_rgba(74,122,84,0.35)]" : "glass-hover-bg",
+        "relative inline-flex h-[46px] w-[46px] items-center justify-center rounded-2xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
+        active ? "bg-hg-green-100/90 shadow-selected" : "glass-hover-bg",
       )}
     >
-      <Icon size={19} strokeWidth={1.8} className={cn(active ? "text-primary" : "text-fg-muted")} />
+      <Icon size={19} strokeWidth={1.8} className={cn(active ? "text-link" : "text-fg-muted")} />
     </Link>
   );
 }
@@ -104,7 +104,7 @@ export function SpatialCanvas({ children }: { children: React.ReactNode }) {
           <div className="min-w-0">
             <p className="truncate font-heading text-[13.5px] font-medium leading-none text-fg">{header.title}</p>
             {header.description && (
-              <p className="mt-0.5 truncate font-sans text-[11px] text-fg-muted">{header.description}</p>
+              <p className="mt-0.5 truncate font-sans text-micro text-fg-muted">{header.description}</p>
             )}
           </div>
         </div>
@@ -152,15 +152,15 @@ export function SpatialCanvas({ children }: { children: React.ReactNode }) {
                       role="menuitem"
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-3 rounded-xl px-3 py-2.5 font-sans text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+                        "flex items-center gap-3 rounded-xl px-3 py-2.5 font-sans text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
                         isAdminEntry
-                          ? "bg-hg-amber/15 text-fg shadow-[inset_0_0_0_1px_rgba(232,160,48,0.45)]"
+                          ? "bg-hg-amber/15 text-fg shadow-selected-amber"
                           : active
-                            ? "bg-hg-green-100/90 text-primary shadow-[inset_0_0_0_1px_rgba(74,122,84,0.35)]"
+                            ? "bg-hg-green-100/90 text-hg-green-700 shadow-selected"
                             : "glass-hover-bg text-fg",
                       )}
                     >
-                      <Icon size={17} strokeWidth={1.8} className={isAdminEntry ? "text-hg-amber" : active ? "text-primary" : "text-fg-muted"} />
+                      <Icon size={17} strokeWidth={1.8} className={isAdminEntry ? "text-hg-amber" : active ? "text-link" : "text-fg-muted"} />
                       <span className="flex-1">{item.label}</span>
                       {isAdminEntry && <Sparkles size={13} strokeWidth={2} className="text-hg-amber" aria-hidden />}
                     </Link>
@@ -188,16 +188,16 @@ export function SpatialCanvas({ children }: { children: React.ReactNode }) {
                 data-tour-id="nav-perfil"
                 onClick={() => setGroupOpen((v) => !v)}
                 className={cn(
-                  "relative inline-flex h-[46px] w-[46px] items-center justify-center rounded-2xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+                  "relative inline-flex h-[46px] w-[46px] items-center justify-center rounded-2xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
                   groupOpen || groupActive
-                    ? "bg-hg-green-100/90 shadow-[inset_0_0_0_1px_rgba(74,122,84,0.35)]"
+                    ? "bg-hg-green-100/90 shadow-selected"
                     : "glass-hover-bg",
                 )}
               >
                 <Users
                   size={19}
                   strokeWidth={1.8}
-                  className={groupOpen || groupActive ? "text-primary" : "text-fg-muted"}
+                  className={groupOpen || groupActive ? "text-link" : "text-fg-muted"}
                 />
                 {hasAdminEntry && (
                   <span

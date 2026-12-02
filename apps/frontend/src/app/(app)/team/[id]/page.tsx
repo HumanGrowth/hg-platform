@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, ArrowLeft, CheckCircle2, Info, Plus, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Award, CheckCircle2, Info, Plus, X } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
 
@@ -144,7 +144,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
         <p className="mb-4 font-sans text-md font-semibold text-fg">
           {status === "notfound" ? "Esta persona no está en tu equipo." : "No pudimos cargar el detalle."}
         </p>
-        <Link href="/team" className="font-sans text-sm font-semibold text-primary">
+        <Link href="/team" className="font-sans text-sm font-semibold text-link">
           ← Volver a mi equipo
         </Link>
       </div>
@@ -208,8 +208,8 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                     {st.state_label ?? st.state ?? "—"}
                   </p>
                   {st.recaida_detected && (
-                    <span className="mt-1 inline-block rounded-full bg-warning-bg px-2 py-0.5 text-xs font-semibold text-warning">
-                      ⚠ Recaída — conversación recomendada
+                    <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-warning-bg px-2 py-0.5 text-xs font-semibold text-warning">
+                      <AlertTriangle size={12} strokeWidth={2} aria-hidden /> Recaída — conversación recomendada
                     </span>
                   )}
                   {st.suggested_next_step && (
@@ -251,7 +251,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                     )}
                     <div className="min-w-0 flex-1">
                       <p className="font-sans text-sm font-semibold text-fg">{g.label}</p>
-                      <p className={`text-xs ${overdue ? "font-semibold text-danger" : "text-fg-subtle"}`}>
+                      <p className={`text-xs ${overdue ? "font-semibold text-danger" : "text-fg-muted"}`}>
                         {g.items.length} módulo(s)
                         {nextDue && (overdue ? ` · venció ${formatShortDate(nextDue)}` : ` · vence ${formatShortDate(nextDue)}`)}
                       </p>
@@ -260,7 +260,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                       type="button"
                       aria-label={`Quitar ${g.label}`}
                       onClick={() => setConfirmPillarGroup(g)}
-                      className="shrink-0 rounded-md p-1 text-fg-subtle hover:bg-bg-sunken hover:text-danger"
+                      className="shrink-0 rounded-md p-1 text-fg-muted hover:bg-bg-sunken hover:text-danger"
                     >
                       <X size={16} strokeWidth={2} />
                     </button>
@@ -274,7 +274,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                     <p className="font-sans text-sm font-semibold text-fg">
                       {e.career_path_code} · {e.career_path_name}
                     </p>
-                    <p className="text-xs text-fg-subtle">
+                    <p className="text-xs text-fg-muted">
                       {e.assigned_by_name ? `asignado por ${e.assigned_by_name}` : "asignación automática"}
                       {" · "}
                       {formatRelativeTime(e.enrolled_at)}
@@ -284,7 +284,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                     type="button"
                     aria-label={`Quitar ${e.career_path_code}`}
                     onClick={() => setConfirmCode(e.career_path_code)}
-                    className="shrink-0 rounded-md p-1 text-fg-subtle hover:bg-bg-sunken hover:text-danger"
+                    className="shrink-0 rounded-md p-1 text-fg-muted hover:bg-bg-sunken hover:text-danger"
                   >
                     <X size={16} strokeWidth={2} />
                   </button>
@@ -295,13 +295,13 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                   <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
                   <div className="min-w-0 flex-1">
                     <p className="font-sans text-sm font-semibold text-fg">Ruta personalizada · {cp.name}</p>
-                    {cp.description && <p className="text-xs text-fg-subtle">{cp.description}</p>}
+                    {cp.description && <p className="text-xs text-fg-muted">{cp.description}</p>}
                   </div>
                   <button
                     type="button"
                     aria-label={`Quitar ${cp.name}`}
                     onClick={() => setConfirmCustomPath(cp)}
-                    className="shrink-0 rounded-md p-1 text-fg-subtle hover:bg-bg-sunken hover:text-danger"
+                    className="shrink-0 rounded-md p-1 text-fg-muted hover:bg-bg-sunken hover:text-danger"
                   >
                     <X size={16} strokeWidth={2} />
                   </button>
@@ -336,7 +336,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                   key={m.badge_code}
                   className="inline-flex items-center gap-1 rounded-full bg-bg-sunken px-2.5 py-1 text-xs text-fg-muted"
                 >
-                  🏅 {m.badge_name} · faltan {m.units_remaining}
+                  <Award size={12} strokeWidth={2} aria-hidden /> {m.badge_name} · faltan {m.units_remaining}
                 </span>
               ))}
             </div>
@@ -366,12 +366,12 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                 <li key={c.course_slug} className="flex items-center gap-3 text-sm text-fg">
                   <CheckCircle2 size={15} strokeWidth={1.75} className="text-success" />
                   <span className="flex-1">{c.course_title}</span>
-                  <span className="text-xs text-fg-subtle">{formatRelativeTime(c.last_played_at)}</span>
+                  <span className="text-xs text-fg-muted">{formatRelativeTime(c.last_played_at)}</span>
                 </li>
               ))}
             </ul>
             {data.courses_completed > data.courses_completed_list.length && (
-              <p className="mt-2 text-xs text-fg-subtle">
+              <p className="mt-2 text-xs text-fg-muted">
                 Mostrando los {data.courses_completed_list.length} más recientes.
               </p>
             )}
@@ -407,7 +407,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
           <button
             type="button"
             onClick={() => confirmCode && void doUnassign(confirmCode)}
-            className="rounded-md bg-danger px-5 py-2 font-sans text-sm font-semibold text-white hover:opacity-90"
+            className="rounded-md bg-danger-fill px-5 py-2 font-sans text-sm font-semibold text-white hover:opacity-90"
           >
             Quitar
           </button>
@@ -435,7 +435,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
           <button
             type="button"
             onClick={() => confirmCustomPath && void doUnassignCustomPath(confirmCustomPath.id)}
-            className="rounded-md bg-danger px-5 py-2 font-sans text-sm font-semibold text-white hover:opacity-90"
+            className="rounded-md bg-danger-fill px-5 py-2 font-sans text-sm font-semibold text-white hover:opacity-90"
           >
             Quitar
           </button>
@@ -463,7 +463,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
           <button
             type="button"
             onClick={() => confirmPillarGroup && void doUnassignPillarGroup(confirmPillarGroup)}
-            className="rounded-md bg-danger px-5 py-2 font-sans text-sm font-semibold text-white hover:opacity-90"
+            className="rounded-md bg-danger-fill px-5 py-2 font-sans text-sm font-semibold text-white hover:opacity-90"
           >
             Quitar
           </button>

@@ -45,7 +45,7 @@ export function QuizFillBlank({
                 aria-label={`Espacio ${i + 1}`}
                 className={cn(
                   "w-32 rounded-md border px-2 py-1 font-sans text-sm text-fg",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber disabled:opacity-70",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:opacity-70",
                   result
                     ? result.is_correct
                       ? "border-success bg-success-bg"

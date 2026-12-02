@@ -83,12 +83,12 @@ export function PillarTipsViewer() {
         {tip.source === "module" && tip.unit_slug ? (
           <Link
             href={`/modulos/${tip.unit_slug}` as Route}
-            className="text-xs text-fg-subtle hover:text-primary"
+            className="text-xs text-fg-muted hover:text-link"
           >
             De: {tip.unit_title ?? "ver módulo"}
           </Link>
         ) : (
-          <span className="text-xs text-fg-subtle">Coaching de tu pilar</span>
+          <span className="text-xs text-fg-muted">Coaching de tu pilar</span>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -108,7 +108,7 @@ export function PillarTipsViewer() {
               aria-label="Tip anterior"
               disabled={i === 0}
               onClick={() => setIndex(i - 1)}
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-border text-fg-muted hover:border-primary hover:text-primary disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-border text-fg-muted hover:border-primary hover:text-link disabled:opacity-40"
             >
               <ChevronLeft size={16} strokeWidth={2} />
             </button>
@@ -120,7 +120,7 @@ export function PillarTipsViewer() {
               aria-label="Tip siguiente"
               disabled={i >= total - 1}
               onClick={() => setIndex(i + 1)}
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-border text-fg-muted hover:border-primary hover:text-primary disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-border text-fg-muted hover:border-primary hover:text-link disabled:opacity-40"
             >
               <ChevronRight size={16} strokeWidth={2} />
             </button>

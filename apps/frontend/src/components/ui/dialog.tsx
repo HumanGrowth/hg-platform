@@ -34,8 +34,7 @@ export function Dialog({ open, onClose, title, description, children, className 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(26, 20, 15, 0.45)" }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-overlay-scrim p-4"
       onMouseDown={onClose}
     >
       <div
@@ -51,14 +50,14 @@ export function Dialog({ open, onClose, title, description, children, className 
       >
         <div className="mb-6 flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            {title ? <h2 className="font-sans text-xl font-bold text-fg">{title}</h2> : null}
+            {title ? <h2 className="font-heading text-xl font-semibold text-fg">{title}</h2> : null}
             {description ? <p className="font-sans text-sm text-fg-muted">{description}</p> : null}
           </div>
           <button
             type="button"
             aria-label="Cerrar"
             onClick={onClose}
-            className="rounded-md p-1 text-fg-muted transition-colors hover:bg-bg-sunken hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+            className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-bg-sunken hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
           >
             <X size={20} strokeWidth={1.75} />
           </button>

@@ -193,8 +193,8 @@ describe("resolvePresentation · énfasis y accent", () => {
   });
   it("accent auto sobre cream = hue del pilar; explícito gana", () => {
     const cream = { ...b, presentation: { tone: "cream" as const } };
-    expect(resolvePresentation(cream, { dimensionCode: "CP" }).accent.text).toBe("text-dimension-p1");
-    expect(resolvePresentation(cream, { dimensionCode: "RE" }).accent.text).toBe("text-dimension-p3");
+    expect(resolvePresentation(cream, { dimensionCode: "CP" }).accent.text).toBe("text-dimension-ink-p1");
+    expect(resolvePresentation(cream, { dimensionCode: "RE" }).accent.text).toBe("text-dimension-ink-p3");
     const orange = { ...b, presentation: { accent: "orange" as const } };
     expect(resolvePresentation(orange, { dimensionCode: "RE" }).accent.text).toContain("orange");
   });

@@ -27,7 +27,7 @@ export function DeltaPill({
   const d = computeDelta(current, previous, kind);
   const unit = kind === "pp" ? " pp" : "";
   if (d === 0) {
-    return <span className="text-xs text-fg-subtle">= sin cambio vs 21d previos</span>;
+    return <span className="text-xs text-fg-muted">= sin cambio vs 21d previos</span>;
   }
   const improved = goodWhen === "up" ? d > 0 : d < 0;
   return (

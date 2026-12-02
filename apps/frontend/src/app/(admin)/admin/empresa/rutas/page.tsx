@@ -131,7 +131,7 @@ function RutasContent() {
                     {!p.is_active && <Badge>Inactiva</Badge>}
                   </div>
                   {p.description && <p className="mt-1 text-xs text-fg-muted">{p.description}</p>}
-                  <p className="mt-1 text-xs text-fg-subtle">
+                  <p className="mt-1 text-xs text-fg-muted">
                     {p.items.length} módulo(s) · {p.assigned_member_count} miembro(s) asignado(s)
                     directamente
                   </p>
@@ -157,7 +157,7 @@ function RutasContent() {
                     aria-label={`Eliminar ${p.name}`}
                     onClick={() => void remove(p)}
                     disabled={!enabled}
-                    className="rounded-md p-2 text-fg-subtle hover:bg-bg-sunken hover:text-danger disabled:pointer-events-none disabled:opacity-40"
+                    className="rounded-md p-2 text-fg-muted hover:bg-bg-sunken hover:text-danger disabled:pointer-events-none disabled:opacity-40"
                   >
                     <Trash2 size={16} strokeWidth={1.75} />
                   </button>
@@ -427,7 +427,7 @@ function PathItemsDialog({
             límite a medida que se agregan bloques a la ruta. */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex min-w-0 flex-col">
-            <p className="mb-2 text-xs text-fg-subtle">
+            <p className="mb-2 text-xs text-fg-muted">
               Solo contenido de Carrera Profesional, por pilar o skill — las demás dimensiones se
               asignan según el score del assessment.
             </p>
@@ -440,7 +440,7 @@ function PathItemsDialog({
                   onClick={() => setMode("pillar")}
                   className={cn(
                     "px-3 py-1.5 font-sans text-xs font-semibold transition-colors",
-                    mode === "pillar" ? "bg-hg-green-100 text-primary" : "text-fg-muted hover:bg-bg-sunken",
+                    mode === "pillar" ? "bg-hg-green-100 text-hg-green-700" : "text-fg-muted hover:bg-bg-sunken",
                   )}
                 >
                   Pilar
@@ -452,7 +452,7 @@ function PathItemsDialog({
                   onClick={() => setMode("skill")}
                   className={cn(
                     "border-l border-border px-3 py-1.5 font-sans text-xs font-semibold transition-colors",
-                    mode === "skill" ? "bg-hg-green-100 text-primary" : "text-fg-muted hover:bg-bg-sunken",
+                    mode === "skill" ? "bg-hg-green-100 text-hg-green-700" : "text-fg-muted hover:bg-bg-sunken",
                   )}
                 >
                   Skill
@@ -520,7 +520,7 @@ function PathItemsDialog({
                           aria-label={`Subir ${b.label}`}
                           disabled={i === 0}
                           onClick={() => moveBlock(i, -1)}
-                          className="text-fg-subtle hover:text-fg disabled:opacity-30"
+                          className="text-fg-muted hover:text-fg disabled:opacity-30"
                         >
                           <ChevronUp size={14} strokeWidth={2} />
                         </button>
@@ -529,7 +529,7 @@ function PathItemsDialog({
                           aria-label={`Bajar ${b.label}`}
                           disabled={i === pathBlocks.length - 1}
                           onClick={() => moveBlock(i, 1)}
-                          className="text-fg-subtle hover:text-fg disabled:opacity-30"
+                          className="text-fg-muted hover:text-fg disabled:opacity-30"
                         >
                           <ChevronDown size={14} strokeWidth={2} />
                         </button>
@@ -542,7 +542,7 @@ function PathItemsDialog({
                         type="button"
                         aria-label={`Quitar ${b.label}`}
                         onClick={() => removeBlock(b.key)}
-                        className="shrink-0 rounded-md p-1 text-fg-subtle hover:bg-bg-sunken hover:text-danger"
+                        className="shrink-0 rounded-md p-1 text-fg-muted hover:bg-bg-sunken hover:text-danger"
                       >
                         <Trash2 size={14} strokeWidth={2} />
                       </button>

@@ -73,7 +73,7 @@ export function ThemeToggle({ className, variant = "inline" }: ThemeToggleProps)
       )}
     >
       {isDark ? (
-        <Moon size={14} strokeWidth={1.75} aria-hidden className="text-primary" />
+        <Moon size={14} strokeWidth={1.75} aria-hidden className="text-link" />
       ) : (
         <Sun size={14} strokeWidth={1.75} aria-hidden />
       )}
@@ -84,7 +84,7 @@ export function ThemeToggle({ className, variant = "inline" }: ThemeToggleProps)
         aria-checked={isDark}
         aria-label="Cambiar entre glass claro y glass oscuro"
         onClick={() => setTheme(isDark ? "light" : "dark")}
-        className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber focus-visible:ring-offset-2"
+        className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
       >
         {track}
       </button>

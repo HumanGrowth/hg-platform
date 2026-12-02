@@ -42,7 +42,7 @@ export function LicenseOverageDialog({
         {rows.map(([label, value, strong]) => (
           <div key={label} className="contents">
             <dt className={strong ? "font-semibold text-danger" : "text-fg-muted"}>{label}</dt>
-            <dd className={`font-mono ${strong ? "font-semibold text-danger" : "text-fg"}`}>{value}</dd>
+            <dd className={`font-sans tabular-nums ${strong ? "font-semibold text-danger" : "text-fg"}`}>{value}</dd>
           </div>
         ))}
       </dl>

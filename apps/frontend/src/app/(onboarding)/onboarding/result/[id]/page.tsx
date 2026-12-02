@@ -1,5 +1,6 @@
 "use client";
 
+import { AlertTriangle } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import * as React from "react";
@@ -74,12 +75,12 @@ export default function OnboardingResult() {
               return (
                 <div key={d.code} className="glass-surface-strong rounded-xl border border-border bg-surface-card p-5">
                   {r.recaida_detected && (
-                    <span className="float-right rounded-full bg-warning-bg px-2 py-0.5 text-xs font-semibold text-warning">
-                      ⚠ Recaída
+                    <span className="float-right inline-flex items-center gap-1 rounded-full bg-warning-bg px-2 py-0.5 text-xs font-semibold text-warning">
+                      <AlertTriangle size={12} strokeWidth={2} aria-hidden /> Recaída
                     </span>
                   )}
                   <h3 className="font-sans text-md font-semibold text-fg">{d.name}</h3>
-                  <p className="mt-1 font-sans text-sm font-semibold text-primary">{r.state_label}</p>
+                  <p className="mt-1 font-sans text-sm font-semibold text-link">{r.state_label}</p>
                   {r.suggested_next_step && (
                     <p className="mt-2 text-xs text-fg-muted">{r.suggested_next_step}</p>
                   )}

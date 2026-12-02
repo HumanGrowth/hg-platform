@@ -47,7 +47,7 @@ export default function ContactForm({ source = "contacto" }: { source?: string }
         <CheckCircle2 size={48} strokeWidth={1.5} className="text-hg-green mx-auto mb-4" />
         <h2 className="display text-2xl text-fg mb-3">{f.thanksTitle}</h2>
         <p className="text-hg-charcoal mb-8">{f.thanksBody}</p>
-        <Link href="/" className="text-primary font-semibold hover:underline">
+        <Link href="/" className="text-link font-semibold hover:underline">
           {f.backHome}
         </Link>
       </Card>

@@ -55,13 +55,13 @@ export function TraditionalForm({
             <span>
               {answered} de {total}
             </span>
-            <span className="font-mono">{pct}%</span>
+            <span className="font-sans tabular-nums">{pct}%</span>
           </div>
           <Progress value={pct} label={`Progreso del assessment: ${pct}%`} />
         </div>
       )}
 
-      <h2 className="font-sans text-xl font-semibold text-fg">{item.prompt}</h2>
+      <h2 className="font-heading text-xl font-semibold text-fg">{item.prompt}</h2>
 
       {isLikert ? (
         <fieldset className="flex flex-col gap-3" disabled={isLoading}>
@@ -77,9 +77,9 @@ export function TraditionalForm({
                 aria-label={labels[idx] ? `${v} — ${labels[idx]}` : String(v)}
                 className={cn(
                   "flex min-h-[44px] min-w-[44px] flex-1 items-center justify-center rounded-md border",
-                  "px-3 py-2 font-mono text-base font-semibold transition-colors",
+                  "px-3 py-2 font-sans tabular-nums text-base font-semibold transition-colors",
                   "hover:border-primary hover:bg-hg-green-100 dark:hover:bg-white/10 focus-visible:outline-none",
-                  "focus-visible:ring-2 focus-visible:ring-hg-amber disabled:opacity-40",
+                  "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:opacity-40",
                   selectedValue === v
                     ? "border-primary bg-hg-green-100 text-fg dark:bg-white/15"
                     : "border-border-strong text-fg",
@@ -108,7 +108,7 @@ export function TraditionalForm({
               className={cn(
                 "glass-fill-strong min-h-[44px] rounded-lg border bg-surface-card px-4 py-3 text-left",
                 "font-sans text-sm text-fg transition-colors hover:border-primary hover:bg-hg-green-100 dark:hover:bg-white/10",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber disabled:opacity-40",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:opacity-40",
                 selectedValue === opt.value ? "border-primary bg-hg-green-100 dark:bg-white/15" : "border-border-strong",
               )}
             >
@@ -127,7 +127,7 @@ export function TraditionalForm({
           className={cn(
             "inline-flex w-fit items-center gap-1.5 rounded-md px-3 py-2 font-sans text-sm font-semibold",
             "text-fg-muted transition-colors hover:bg-bg-sunken hover:text-fg",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
             "disabled:pointer-events-none disabled:opacity-40",
           )}
         >

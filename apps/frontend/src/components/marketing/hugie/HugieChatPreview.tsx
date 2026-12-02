@@ -32,7 +32,7 @@ export function HugieChatPreview({ headerState }: { headerState: HugieState }) {
         <div className="flex flex-col gap-3.5 p-5">
           <HugieBubble>
             {c.m1Before}
-            <strong className="text-primary">{c.m1Dim}</strong>
+            <strong className="text-link">{c.m1Dim}</strong>
             {c.m1After}
           </HugieBubble>
           <p className="m-0 max-w-[80%] self-end rounded-[16px_16px_4px_16px] bg-primary px-3.5 py-3 text-[15px] leading-normal text-white">
@@ -55,7 +55,7 @@ export function HugieChatPreview({ headerState }: { headerState: HugieState }) {
         <div className="flex flex-col gap-3 px-5 pb-5">
           <div className="flex flex-wrap gap-2">
             {c.suggestions.map((s) => (
-              <span key={s} className="rounded-md border border-border bg-surface-card px-3.5 py-2 font-heading text-sm font-semibold text-primary">
+              <span key={s} className="rounded-md border border-border bg-surface-card px-3.5 py-2 font-heading text-sm font-semibold text-link">
                 {s}
               </span>
             ))}

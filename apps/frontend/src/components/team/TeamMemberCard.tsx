@@ -20,8 +20,8 @@ import { formatRelativeTime, formatShortDate } from "@/lib/utils";
 function memberStatus(lastActive: string | null): { label: string; dot: string } {
   if (!lastActive) return { label: "Nunca entró", dot: "bg-fg-subtle" };
   const days = (Date.now() - new Date(lastActive).getTime()) / 86_400_000;
-  if (days <= 7) return { label: "Activo", dot: "bg-success" };
-  if (days <= 21) return { label: "En riesgo", dot: "bg-warning" };
+  if (days <= 7) return { label: "Activo", dot: "bg-success-fill" };
+  if (days <= 21) return { label: "En riesgo", dot: "bg-warning-fill" };
   return { label: "Inactivo", dot: "bg-danger" };
 }
 
@@ -62,8 +62,8 @@ function Stat({
   return (
     <div className="glass-inset flex flex-col items-center gap-0.5 rounded-lg px-2 py-2 text-center">
       <Icon size={16} strokeWidth={2} className={tone} aria-hidden />
-      <span className="font-mono text-sm font-semibold text-fg">{value}</span>
-      <span className="text-[10px] font-medium uppercase tracking-meta text-fg-muted">{label}</span>
+      <span className="font-sans tabular-nums text-sm font-semibold text-fg">{value}</span>
+      <span className="text-micro font-medium uppercase tracking-meta text-fg-muted">{label}</span>
     </div>
   );
 }
@@ -76,7 +76,7 @@ export function TeamMemberCard({ member: m }: { member: TeamMember }) {
   return (
     <Link
       href={`/team/${m.id}` as NextRoute}
-      className="glass-surface-strong glass-hover group block rounded-xl border border-border bg-bg-raised p-5 transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+      className="glass-surface-strong glass-hover group block rounded-xl border border-border bg-bg-raised p-5 transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
     >
       <div className="flex items-start gap-4">
         <Avatar name={m.full_name} size="md" />
@@ -123,7 +123,7 @@ export function TeamMemberCard({ member: m }: { member: TeamMember }) {
       <div className="mt-4">
         <div className="mb-1 flex items-center justify-between text-xs text-fg-muted">
           <span>Progreso de módulos</span>
-          <span className="font-mono tabular-nums">
+          <span className="font-sans tabular-nums">
             {m.courses_completed}/{started}
           </span>
         </div>
@@ -134,7 +134,7 @@ export function TeamMemberCard({ member: m }: { member: TeamMember }) {
           está trabajando (su actividad más reciente). */}
       <div className="mt-4 grid grid-cols-3 gap-3">
         <Stat icon={Check} value={m.courses_completed} label="completados" tone="text-success" />
-        <Stat icon={Award} value={m.badges_unlocked_count} label="badges" tone="text-primary" />
+        <Stat icon={Award} value={m.badges_unlocked_count} label="insignias" tone="text-link" />
         <Stat
           icon={Compass}
           value={m.current_focus_dimension ? dimensionShortName(m.current_focus_dimension) : "—"}

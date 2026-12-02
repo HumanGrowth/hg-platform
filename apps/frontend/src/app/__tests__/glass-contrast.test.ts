@@ -89,7 +89,7 @@ const LIGHT: ThemeSpec = {
   insetBase: [255, 255, 255],
   insetAlpha: 0.55,
   textStrong: hexToRgb("#1a1a1a"), // --hg-ink
-  textMuted: hexToRgb("#6b7061"), // --hg-olive-gray
+  textMuted: hexToRgb("#676c5d"), // --text-body
   focusRing: hexToRgb("#2a2826"), // --hg-charcoal
   fillBase: [255, 255, 255],
   fillAlpha: 0.55,

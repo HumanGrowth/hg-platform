@@ -103,7 +103,7 @@ export default function OnboardingModulosPage() {
                   )}
                   <span className="min-w-0 flex-1 truncate text-fg">{u.title}</span>
                   {u.estimated_minutes && (
-                    <span className="shrink-0 text-xs text-fg-subtle">{u.estimated_minutes} min</span>
+                    <span className="shrink-0 text-xs text-fg-muted">{u.estimated_minutes} min</span>
                   )}
                 </Link>
               </li>

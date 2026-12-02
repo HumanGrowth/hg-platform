@@ -38,7 +38,7 @@ export function QuizSingleChoice({
               aria-pressed={selected}
               className={cn(
                 "flex items-center justify-between gap-3 rounded-md border px-4 py-3 text-left font-sans text-sm transition-colors",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber disabled:cursor-default",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:cursor-default",
                 result
                   ? isCorrectOpt
                     ? "border-success bg-success-bg text-success motion-safe:animate-star-glow"
@@ -48,7 +48,7 @@ export function QuizSingleChoice({
                         "border-border-strong bg-bg-sunken text-fg-muted"
                       : "border-border text-fg-muted"
                   : selected
-                    ? "border-primary bg-hg-green-100 text-primary"
+                    ? "border-primary bg-hg-green-100 text-hg-green-700"
                     : "border-border text-fg hover:bg-bg-sunken",
               )}
             >

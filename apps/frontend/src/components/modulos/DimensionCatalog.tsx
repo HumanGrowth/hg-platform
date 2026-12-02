@@ -134,8 +134,8 @@ export function DimensionCatalog({
           aria-selected={mode === "dimension"}
           onClick={() => setMode("dimension")}
           className={cn(
-            "rounded px-3 py-1.5 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
-            mode === "dimension" ? "bg-hg-green-100 text-primary" : "text-fg-muted hover:bg-bg-sunken",
+            "rounded px-3 py-1.5 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
+            mode === "dimension" ? "bg-hg-green-100 text-hg-green-700" : "text-fg-muted hover:bg-bg-sunken",
           )}
         >
           Dimensión
@@ -146,8 +146,8 @@ export function DimensionCatalog({
           aria-selected={mode === "skill"}
           onClick={() => setMode("skill")}
           className={cn(
-            "rounded px-3 py-1.5 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
-            mode === "skill" ? "bg-hg-green-100 text-primary" : "text-fg-muted hover:bg-bg-sunken",
+            "rounded px-3 py-1.5 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
+            mode === "skill" ? "bg-hg-green-100 text-hg-green-700" : "text-fg-muted hover:bg-bg-sunken",
           )}
         >
           Skill
@@ -188,7 +188,7 @@ export function DimensionCatalog({
                 key={skill}
                 value={skill}
                 variant="bare"
-                className="glass-fill-strong shrink-0 whitespace-nowrap rounded-md border border-border px-3 py-1.5 font-sans text-xs font-semibold text-fg-muted transition-colors hover:text-fg aria-selected:text-primary aria-selected:ring-2 aria-selected:ring-primary"
+                className="glass-fill-strong shrink-0 whitespace-nowrap rounded-md border border-border px-3 py-1.5 font-sans text-xs font-semibold text-fg-muted transition-colors hover:text-fg aria-selected:text-link aria-selected:ring-2 aria-selected:ring-primary"
               >
                 {skill}
               </TabsTrigger>
@@ -311,7 +311,7 @@ function DimensionSection({
             value={pct}
             label={`Tu progreso: ${progress.completed} de ${progress.total} completadas`}
             className="h-2 rounded-full"
-            indicatorClassName="rounded-full bg-hg-orange"
+            indicatorClassName="rounded-full"
           />
         </div>
       )}
@@ -320,7 +320,6 @@ function DimensionSection({
           <Chip
             active={level === null}
             onClick={() => setLevel(null)}
-            className={level === null ? "ring-2 ring-primary" : undefined}
           >
             Todos
           </Chip>
@@ -333,15 +332,11 @@ function DimensionSection({
                 disabled={count === 0}
                 title={count === 0 ? "Próximamente" : undefined}
                 onClick={() => setLevel(l)}
-                className={cn(
-                  // `.glass-fill-strong` pisa el borde: el activo se marca con ring.
-                  level === l && "ring-2 ring-primary",
-                  count === 0 && "cursor-not-allowed opacity-60",
-                )}
+                className={count === 0 ? "cursor-not-allowed opacity-60" : undefined}
               >
                 {levelLabel(l)}
                 {count > 0 && (
-                  <span className="ml-1 rounded-full bg-bg-sunken px-1.5 text-micro tabular-nums text-fg-subtle">
+                  <span className="ml-1 rounded-full bg-bg-sunken px-1.5 text-micro tabular-nums text-fg">
                     {count}
                   </span>
                 )}
@@ -370,10 +365,9 @@ function DimensionSection({
                 onClick={() => setPicked(p)}
                 className={cn(
                   "flex shrink-0 items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left font-sans text-sm transition-colors",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
-                  // hg-orange-700: el naranja de marca (#e8530a) no llega a 4.5:1 con texto blanco.
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
                   active
-                    ? "border-hg-orange-700 bg-hg-orange-700 font-semibold text-white"
+                    ? "border-hg-green bg-hg-green-100 font-semibold text-hg-green-700 dark:border-tone-sel-border dark:bg-tone-sel-bg dark:text-link"
                     : "glass-fill-strong border-border text-fg-muted hover:bg-bg-sunken",
                 )}
               >
@@ -381,7 +375,7 @@ function DimensionSection({
                 <span
                   className={cn(
                     "rounded-full px-1.5 text-xs tabular-nums",
-                    active ? "bg-white/20 text-white" : "bg-bg-sunken text-fg-subtle",
+                    active ? "bg-hg-green/15" : "bg-bg-sunken text-fg",
                   )}
                 >
                   {groups.get(p)?.length ?? 0}

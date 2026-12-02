@@ -17,8 +17,10 @@
 import { badgeConfigForDimension } from "./dimension-adapter";
 import { badgeSvgString, type BadgeState } from "./index";
 
+import { BRAND } from "@/lib/brand-colors";
+
 // Neutral brand gold — doesn't privilege any one pillar's accent for the frame.
-const FRAME_ACCENT = "#c8a76e"; // --hg-gold, see app/globals.css
+const FRAME_ACCENT = BRAND.gold;
 
 const MAX_VISIBLE_PILLARS = 5;
 const PIP_R = 7;
@@ -57,13 +59,13 @@ function pillarPipsRow(pillars: string[]): string {
     const cx = startX + i * gap;
     svg +=
       `<path d="${hexPipPath(cx, PIP_Y, PIP_R)}" fill="${accent}" ` +
-      `stroke="#FFFFFF" stroke-width="1" opacity=".92"><title>${escapeXml(name)}</title></path>`;
+      `stroke="${BRAND.white}" stroke-width="1" opacity=".92"><title>${escapeXml(name)}</title></path>`;
   });
   if (extra > 0) {
     const cx = startX + visible.length * gap;
     svg +=
-      `<path d="${hexPipPath(cx, PIP_Y, PIP_R)}" fill="#2A2826" fill-opacity=".55" stroke="#FFFFFF" stroke-width="1"/>` +
-      `<text x="${cx}" y="${PIP_Y + 3}" text-anchor="middle" fill="#FFFFFF" ` +
+      `<path d="${hexPipPath(cx, PIP_Y, PIP_R)}" fill="${BRAND.charcoal}" fill-opacity=".55" stroke="${BRAND.white}" stroke-width="1"/>` +
+      `<text x="${cx}" y="${PIP_Y + 3}" text-anchor="middle" fill="${BRAND.white}" ` +
       `style="font-family:'Poppins',sans-serif;font-weight:700;font-size:8px">+${extra}</text>`;
   }
   return svg;

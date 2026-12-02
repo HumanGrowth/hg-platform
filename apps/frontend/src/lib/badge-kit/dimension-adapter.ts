@@ -26,6 +26,7 @@
  *    and mirrors the backend seed (migrations/versions/CE-04_dimension_progression.py),
  *    which itself flags these three names as provisional.
  */
+import { DIMENSION_HEX } from "@/lib/brand-colors";
 import {
   dimensionByCareerPath,
   type CareerPathCode,
@@ -41,16 +42,6 @@ const DIMENSION_PICTO: Record<CareerPathCode, BadgePicto> = {
   P4: "sprout",
   P5: "bulb", // dimension-styles.ts DIMENSION_ICON_SRC — web-v3 decisión I
   P6: "scales",
-};
-
-// Mirrors --dimension-p1..p6 in app/globals.css (:root).
-const DIMENSION_ACCENT_HEX: Record<CareerPathCode, string> = {
-  P1: "#e8530a", // --hg-orange
-  P2: "#c8a76e", // --hg-gold
-  P3: "#4a7a54", // --hg-green
-  P4: "#a8c4a0", // --hg-sage
-  P5: "#2c3e50", // --hg-slate
-  P6: "#e8a030", // --hg-amber
 };
 
 export interface DimensionBadgeConfig {
@@ -75,7 +66,7 @@ export function badgeConfigForDimension(code: string): DimensionBadgeConfig {
   const dimension = dimensionByCareerPath(careerPath);
   return {
     picto: DIMENSION_PICTO[careerPath] ?? DIMENSION_PICTO.P1,
-    accent: DIMENSION_ACCENT_HEX[careerPath] ?? DIMENSION_ACCENT_HEX.P1,
+    accent: DIMENSION_HEX[careerPath] ?? DIMENSION_HEX.P1,
     code: dimension?.code ?? careerPath,
     name: dimension?.name ?? careerPath,
   };

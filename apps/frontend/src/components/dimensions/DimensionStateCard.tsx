@@ -154,7 +154,7 @@ export function DimensionStateCard({
               {insight.parts.map((p) => (
                 <div key={p.code} className="rounded-lg bg-bg-sunken px-4 py-3">
                   <p className="font-sans text-sm font-semibold text-fg">
-                    {p.name} · <span className="text-primary">{p.stateLabel}</span>
+                    {p.name} · <span className="text-link">{p.stateLabel}</span>
                   </p>
                   {p.meaning && <p className="mt-1 text-sm text-fg-muted">{p.meaning}</p>}
                 </div>
@@ -182,7 +182,7 @@ export function DimensionStateCard({
           {/* Lo que ya calcula el motor de assessment (Carrera: cuello de botella). */}
           {insight.suggestedNextStep && (
             <section className="flex items-start gap-3 rounded-lg bg-bg-sunken px-4 py-3">
-              <Target size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-primary" aria-hidden />
+              <Target size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-link" aria-hidden />
               <div className="min-w-0">
                 <h3 className="font-sans text-sm font-semibold text-fg">Tu foco ahora</h3>
                 <p className="mt-0.5 text-sm text-fg-muted">{insight.suggestedNextStep}</p>
@@ -226,7 +226,7 @@ export function DimensionStateCard({
         )}
         <Link
           href={"/path" as Route}
-          className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-link hover:underline"
         >
           Ver mi ruta
           <ArrowRight size={16} strokeWidth={1.75} />
@@ -249,7 +249,7 @@ function ScoreRing({ score, color, size = 96 }: { score: number; color: string; 
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--border)" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--border-subtle)" strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -264,8 +264,8 @@ function ScoreRing({ score, color, size = 96 }: { score: number; color: string; 
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-mono text-2xl font-semibold tabular-nums text-fg">{score}</span>
-        <span className="text-[10px] text-fg-subtle">/ 100</span>
+        <span className="font-sans tabular-nums text-2xl font-semibold text-fg">{score}</span>
+        <span className="text-micro text-fg-muted">/ 100</span>
       </div>
     </div>
   );
@@ -298,13 +298,13 @@ function StateLadder({
             key={i}
             className="h-1.5 flex-1 rounded-full transition-colors"
             style={{
-              background: i <= index ? color : "var(--border)",
+              background: i <= index ? color : "var(--border-subtle)",
               opacity: i === index ? 1 : i < index ? 0.55 : 1,
             }}
           />
         ))}
       </div>
-      <span className="w-10 shrink-0 text-right font-mono text-xs text-fg-subtle">
+      <span className="w-10 shrink-0 text-right font-sans tabular-nums text-xs text-fg-muted">
         {index + 1}/{total}
       </span>
     </div>

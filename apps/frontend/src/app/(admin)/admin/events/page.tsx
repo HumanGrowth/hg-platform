@@ -158,7 +158,7 @@ function AdminEventsContent() {
               <tr key={e.id} className="border-b border-border last:border-0 hover:bg-bg-sunken">
                 <td className="px-5 py-3 font-sans text-sm font-semibold text-fg">
                   {e.is_featured && (
-                    <Star size={13} className="mr-1 inline text-hg-amber" aria-label="Destacado" />
+                    <Star size={13} className="mr-1 inline text-warning" aria-label="Destacado" />
                   )}
                   {e.title}
                 </td>
@@ -219,7 +219,7 @@ function AdminEventsContent() {
                 id="ev-type"
                 value={form.type}
                 onChange={(e) => set("type", e.target.value as CommunityEventType)}
-                className="h-10 w-full rounded-md border border-border bg-bg-raised px-3 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40"
+                className="h-10 w-full rounded-md border border-border bg-bg-raised px-3 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
                 {(Object.keys(TYPE_LABELS) as CommunityEventType[]).map((t) => (
                   <option key={t} value={t}>
@@ -245,7 +245,7 @@ function AdminEventsContent() {
               value={form.description ?? ""}
               onChange={(e) => set("description", e.target.value)}
               rows={2}
-              className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40"
+              className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
             />
           </div>
           <div>
@@ -255,7 +255,7 @@ function AdminEventsContent() {
                 <button
                   type="button"
                   onClick={() => setHeroMode("upload")}
-                  className={heroMode === "upload" ? "font-semibold text-primary" : "text-fg-muted hover:text-fg"}
+                  className={heroMode === "upload" ? "font-semibold text-link" : "text-fg-muted hover:text-fg"}
                 >
                   Subir archivo
                 </button>
@@ -263,7 +263,7 @@ function AdminEventsContent() {
                 <button
                   type="button"
                   onClick={() => setHeroMode("url")}
-                  className={heroMode === "url" ? "font-semibold text-primary" : "text-fg-muted hover:text-fg"}
+                  className={heroMode === "url" ? "font-semibold text-link" : "text-fg-muted hover:text-fg"}
                 >
                   Pegar URL
                 </button>

@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Check,
   ChevronsLeft,
   ChevronsRight,
   Gauge,
@@ -538,7 +539,7 @@ export function VideoBlockView({ block, isCompleted, onCompleteBlock, dimensionC
             className="absolute inset-x-0 bottom-0 z-[3] flex flex-col gap-1 px-3 pb-2 pt-6"
           >
             {currentChapter && (
-              <span className="truncate text-[11px] font-semibold text-white/90 drop-shadow">{currentChapter.label}</span>
+              <span className="truncate text-micro font-semibold text-white/90 drop-shadow">{currentChapter.label}</span>
             )}
             {/* Hit-area alta (py-3) para que sea fácil de agarrar con el dedo. */}
             <div
@@ -587,10 +588,14 @@ export function VideoBlockView({ block, isCompleted, onCompleteBlock, dimensionC
                 style={{ left: `calc(0.25rem + ${pct}% * (100% - 0.5rem) / 100%)` }}
               />
             </div>
-            <div className="flex items-center justify-between text-[11px] font-medium text-white/90 drop-shadow">
+            <div className="flex items-center justify-between text-micro font-medium text-white/90 drop-shadow">
               <span className="tabular-nums">
                 {formatTime(currentTime)} / {formatTime(duration)}
-                {isCompleted && <span className="ml-2 font-semibold text-primary">✓ Completado</span>}
+                {isCompleted && (
+                  <span className="ml-2 inline-flex items-center gap-1 align-middle font-semibold text-hg-sage">
+                    <Check size={12} strokeWidth={2.5} aria-hidden /> Completado
+                  </span>
+                )}
               </span>
               {chapters && chapters.length > 0 && (
                 <button

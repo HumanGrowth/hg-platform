@@ -25,12 +25,12 @@ import { cn } from "@/lib/utils";
 export function GrowthArchetypeCard({ archetype }: { archetype: GrowthArchetype }) {
   return (
     <Card className="mt-8 flex items-start gap-4 bg-bg-raised">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-hg-green-100 text-primary">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-hg-green-100 text-hg-green-700">
         <Sparkles size={22} strokeWidth={1.75} aria-hidden />
       </div>
       <div className="min-w-0">
         <Eyebrow accent>Tu arquetipo de crecimiento</Eyebrow>
-        <h2 className="mt-1 font-sans text-xl font-semibold text-fg">{archetype.title}</h2>
+        <h2 className="mt-1 font-heading text-xl font-semibold text-fg">{archetype.title}</h2>
         <p className="mt-1 text-sm text-fg-muted">{archetype.description}</p>
       </div>
     </Card>
@@ -46,7 +46,7 @@ export function WeeklyChallengeCard({ challenge }: { challenge: WeeklyChallenge 
   return (
     <Card className="mt-8 flex flex-col gap-3 bg-bg-raised">
       <div className="flex items-center gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-hg-green-100 text-primary">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-hg-green-100 text-hg-green-700">
           <Target size={22} strokeWidth={1.75} aria-hidden />
         </div>
         <div>
@@ -61,7 +61,7 @@ export function WeeklyChallengeCard({ challenge }: { challenge: WeeklyChallenge 
       {driveCode && (
         <Link
           href={`/dimensiones/${driveCode}` as Route}
-          className="inline-flex items-center gap-1 self-start font-sans text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 self-start font-sans text-sm font-semibold text-link hover:underline"
         >
           Ver {challenge.focusName}
           <ArrowRight size={16} strokeWidth={1.75} />
@@ -115,7 +115,7 @@ export function StoryTimeline({ events }: { events: TimelineEvent[] }) {
         role="list"
         aria-label="Tu historia"
         tabIndex={0}
-        className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+        className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
       >
         {events.map((e, i) => {
           const Icon = KIND_ICON[e.kind];
@@ -133,7 +133,7 @@ export function StoryTimeline({ events }: { events: TimelineEvent[] }) {
                     "flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
                     first
                       ? "bg-primary text-white"
-                      : "border border-border bg-bg-raised text-primary",
+                      : "border border-border bg-bg-raised text-link",
                   )}
                 >
                   <Icon size={16} strokeWidth={2} />
@@ -145,7 +145,7 @@ export function StoryTimeline({ events }: { events: TimelineEvent[] }) {
                 {e.subtitle && (
                   <p className="mt-0.5 line-clamp-3 text-sm text-fg-muted">{e.subtitle}</p>
                 )}
-                <p className="mt-1 text-xs text-fg-subtle">{formatDate(e.at)}</p>
+                <p className="mt-1 text-xs text-fg-muted">{formatDate(e.at)}</p>
               </div>
             </article>
           );

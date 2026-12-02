@@ -42,7 +42,7 @@ export function TopBar() {
           aria-haspopup="menu"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((v) => !v)}
-          className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber"
+          className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
         >
           <Avatar name={user?.full_name ?? "?"} size="md" />
         </button>

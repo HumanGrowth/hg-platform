@@ -1,5 +1,19 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+// tailwind-merge no conoce los tokens propios: sin esto toma `text-micro` (tamaño)
+// por un color y lo descarta cuando convive con `text-fg` en el mismo `cn()`.
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [
+        { text: ["micro", "md", "h1", "h2", "h3", "h4", "display-m", "display-l", "display-xl"] },
+      ],
+      rounded: [{ rounded: ["glass", "pill"] }],
+      shadow: [{ shadow: ["focus", "glass", "glow-green", "glow-amber", "dock", "selected", "selected-amber", "cta", "device"] }],
+    },
+  },
+});
 
 /** Concatena clases de Tailwind respetando precedencia. */
 export function cn(...inputs: ClassValue[]) {

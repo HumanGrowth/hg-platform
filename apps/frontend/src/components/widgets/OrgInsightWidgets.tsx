@@ -113,7 +113,7 @@ export function AssignmentComplianceWidget({ data }: { data: AssignmentComplianc
               <li key={seg.key} className="flex items-center gap-2 text-sm">
                 <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${seg.tone}`} aria-hidden />
                 <span className="flex-1 text-fg-muted">{seg.label}</span>
-                <span className="font-mono text-xs text-fg">
+                <span className="font-sans tabular-nums text-xs text-fg">
                   {view[seg.key]} · {pct(view[seg.key], view.total)}
                 </span>
               </li>
@@ -159,12 +159,12 @@ function OrgChip({
       <span className="flex items-center gap-2 text-sm font-semibold">
         {label}
         {overdue > 0 && (
-          <span className="rounded-full bg-tone-late-bg px-1.5 py-0.5 font-mono text-[10px] font-semibold text-tone-late-fg">
+          <span className="rounded-full bg-tone-late-bg px-1.5 py-0.5 font-sans tabular-nums text-micro font-semibold text-tone-late-fg">
             {overdue} {overdue === 1 ? "vencida" : "vencidas"}
           </span>
         )}
       </span>
-      <span className="font-mono text-xs">{sub}</span>
+      <span className="font-sans tabular-nums text-xs">{sub}</span>
     </button>
   );
 }
@@ -311,18 +311,18 @@ export function AccountProgressTable({ accounts }: { accounts: AccountProgress[]
                       {a.is_inactive && (
                         <span
                           title="Sin actividad en más de 21 días"
-                          className="rounded-full bg-tone-late-bg px-1.5 py-0.5 text-[10px] font-semibold text-tone-late-fg"
+                          className="rounded-full bg-tone-late-bg px-1.5 py-0.5 text-micro font-semibold text-tone-late-fg"
                         >
                           Inactivo
                         </span>
                       )}
                     </span>
                   </td>
-                  <td className="py-2.5 pr-4 text-right font-mono text-xs text-fg">
+                  <td className="py-2.5 pr-4 text-right font-sans tabular-nums text-xs text-fg">
                     {a.modules_assigned_completed}
                     <span className="text-fg-muted"> / {a.modules_assigned}</span>
                   </td>
-                  <td className="py-2.5 text-right font-mono text-xs text-fg">
+                  <td className="py-2.5 text-right font-sans tabular-nums text-xs text-fg">
                     {a.modules_completed}
                     {a.modules_completed > a.modules_assigned_completed && (
                       <span
@@ -349,7 +349,7 @@ export function AccountProgressTable({ accounts }: { accounts: AccountProgress[]
         </span>
         <span className="flex items-center gap-2">
           {filtering && (
-            <button type="button" onClick={reset} className="font-semibold text-primary hover:underline">
+            <button type="button" onClick={reset} className="font-semibold text-link hover:underline">
               Limpiar filtros
             </button>
           )}
@@ -398,10 +398,10 @@ export function AssessmentOverviewWidget({ data }: { data: AssessmentOverview })
             <div key={d.code}>
               <div className="mb-1.5 flex items-baseline justify-between">
                 <span className="text-sm font-semibold text-fg">{dimensionShortName(d.code)}</span>
-                <span className="font-mono text-xs text-fg-muted">{d.n} personas</span>
+                <span className="font-sans tabular-nums text-xs text-fg-muted">{d.n} personas</span>
               </div>
               {d.suppressed ? (
-                <p className="text-xs text-fg-subtle">
+                <p className="text-xs text-fg-muted">
                   Grupo menor a {data.min_group}: no se muestra para proteger la privacidad.
                 </p>
               ) : (
@@ -412,7 +412,7 @@ export function AssessmentOverviewWidget({ data }: { data: AssessmentOverview })
                         {s.state_label}
                       </span>
                       <MeterBar value={s.count} max={top} tone="bg-primary" />
-                      <span className="w-24 shrink-0 whitespace-nowrap text-right font-mono tabular-nums">
+                      <span className="w-24 shrink-0 whitespace-nowrap text-right font-sans tabular-nums">
                         <span className="text-fg">{s.count}</span>
                         <span className="text-fg-muted"> · {pct(s.count, d.n)}</span>
                       </span>
@@ -456,7 +456,7 @@ export function ManagerEngagementWidget({ data }: { data: ManagerEngagement }) {
   return (
     <div>
       <p className="text-sm text-fg-muted">
-        <span className="font-mono text-2xl font-semibold text-fg">
+        <span className="font-sans tabular-nums text-2xl font-semibold text-fg">
           {data.engagement_rate === null ? "—" : `${Math.round(data.engagement_rate * 100)}%`}
         </span>{" "}
         de los managers con equipo hizo seguimiento en los últimos {data.window_days} días (
@@ -482,19 +482,19 @@ export function ManagerEngagementWidget({ data }: { data: ManagerEngagement }) {
                 <tr key={m.user_id} className="border-b border-border last:border-0">
                   <td className="py-2.5 pr-4 text-sm font-semibold text-fg">{m.full_name}</td>
                   <td className="py-2.5 pr-4 text-sm text-fg-muted">{m.org_name}</td>
-                  <td className="py-2.5 pr-4 text-right font-mono text-xs text-fg">
+                  <td className="py-2.5 pr-4 text-right font-sans tabular-nums text-xs text-fg">
                     {m.team_active}/{m.team_size}
                   </td>
-                  <td className="py-2.5 pr-4 text-right font-mono text-xs text-fg">
+                  <td className="py-2.5 pr-4 text-right font-sans tabular-nums text-xs text-fg">
                     {m.reviewed_members}/{m.team_size}
                   </td>
-                  <td className="py-2.5 pr-4 text-right font-mono text-xs text-fg">
+                  <td className="py-2.5 pr-4 text-right font-sans tabular-nums text-xs text-fg">
                     {m.assignments_made}
                   </td>
                   <td className="py-2.5 pr-4 text-sm text-fg">{formatLogin(m.last_login_at)}</td>
                   <td className="py-2.5">
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${st.cls}`}
+                      className={`rounded-full px-2 py-0.5 text-micro font-semibold ${st.cls}`}
                     >
                       {st.label}
                     </span>
@@ -526,7 +526,7 @@ export function LicenseByOrg({ orgs }: { orgs: LicenseOrgUsage[] }) {
               max={o.quota || o.used}
               tone={over ? "bg-danger" : "bg-primary"}
             />
-            <span className="w-24 text-right font-mono text-xs text-fg-muted">
+            <span className="w-24 text-right font-sans tabular-nums text-xs text-fg-muted">
               {o.used}/{o.quota > 0 ? o.quota : "sin cupo"}
             </span>
           </li>

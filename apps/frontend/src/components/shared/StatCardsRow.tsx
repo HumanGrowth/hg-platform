@@ -35,9 +35,9 @@ function StatCard({
       glass="strong"
       className="flex flex-col items-center gap-1 bg-bg-raised text-center sm:flex-row sm:items-center sm:gap-3 sm:text-left"
     >
-      <Icon size={22} strokeWidth={1.75} className="text-primary" aria-hidden />
+      <Icon size={22} strokeWidth={1.75} className="text-link" aria-hidden />
       <div>
-        <p className="font-mono text-2xl font-semibold text-fg">{value}</p>
+        <p className="font-sans tabular-nums text-2xl font-semibold text-fg">{value}</p>
         <p className="text-xs text-fg-muted">{label}</p>
       </div>
     </Card>
@@ -54,7 +54,7 @@ export function StatCardsRow({
   return (
     <div className={cn("grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4", className)}>
       <StatCard icon={Trophy} value={modulesCompleted} label="modulos completados" />
-      <StatCard icon={Award} value={badgesUnlocked} label="badges alcanzados" />
+      <StatCard icon={Award} value={badgesUnlocked} label="insignias alcanzadas" />
       <StatCard
         icon={Layers}
         value={blocksThisMonth}

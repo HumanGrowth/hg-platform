@@ -85,7 +85,7 @@ export default function ForgotPasswordPage() {
       )}
 
       <p className="mt-6 text-center text-sm text-fg-muted">
-        <Link href="/login" className="font-semibold text-primary hover:underline">
+        <Link href="/login" className="font-semibold text-link hover:underline">
           Volver a iniciar sesión
         </Link>
       </p>

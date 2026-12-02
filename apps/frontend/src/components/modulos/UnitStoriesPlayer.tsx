@@ -215,7 +215,7 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
       {/* Footer: hint la primera vez (tap zones). */}
       <div className="flex h-10 items-center justify-center gap-3">
         {showHint && !isVideoBlock && (
-          <p className="font-sans text-xs text-fg-subtle">Tocá los costados para avanzar</p>
+          <p className="font-sans text-xs text-fg-muted">Tocá los costados para avanzar</p>
         )}
       </div>
     </div>

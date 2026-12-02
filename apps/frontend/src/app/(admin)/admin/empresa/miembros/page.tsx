@@ -58,12 +58,12 @@ const INVITE_LABEL: Record<string, string> = {
 const INVITE_TONE: Record<string, string> = {
   staged: "bg-bg-sunken text-fg-muted",
   sent: "bg-warning-bg text-warning",
-  expired: "bg-danger/10 text-danger",
+  expired: "bg-danger-bg text-danger",
 };
 const ROLE_CHIP: Record<string, string> = {
   collaborator: "bg-bg-sunken text-fg-muted",
   manager: "bg-warning-bg text-warning",
-  admin: "bg-hg-green-100 text-primary",
+  admin: "bg-hg-green-100 text-hg-green-700",
 };
 
 /** Chip con la opción actual (rol/estado); la flecha aparece si es editable. */
@@ -126,9 +126,9 @@ function ValueText({
 /** Header que abre un filtro de columna; se resalta cuando el filtro está activo. */
 function HeaderFilterLabel({ label, active }: { label: string; active: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-1", active ? "text-primary" : "text-fg-muted")}>
+    <span className={cn("inline-flex items-center gap-1", active ? "text-link" : "text-fg-muted")}>
       {label}
-      <ListFilter size={12} strokeWidth={2} className={active ? "text-primary" : "text-fg-subtle"} />
+      <ListFilter size={12} strokeWidth={2} className={active ? "text-link" : "text-fg-muted"} />
     </span>
   );
 }
@@ -407,7 +407,7 @@ function MembersContent() {
                 <tr key={m.id} className="border-b border-border last:border-0 align-middle">
                   <td className="px-4 py-3">
                     <div className="font-sans text-sm font-semibold text-fg">{m.full_name}</div>
-                    <div className="break-all font-mono text-xs text-fg-muted">{m.email}</div>
+                    <div className="break-all font-sans text-xs text-fg-muted">{m.email}</div>
                   </td>
                   <td className="max-w-[12rem] px-4 py-3">
                     <SelectPopover
@@ -486,13 +486,13 @@ function MembersContent() {
                           label={label}
                           open={open}
                           editable={editable}
-                          tone={m.is_active ? "bg-hg-green-100 text-primary" : "bg-bg-sunken text-fg-muted"}
+                          tone={m.is_active ? "bg-hg-green-100 text-hg-green-700" : "bg-bg-sunken text-fg-muted"}
                         />
                       )}
                     />
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 font-mono text-sm text-fg">
+                  <td className="whitespace-nowrap px-4 py-3 font-sans tabular-nums text-sm text-fg">
                     {m.modules_assigned > 0 ? (
                       <>
                         {m.modules_assigned_completed}
@@ -519,7 +519,7 @@ function MembersContent() {
                           }
                           disabled={busy}
                           onClick={() => void sendOne(m)}
-                          className="rounded-md p-1.5 text-primary hover:bg-hg-green-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-40"
+                          className="rounded-md p-1.5 text-link hover:bg-success-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:opacity-40"
                         >
                           {m.invite_status === "expired" ? (
                             <RefreshCw size={16} strokeWidth={1.75} />
@@ -535,7 +535,7 @@ function MembersContent() {
                           title="Descartar invitado"
                           disabled={busy}
                           onClick={() => setDiscardModal(m)}
-                          className="rounded-md p-1.5 text-fg-muted hover:bg-bg-sunken hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/40 disabled:opacity-40"
+                          className="rounded-md p-1.5 text-fg-muted hover:bg-bg-sunken hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:opacity-40"
                         >
                           <UserMinus size={16} strokeWidth={1.75} />
                         </button>
@@ -549,7 +549,7 @@ function MembersContent() {
                             setConfirmEmail("");
                             setDeleteModal(m);
                           }}
-                          className="rounded-md p-1.5 text-danger hover:bg-danger/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/40"
+                          className="rounded-md p-1.5 text-danger hover:bg-danger-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                         >
                           <Trash2 size={16} strokeWidth={1.75} />
                         </button>
@@ -586,7 +586,7 @@ function MembersContent() {
               id="org"
               value={form.org_id}
               onChange={(e) => setForm({ ...form, org_id: e.target.value })}
-              className="h-10 w-full rounded-md border border-border bg-bg-raised px-3 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40"
+              className="h-10 w-full rounded-md border border-border bg-bg-raised px-3 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
             >
               <option value="">Elegí una organización…</option>
               {orgs.map((o) => (
@@ -619,7 +619,7 @@ function MembersContent() {
               id="role"
               value={form.role}
               onChange={(e) => setForm({ ...form, role: e.target.value })}
-              className="h-10 w-full rounded-md border border-border bg-bg-raised px-3 font-sans text-sm text-fg focus:border-primary focus:outline-none focus:ring-2 focus:ring-hg-amber/40"
+              className="h-10 w-full rounded-md border border-border bg-bg-raised px-3 font-sans text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
             >
               <option value="collaborator">Colaborador</option>
               <option value="manager">Manager</option>
@@ -673,7 +673,7 @@ function MembersContent() {
           setConfirmEmail("");
         }}
         title="Eliminar usuario"
-        description="Acción irreversible: borra al usuario y TODOS sus datos (evaluaciones, progreso, badges, consentimientos…)."
+        description="Acción irreversible: borra al usuario y TODOS sus datos (evaluaciones, progreso, insignias, consentimientos…)."
       >
         {deleteModal ? (
           <div className="flex flex-col gap-3">

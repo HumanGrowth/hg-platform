@@ -181,7 +181,7 @@ export function VideoPlayer({ src, poster, startAt = 0, onProgress, onComplete }
   }
 
   const pct = duration ? (current / duration) * 100 : 0;
-  const ctrlBtn = "text-hg-linen hover:text-primary transition-colors";
+  const ctrlBtn = "text-hg-linen hover:text-hg-sage transition-colors";
 
   return (
     <div
@@ -254,7 +254,7 @@ export function VideoPlayer({ src, poster, startAt = 0, onProgress, onComplete }
               className="h-1 w-20 cursor-pointer accent-orange"
             />
           </div>
-          <span className="font-mono text-xs text-hg-linen">
+          <span className="font-sans tabular-nums text-xs text-hg-linen">
             {formatDuration(current)} / {formatDuration(duration)}
           </span>
           <div className="flex-1" />
@@ -264,7 +264,7 @@ export function VideoPlayer({ src, poster, startAt = 0, onProgress, onComplete }
             <button
               type="button"
               onClick={() => setMenu((m) => (m === "speed" ? null : "speed"))}
-              className={`${ctrlBtn} font-mono text-xs`}
+              className={`${ctrlBtn} font-sans tabular-nums text-xs`}
               aria-label="Velocidad"
             >
               {speed}x
@@ -279,7 +279,7 @@ export function VideoPlayer({ src, poster, startAt = 0, onProgress, onComplete }
                       setSpeed(s);
                       setMenu(null);
                     }}
-                    className={`px-3 py-1 text-left text-xs ${s === speed ? "text-primary" : "text-hg-linen"} hover:text-primary`}
+                    className={`px-3 py-1 text-left text-xs ${s === speed ? "text-hg-sage" : "text-hg-linen"} hover:text-hg-sage`}
                   >
                     {s}x
                   </button>
@@ -304,7 +304,7 @@ export function VideoPlayer({ src, poster, startAt = 0, onProgress, onComplete }
                   <button
                     type="button"
                     onClick={() => selectLevel(-1)}
-                    className={`px-3 py-1 text-left text-xs ${level === -1 ? "text-primary" : "text-hg-linen"} hover:text-primary`}
+                    className={`px-3 py-1 text-left text-xs ${level === -1 ? "text-hg-sage" : "text-hg-linen"} hover:text-hg-sage`}
                   >
                     Auto
                   </button>
@@ -313,7 +313,7 @@ export function VideoPlayer({ src, poster, startAt = 0, onProgress, onComplete }
                       key={l.height}
                       type="button"
                       onClick={() => selectLevel(i)}
-                      className={`px-3 py-1 text-left text-xs ${level === i ? "text-primary" : "text-hg-linen"} hover:text-primary`}
+                      className={`px-3 py-1 text-left text-xs ${level === i ? "text-hg-sage" : "text-hg-linen"} hover:text-hg-sage`}
                     >
                       {l.height}p
                     </button>

@@ -87,8 +87,8 @@ export function AreaCard({
                 <span
                   className={cn(
                     "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full",
-                    done && "bg-success text-white",
-                    inProgress && "text-primary",
+                    done && "bg-success-fill text-white",
+                    inProgress && "text-link",
                     !done && !inProgress && !locked && "border border-border",
                     locked && "text-fg-subtle",
                   )}
@@ -100,7 +100,7 @@ export function AreaCard({
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className={cn("text-fg", done && "text-fg-muted")}>{u.title}</span>
-                  <span className="ml-2 whitespace-nowrap text-xs text-fg-subtle">
+                  <span className="ml-2 whitespace-nowrap text-xs text-fg-muted">
                     {formatApproxMinutes(u.estimated_duration_seconds)}
                     {inProgress ? " · en curso" : ""}
                   </span>
@@ -112,7 +112,7 @@ export function AreaCard({
       )}
 
       {!unlocked && units.length > 0 && (
-        <p className="text-xs text-fg-subtle">
+        <p className="text-xs text-fg-muted">
           Completá los {units.length === 1 ? "temas" : `${units.length} temas`} de esta área para
           desbloquear su insignia.
         </p>

@@ -54,7 +54,7 @@ export function DimensionSummaryCard({
           <div className="min-w-0">
             <h3 className="truncate font-sans text-md font-semibold text-fg">{dimension.name}</h3>
             {result ? (
-              <p className="truncate text-sm font-semibold text-primary">{result.state_label}</p>
+              <p className="truncate text-sm font-semibold text-link">{result.state_label}</p>
             ) : (
               <p className="text-sm text-fg-muted">Sin evaluar</p>
             )}
@@ -77,7 +77,7 @@ export function DimensionSummaryCard({
       <div>
         <div className="mb-1 flex items-center justify-between text-xs text-fg-muted">
           <span>Tu estado</span>
-          <span className="font-mono tabular-nums">{score}</span>
+          <span className="font-sans tabular-nums">{score}</span>
         </div>
         <Progress value={score} label={`Estado ${dimension.name}`} />
       </div>
@@ -86,7 +86,7 @@ export function DimensionSummaryCard({
         <button
           type="button"
           onClick={() => onConfirm(result)}
-          className="w-fit rounded-md bg-hg-green-100 px-3 py-1.5 text-xs font-semibold text-primary"
+          className="w-fit rounded-md bg-hg-green-100 px-3 py-1.5 text-xs font-semibold text-hg-green-700"
         >
           ¿Te reconocés en este perfil? Confirmá tu nivel
         </button>
@@ -99,13 +99,13 @@ export function DimensionSummaryCard({
             {result == null ? "Evaluar" : result.source === "preliminary" ? "Evaluar en detalle" : "Re-evaluar"}
           </Link>
         ) : (
-          <span className="text-xs text-fg-subtle" title={`Disponible en ${wait} días`}>
+          <span className="text-xs text-fg-muted" title={`Disponible en ${wait} días`}>
             Reevaluable en {wait} d
           </span>
         )}
         <Link
           href={`/dimensiones/${dimension.code}` as Route}
-          className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-link hover:underline"
         >
           Ver dimensión
           <ArrowRight size={15} strokeWidth={1.75} />

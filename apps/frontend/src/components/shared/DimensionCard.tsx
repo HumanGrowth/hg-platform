@@ -34,13 +34,13 @@ export function DimensionCard({
       href={`/dimensiones/${dimension.code}` as Route}
       aria-label={`${dimension.name} · ${score} de 100`}
       className={cn(
-        "glass-fill-strong glass-hover group relative flex flex-col gap-3 rounded-lg border border-border bg-surface-card p-4 transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hg-amber",
+        "glass-fill-strong glass-hover group relative flex flex-col gap-3 rounded-lg border border-border bg-surface-card p-4 transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         comingSoon && "opacity-60",
         className,
       )}
     >
       {comingSoon && (
-        <span className="absolute right-3 top-3 rounded-full bg-bg-sunken px-2 py-0.5 text-[10px] font-semibold uppercase tracking-meta text-fg-muted">
+        <span className="absolute right-3 top-3 rounded-full bg-bg-sunken px-2 py-0.5 text-micro font-semibold uppercase tracking-meta text-fg-muted">
           Próximamente
         </span>
       )}
@@ -57,7 +57,7 @@ export function DimensionCard({
       <div className="mt-auto">
         <div className="mb-1 flex items-center justify-between text-xs text-fg-muted">
           <span>Tu estado</span>
-          <span className="font-mono tabular-nums">{score}</span>
+          <span className="font-sans tabular-nums">{score}</span>
         </div>
         <Progress value={score} label={`Estado ${dimension.name}`} />
       </div>

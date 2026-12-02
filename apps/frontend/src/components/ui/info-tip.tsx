@@ -68,7 +68,7 @@ export function InfoTip({ text, label }: { text: string; label: string }) {
         onMouseLeave={hide}
         onFocus={show}
         onBlur={hide}
-        className="inline-flex shrink-0 cursor-help text-fg-subtle hover:text-fg-muted"
+        className="inline-flex shrink-0 cursor-help rounded-full text-fg-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
       >
         <Info size={14} strokeWidth={1.75} aria-hidden />
       </span>

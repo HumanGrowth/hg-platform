@@ -55,7 +55,7 @@ export function AISoonBadge({ variant = "pill", label, dimensionCode, className 
       >
         <Sparkles size={18} strokeWidth={2} aria-hidden />
         <span className="font-medium">{label}</span>
-        <span className="ml-auto rounded-full border border-current/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+        <span className="ml-auto rounded-full border border-current px-2 py-0.5 text-micro font-semibold uppercase tracking-wide">
           Próximamente
         </span>
       </div>

@@ -41,7 +41,7 @@ export function OrgComparison({ orgs }: { orgs: OrgBreakdown[] }) {
                   <div className="flex items-center gap-2">
                     <span className="font-sans text-sm font-semibold text-fg">{o.org_name}</span>
                     {isBest && (
-                      <span className="rounded-full bg-hg-green-100 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+                      <span className="rounded-full bg-hg-green-100 px-1.5 py-0.5 text-micro font-semibold text-hg-green-700">
                         líder
                       </span>
                     )}
@@ -53,7 +53,7 @@ export function OrgComparison({ orgs }: { orgs: OrgBreakdown[] }) {
                 <td className="px-5 py-3">
                   <div className="flex items-center gap-2">
                     <Bar value={o.adoption_rate} tone="bg-primary" />
-                    <span className="w-9 shrink-0 text-right font-mono text-xs text-fg-muted">
+                    <span className="w-9 shrink-0 text-right font-sans tabular-nums text-xs text-fg-muted">
                       {pct(o.adoption_rate)}
                     </span>
                   </div>
@@ -65,7 +65,7 @@ export function OrgComparison({ orgs }: { orgs: OrgBreakdown[] }) {
                     <>
                       <div className="flex items-center gap-2">
                         <Bar value={o.assigned_completion_rate} tone="bg-hg-amber" />
-                        <span className="w-9 shrink-0 text-right font-mono text-xs text-fg-muted">
+                        <span className="w-9 shrink-0 text-right font-sans tabular-nums text-xs text-fg-muted">
                           {pct(o.assigned_completion_rate)}
                         </span>
                       </div>
@@ -79,8 +79,8 @@ export function OrgComparison({ orgs }: { orgs: OrgBreakdown[] }) {
                   <span
                     className={
                       o.inactive_users > 0
-                        ? "rounded-full bg-danger-bg px-2 py-0.5 font-mono text-xs font-semibold text-danger"
-                        : "font-mono text-xs text-fg-muted"
+                        ? "rounded-full bg-danger-bg px-2 py-0.5 font-sans tabular-nums text-xs font-semibold text-danger"
+                        : "font-sans tabular-nums text-xs text-fg-muted"
                     }
                   >
                     {o.inactive_users}

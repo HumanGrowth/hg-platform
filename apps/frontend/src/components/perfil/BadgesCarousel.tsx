@@ -52,8 +52,8 @@ export function BadgesCarousel() {
     return (
       <Card className="mt-4 flex flex-col items-center gap-2 py-10 text-center">
         <Trophy size={28} strokeWidth={1.5} className="text-fg-subtle" aria-hidden />
-        <p className="text-sm text-fg-muted">Todavía no desbloqueaste badges.</p>
-        <p className="max-w-xs text-xs text-fg-subtle">
+        <p className="text-sm text-fg-muted">Todavía no desbloqueaste insignias.</p>
+        <p className="max-w-xs text-xs text-fg-muted">
           A medida que completes unidades y reevalúes tus dimensiones, vas a ir sumando logros acá.
         </p>
       </Card>
@@ -65,7 +65,7 @@ export function BadgesCarousel() {
       <div className="relative mt-4">
         <button
           type="button"
-          aria-label="Ver badges anteriores"
+          aria-label="Ver insignias anteriores"
           onClick={() => scrollBy(-1)}
           className="glass-fill-strong absolute -left-3 top-1/2 z-10 hidden -translate-y-1/2 rounded-full border border-border bg-bg-raised p-1.5 text-fg-muted shadow-sm hover:text-fg sm:block"
         >
@@ -98,7 +98,7 @@ export function BadgesCarousel() {
         </div>
         <button
           type="button"
-          aria-label="Ver más badges"
+          aria-label="Ver más insignias"
           onClick={() => scrollBy(1)}
           className="glass-fill-strong absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 rounded-full border border-border bg-bg-raised p-1.5 text-fg-muted shadow-sm hover:text-fg sm:block"
         >
@@ -163,7 +163,7 @@ function BadgeModal({ badge, onClose }: { badge: MyBadge; onClose: () => void })
         >
           <BadgeArt badge={badge} size={64} />
         </div>
-        <h3 className="font-sans text-lg font-semibold text-fg">{displayName(badge)}</h3>
+        <h3 className="font-heading text-lg font-semibold text-fg">{displayName(badge)}</h3>
         <p className="text-sm text-fg-muted">{displayDescription(badge)}</p>
         {badge.unlocked ? (
           <p className="text-xs font-semibold text-success">
@@ -177,7 +177,7 @@ function BadgeModal({ badge, onClose }: { badge: MyBadge; onClose: () => void })
               : ""}
           </p>
         ) : (
-          <p className="text-xs text-fg-subtle">{displayUnlockHint(badge)}</p>
+          <p className="text-xs text-fg-muted">{displayUnlockHint(badge)}</p>
         )}
       </Card>
     </div>

@@ -6,6 +6,7 @@ import type { Route } from "next";
 import Link from "next/link";
 
 import { useMarketingCopy } from "@/components/marketing/LanguageProvider";
+import { DIM_GRADIENT } from "@/lib/brand-colors";
 
 // Link a "#" = placeholder visible pero no navegable (item 28 pendiente).
 function FooterLink({
@@ -43,7 +44,7 @@ export default function Footer() {
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 h-[3px]"
-        style={{ background: "linear-gradient(90deg,#e8530a,#c8a76e,#4a7a54,#a8c4a0,#7f9bb8,#e8a030)" }}
+        style={{ background: DIM_GRADIENT }}
       />
       <div className="max-w-marketing mx-auto">
         {/* Fila 1 · 4 títulos */}
@@ -52,7 +53,7 @@ export default function Footer() {
             <FooterLink
               key={s.title}
               href={s.href}
-              className="font-heading text-sm font-semibold text-fg transition-colors hover:text-primary"
+              className="font-heading text-sm font-semibold text-fg transition-colors hover:text-link"
             >
               {s.title}
             </FooterLink>
@@ -72,7 +73,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Human Growth"
-              className="text-fg-muted transition-colors hover:text-primary"
+              className="text-fg-muted transition-colors hover:text-link"
             >
               <Linkedin size={20} strokeWidth={1.75} />
             </a>
@@ -81,13 +82,13 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram Human Growth"
-              className="text-fg-muted transition-colors hover:text-primary"
+              className="text-fg-muted transition-colors hover:text-link"
             >
               <Instagram size={20} strokeWidth={1.75} />
             </a>
             <a
               href={`mailto:${c.email}`}
-              className="text-sm text-fg-muted transition-colors hover:text-primary"
+              className="text-sm text-fg-muted transition-colors hover:text-link"
             >
               {c.email}
             </a>

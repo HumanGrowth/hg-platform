@@ -1,4 +1,5 @@
 import type { Path } from "@/components/marketing/PathCard";
+import { BRAND } from "@/lib/brand-colors";
 import { DIMENSIONS_META } from "@/lib/dimension-styles";
 
 // Fuente única de las "Rutas de Crecimiento". La consumen el catálogo completo
@@ -14,9 +15,9 @@ export type CatalogPath = Path & { pillar: DimensionId; level: Level };
 export const LEVELS: Level[] = ["Inicial", "Intermedio", "Avanzado"];
 
 const FACE_SETS: string[][] = [
-  ["#C8A76E", "#4A7A54", "#A8C4A0"],
-  ["#1A1A1A", "#C8A76E", "#6B7061"],
-  ["#A8C4A0", "#E8530A", "#2A2826"],
+  [BRAND.gold, BRAND.green, BRAND.sage],
+  [BRAND.ink, BRAND.gold, BRAND.oliveGray],
+  [BRAND.sage, BRAND.orange, BRAND.charcoal],
 ];
 
 const RAW: Array<Omit<CatalogPath, "faces" | "cohort">> = [
