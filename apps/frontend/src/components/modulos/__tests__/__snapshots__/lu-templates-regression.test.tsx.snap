@@ -658,7 +658,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > BlockRende
       class="flex flex-col gap-3"
     >
       <p
-        class="font-sans font-semibold uppercase tracking-meta text-hg-orange"
+        class="font-sans text-micro font-semibold uppercase tracking-meta text-hg-orange"
       >
         COMPROBÁ TU COMPRENSIÓN
       </p>
@@ -731,7 +731,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > BlockRende
       class="flex flex-col gap-3"
     >
       <p
-        class="font-sans font-semibold uppercase tracking-meta text-hg-orange"
+        class="font-sans text-micro font-semibold uppercase tracking-meta text-hg-orange"
       >
         APLICALO ESTA SEMANA
       </p>
@@ -742,7 +742,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > BlockRende
       </p>
       <button
         class="flex items-center gap-2 self-start rounded-md border-2 border-success px-4 py-2 font-heading text-sm font-bold uppercase tracking-wide text-success transition-colors hover:bg-success-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success"
-        style="--glow-color: color-mix(in srgb, var(--color-success) 55%, transparent);"
+        style="--glow-color: color-mix(in srgb, var(--color-success-fill) 55%, transparent);"
         type="button"
       >
         <svg
@@ -816,7 +816,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > BlockRende
         <span
           aria-hidden="true"
           class="flex h-9 w-9 items-center justify-center rounded-full bg-bg-raised text-success"
-          style="--glow-color: color-mix(in srgb, var(--color-success) 55%, transparent);"
+          style="--glow-color: color-mix(in srgb, var(--color-success-fill) 55%, transparent);"
         >
           <svg
             class="lucide lucide-lightbulb"
@@ -1057,7 +1057,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > BlockRende
         <span
           aria-hidden="true"
           class="flex h-9 w-9 items-center justify-center rounded-full bg-bg-raised text-success"
-          style="--glow-color: color-mix(in srgb, var(--color-success) 55%, transparent);"
+          style="--glow-color: color-mix(in srgb, var(--color-success-fill) 55%, transparent);"
         >
           <svg
             class="lucide lucide-lightbulb"
@@ -1328,7 +1328,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > BlockRende
         <span
           aria-hidden="true"
           class="flex h-9 w-9 items-center justify-center rounded-full bg-bg-raised text-success"
-          style="--glow-color: color-mix(in srgb, var(--color-success) 55%, transparent);"
+          style="--glow-color: color-mix(in srgb, var(--color-success-fill) 55%, transparent);"
         >
           <svg
             class="lucide lucide-lightbulb"
@@ -2182,7 +2182,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > TextBlockV
         <span
           aria-hidden="true"
           class="flex h-9 w-9 items-center justify-center rounded-full bg-bg-raised text-success"
-          style="--glow-color: color-mix(in srgb, var(--color-success) 55%, transparent);"
+          style="--glow-color: color-mix(in srgb, var(--color-success-fill) 55%, transparent);"
         >
           <svg
             class="lucide lucide-lightbulb"
@@ -2419,7 +2419,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > TextBlockV
         <span
           aria-hidden="true"
           class="flex h-9 w-9 items-center justify-center rounded-full bg-bg-raised text-success"
-          style="--glow-color: color-mix(in srgb, var(--color-success) 55%, transparent);"
+          style="--glow-color: color-mix(in srgb, var(--color-success-fill) 55%, transparent);"
         >
           <svg
             class="lucide lucide-lightbulb"
@@ -2686,7 +2686,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > TextBlockV
         <span
           aria-hidden="true"
           class="flex h-9 w-9 items-center justify-center rounded-full bg-bg-raised text-success"
-          style="--glow-color: color-mix(in srgb, var(--color-success) 55%, transparent);"
+          style="--glow-color: color-mix(in srgb, var(--color-success-fill) 55%, transparent);"
         >
           <svg
             class="lucide lucide-lightbulb"

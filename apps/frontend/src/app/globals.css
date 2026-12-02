@@ -18,6 +18,11 @@
    siguen presentes durante 1 sprint mientras los callsites migran a los nombres
    nuevos (hg-*, color-*, text-*, surface-*). Eliminación programada en DS-07.
 
+   Design system v1 (alineación DSV, 2-dic-2026): los tokens `*-ink`, `text-link`,
+   `text-accent`, `on-primary`, `danger-fill`, `*-fill`, el anillo de foco y los
+   valores de feedback salen del design system v1, única referencia visual vigente.
+   Tabla completa y mapeo a clases: docs/design-system/DS_v1_tokens.md
+
    Las font-family vars (--font-*) las inyecta next/font en <html> (layout.tsx).
    =========================================================================== */
 
@@ -46,6 +51,10 @@
   --hg-green-100: #e3ebdf;    /* subtle green bg */
   --hg-amber-600: #ce8a1f;    /* amber hover */
   --hg-orange-700: #c4440a;   /* accent press */
+  --hg-green-300: #6fa37a;    /* verde como texto sobre oscuro */
+  --hg-amber-800: #8f5a0c;    /* ámbar como texto sobre claro */
+  --hg-gold-800: #7d6232;     /* oro como texto sobre claro */
+  --hg-slate-300: #7f9bb8;    /* pizarra sobre oscuro */
 
   /* Dimension hues (LU dimensions) — mismos hex que el mapping `dimension-*` de
      tailwind.config; expuestos como CSS vars para glows/gradients por pilar
@@ -56,6 +65,19 @@
   --dimension-p4: var(--hg-sage);     /* Salud */
   --dimension-p5: var(--hg-slate);    /* Paz interior */
   --dimension-p6: var(--hg-amber);    /* Estabilidad */
+
+  /* Dimensión como TEXTO o ícono (AA sobre crema). Los --dimension-pN de arriba
+     son solo relleno: puntos, barras, radar. */
+  --dim-carrera-ink: #c4440a;
+  --dim-proposito-ink: #7d6232;
+  --dim-relaciones-ink: #3c6444;
+  --dim-salud-ink: #4f6a46;
+  --dim-paz-ink: #2c3e50;
+  --dim-estabilidad-ink: #8f5a0c;
+  /* Base sobre la que se tiñe el fondo de los badges de dimensión (8 %). */
+  --dim-tint-base: var(--hg-white);
+
+  --mosaic-grout: #f7f3e8;    /* junta del mosaico */
 
   /* =========================================================================
      SEMANTIC ALIASES (DS v2 naming) — link brand to roles
@@ -72,6 +94,10 @@
   --text-muted: var(--hg-gray);
   --text-on-dark: var(--hg-cream);
   --text-on-brand: var(--hg-cream);
+  --text-link: #3c6444;       /* verde como texto: links, valores positivos */
+  --text-accent: #c4440a;     /* eyebrows de acento y acento en texto chico */
+  --text-subtle: #8e8e8e;     /* SOLO placeholder y deshabilitado (no llega a AA) */
+  --on-primary: #ffffff;      /* texto sobre verde */
 
   --surface-page: var(--hg-cream);
   --surface-card: var(--hg-white);
@@ -83,17 +109,22 @@
   --border-default: #d8d0c2;
   --border-strong: var(--hg-olive-gray);
 
-  --focus-ring: var(--hg-amber);
+  --focus-ring: #2a2826;      /* anillo sólido 2px + offset 2px */
 
   /* Feedback — Brand Book mapea onto the palette.
      EXCEPCIÓN (§4.1 delta doc): mantenemos --color-danger propio en rojo puro
-     para no unificar visualmente con el accent orange. */
-  --color-success: var(--hg-green);
+     para no unificar visualmente con el accent orange.
+     --color-X es TEXTO (AA sobre claro); --color-X-fill es RELLENO (barras,
+     puntos, botones, glows). */
+  --color-success: #3c6444;
+  --color-success-fill: var(--hg-green);
   --color-success-bg: var(--hg-green-100);
-  --color-warning: var(--hg-amber);
+  --color-warning: #8f5a0c;
+  --color-warning-fill: var(--hg-amber);
   --color-warning-bg: #fbe9cc;
   --color-danger: #b83a1a;
-  --color-danger-bg: #fadad2;
+  --danger-fill: #b83a1a;     /* botón destructivo con texto blanco (ambos temas) */
+  --color-danger-bg: #fce3dc; /* era #fadad2: danger como texto daba 4.38:1 */
   --color-info: var(--hg-slate);
   --color-info-bg: #dce3eb;
 
@@ -119,7 +150,6 @@
   --fg-subtle: var(--text-muted);
   --fg-inverse: var(--text-on-dark);
   --border: var(--border-subtle);
-  --border-strong: var(--border-strong);
   --border-focus: var(--focus-ring);
   --accent: var(--color-primary);            /* 🔴 SWAP: green (era orange) */
   --accent-fg: var(--hg-white);
@@ -153,7 +183,8 @@
   --shadow-sm: 0 2px 6px rgba(42, 40, 38, 0.08);
   --shadow-md: 0 6px 18px rgba(42, 40, 38, 0.10);
   --shadow-lg: 0 16px 40px rgba(42, 40, 38, 0.14);
-  --shadow-focus: 0 0 0 3px rgba(232, 160, 48, 0.45);
+  --shadow-focus: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--focus-ring);
+  --shadow-dock: 0 12px 32px rgba(42, 40, 38, 0.12);
 
   /* Tonos de estado para dashboards (chips, barras, pills). Valores propios por
      tema: los pasteles de la paleta (hg-green-100, danger-bg) no funcionan sobre
@@ -188,7 +219,31 @@
   --text-strong: var(--hg-cream);
   --text-body: #b3b0a8;
   --text-muted: var(--hg-gray);
+  --text-link: #a8c4a0;
+  --text-accent: #e8530a;
   --border-subtle: rgba(250, 243, 232, 0.1);
+
+  --focus-ring: #faf3e8;
+  --shadow-focus: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--focus-ring);
+  --shadow-dock: 0 12px 32px rgba(0, 0, 0, 0.35);
+
+  --dimension-p5: #7f9bb8;
+  --dim-carrera-ink: #e8530a;
+  --dim-proposito-ink: #c8a76e;
+  --dim-relaciones-ink: #6fa37a;
+  --dim-salud-ink: #a8c4a0;
+  --dim-paz-ink: #7f9bb8;
+  --dim-estabilidad-ink: #e8a030;
+  --dim-tint-base: var(--surface-sunken);
+
+  --color-success: #a8c4a0;
+  --color-success-bg: rgba(74, 122, 84, 0.22);
+  --color-warning: #e8a030;
+  --color-warning-bg: rgba(232, 160, 48, 0.18);
+  --color-danger: #e58060;
+  --color-danger-bg: rgba(184, 58, 26, 0.22);
+  --color-info: #7f9bb8;
+  --color-info-bg: rgba(127, 155, 184, 0.18);
 
   --tone-done: #6fa57b;
   --tone-open: #8fa3b8;
@@ -248,7 +303,7 @@
     color: var(--text-body);
   }
   .eyebrow-accent {
-    color: var(--color-accent);
+    color: var(--text-accent);
   }
   .body-sm {
     font-size: 0.875rem;

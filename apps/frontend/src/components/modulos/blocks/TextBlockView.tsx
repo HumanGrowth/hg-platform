@@ -241,7 +241,7 @@ function SolutionBody({
           )}
           // Glow POSITIVO (verde success), no el color del pilar — "Probá esto"
           // es una acción/logro, no una alerta.
-          style={{ "--glow-color": "color-mix(in srgb, var(--color-success) 55%, transparent)" } as React.CSSProperties}
+          style={{ "--glow-color": "color-mix(in srgb, var(--color-success-fill) 55%, transparent)" } as React.CSSProperties}
           aria-hidden
         >
           <Lightbulb size={18} strokeWidth={2} />

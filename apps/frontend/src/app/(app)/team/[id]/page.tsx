@@ -407,7 +407,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
           <button
             type="button"
             onClick={() => confirmCode && void doUnassign(confirmCode)}
-            className="rounded-md bg-danger px-5 py-2 font-sans text-sm font-semibold text-white hover:opacity-90"
+            className="rounded-md bg-danger-fill px-5 py-2 font-sans text-sm font-semibold text-white hover:opacity-90"
           >
             Quitar
           </button>
@@ -435,7 +435,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
           <button
             type="button"
             onClick={() => confirmCustomPath && void doUnassignCustomPath(confirmCustomPath.id)}
-            className="rounded-md bg-danger px-5 py-2 font-sans text-sm font-semibold text-white hover:opacity-90"
+            className="rounded-md bg-danger-fill px-5 py-2 font-sans text-sm font-semibold text-white hover:opacity-90"
           >
             Quitar
           </button>
@@ -463,7 +463,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
           <button
             type="button"
             onClick={() => confirmPillarGroup && void doUnassignPillarGroup(confirmPillarGroup)}
-            className="rounded-md bg-danger px-5 py-2 font-sans text-sm font-semibold text-white hover:opacity-90"
+            className="rounded-md bg-danger-fill px-5 py-2 font-sans text-sm font-semibold text-white hover:opacity-90"
           >
             Quitar
           </button>

@@ -20,8 +20,8 @@ import { formatRelativeTime, formatShortDate } from "@/lib/utils";
 function memberStatus(lastActive: string | null): { label: string; dot: string } {
   if (!lastActive) return { label: "Nunca entró", dot: "bg-fg-subtle" };
   const days = (Date.now() - new Date(lastActive).getTime()) / 86_400_000;
-  if (days <= 7) return { label: "Activo", dot: "bg-success" };
-  if (days <= 21) return { label: "En riesgo", dot: "bg-warning" };
+  if (days <= 7) return { label: "Activo", dot: "bg-success-fill" };
+  if (days <= 21) return { label: "En riesgo", dot: "bg-warning-fill" };
   return { label: "Inactivo", dot: "bg-danger" };
 }
 

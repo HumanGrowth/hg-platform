@@ -186,7 +186,7 @@ export default function PlanAccionPage() {
                     className={cn(
                       "flex h-7 w-7 items-center justify-center rounded-md border",
                       t.is_completed
-                        ? "border-success bg-success text-white"
+                        ? "border-success-fill bg-success-fill text-white"
                         : "border-border text-fg-muted hover:border-primary hover:text-primary",
                     )}
                   >

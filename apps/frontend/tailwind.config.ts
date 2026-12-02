@@ -25,15 +25,15 @@ const config: Config = {
     extend: {
       colors: {
         // ---- Brand core -------------------------------------------------
-        "hg-green": { DEFAULT: "#4a7a54", 700: "#3c6444", 100: "#e3ebdf" },
-        "hg-amber": { DEFAULT: "#e8a030", 600: "#ce8a1f" },
+        "hg-green": { DEFAULT: "#4a7a54", 700: "#3c6444", 300: "#6fa37a", 100: "#e3ebdf" },
+        "hg-amber": { DEFAULT: "#e8a030", 600: "#ce8a1f", 800: "#8f5a0c" },
         "hg-orange": { DEFAULT: "#e8530a", 700: "#c4440a" },
-        "hg-gold": { DEFAULT: "#c8a76e" },
+        "hg-gold": { DEFAULT: "#c8a76e", 800: "#7d6232" },
         "hg-sage": { DEFAULT: "#a8c4a0" },
 
         "hg-ink": { DEFAULT: "#1a1a1a" },
         "hg-charcoal": { DEFAULT: "#2a2826" },
-        "hg-slate": { DEFAULT: "#2c3e50" },
+        "hg-slate": { DEFAULT: "#2c3e50", 300: "#7f9bb8" },
         "hg-olive-gray": { DEFAULT: "#6b7061" },
         "hg-gray": { DEFAULT: "#8e8e8e" },
         "hg-cream": { DEFAULT: "#faf3e8" },
@@ -77,9 +77,23 @@ const config: Config = {
         },
 
         // Feedback (semantic pairs)
-        success: { DEFAULT: "var(--color-success)", bg: "var(--color-success-bg)" },
-        warning: { DEFAULT: "var(--color-warning)", bg: "var(--color-warning-bg)" },
-        danger: { DEFAULT: "var(--color-danger)", bg: "var(--color-danger-bg)" },
+        // DEFAULT = texto · fill = relleno · bg = fondo tenue.
+        // Son CSS vars: NO admiten modificador de opacidad (`bg-danger/10` sale inválido).
+        success: {
+          DEFAULT: "var(--color-success)",
+          fill: "var(--color-success-fill)",
+          bg: "var(--color-success-bg)",
+        },
+        warning: {
+          DEFAULT: "var(--color-warning)",
+          fill: "var(--color-warning-fill)",
+          bg: "var(--color-warning-bg)",
+        },
+        danger: {
+          DEFAULT: "var(--color-danger)",
+          fill: "var(--danger-fill)",
+          bg: "var(--color-danger-bg)",
+        },
         info: { DEFAULT: "var(--color-info)", bg: "var(--color-info-bg)" },
 
         // Tonos de estado de dashboards (valores por tema en globals.css).
@@ -102,10 +116,37 @@ const config: Config = {
           p2: "#c8a76e", // Propósito — gold
           p3: "#4a7a54", // Relaciones — green (primary)
           p4: "#a8c4a0", // Salud — sage
-          p5: "#2c3e50", // Paz interior — slate
+          p5: "var(--dimension-p5)", // Paz interior — slate (aclara en oscuro)
           p6: "#e8a030", // Estabilidad — amber (era gray)
         },
+        // Dimensión como TEXTO/ícono: `text-dimension-ink-pN`.
+        "dimension-ink": {
+          p1: "var(--dim-carrera-ink)",
+          p2: "var(--dim-proposito-ink)",
+          p3: "var(--dim-relaciones-ink)",
+          p4: "var(--dim-salud-ink)",
+          p5: "var(--dim-paz-ink)",
+          p6: "var(--dim-estabilidad-ink)",
+        },
+        // Fondo tenue de dimensión (badges): `bg-dimension-tint-pN`.
+        "dimension-tint": {
+          p1: "color-mix(in srgb, var(--dimension-p1) 8%, var(--dim-tint-base))",
+          p2: "color-mix(in srgb, var(--dimension-p2) 8%, var(--dim-tint-base))",
+          p3: "color-mix(in srgb, var(--dimension-p3) 8%, var(--dim-tint-base))",
+          p4: "color-mix(in srgb, var(--dimension-p4) 8%, var(--dim-tint-base))",
+          p5: "color-mix(in srgb, var(--dimension-p5) 8%, var(--dim-tint-base))",
+          p6: "color-mix(in srgb, var(--dimension-p6) 8%, var(--dim-tint-base))",
+        },
       },
+      // Solo texto: las clases quedan `text-link`, `text-accent`, `text-on-primary`.
+      textColor: {
+        link: "var(--text-link)",
+        accent: "var(--text-accent)",
+        "on-primary": "var(--on-primary)",
+      },
+      // Anillo de foco del DS: `focus-visible:ring-2 ring-focus ring-offset-2`.
+      ringColor: { focus: "var(--focus-ring)" },
+      ringOffsetColor: { DEFAULT: "var(--surface-page)" },
       fontFamily: {
         // DS v2 · tres tiers separados
         display: [
@@ -201,6 +242,7 @@ const config: Config = {
         lg: "16px",
         xl: "24px",
         "2xl": "24px",
+        glass: "var(--glass-radius)", // 22px
         full: "9999px",
         pill: "9999px",
       },
@@ -209,7 +251,11 @@ const config: Config = {
         sm: "0 2px 6px rgba(42, 40, 38, 0.08)",
         md: "0 6px 18px rgba(42, 40, 38, 0.10)",
         lg: "0 16px 40px rgba(42, 40, 38, 0.14)",
-        focus: "0 0 0 3px rgba(232, 160, 48, 0.45)",
+        focus: "var(--shadow-focus)",
+        glass: "var(--glass-shadow)",
+        "glow-green": "var(--glass-glow-green)",
+        "glow-amber": "var(--glass-glow-amber)",
+        dock: "var(--shadow-dock)",
       },
       transitionTimingFunction: {
         out: "cubic-bezier(0.22, 1, 0.36, 1)",
