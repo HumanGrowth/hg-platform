@@ -11,6 +11,7 @@ import {
 } from "recharts";
 
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { BRAND, CHART } from "@/lib/brand-colors";
 import { dimensionByCareerPath } from "@/lib/dimensions";
 import { cn } from "@/lib/utils";
 
@@ -46,16 +47,16 @@ const ORDER: CareerPathCode[] = ["P1", "P2", "P3", "P4", "P5", "P6"];
 const SIZE_PX: Record<RadarSize, number> = { mini: 120, medium: 300, large: 440 };
 const FILL_MS = 5200;
 
-const GREEN = "#4A7A54"; // --hg-green
-const GREEN_100 = "#E3EBDF"; // --hg-green-100
-const NEUTRAL_LIGHT = "#6B7061"; // --hg-olive-gray (overlay previo, tema light)
-const NEUTRAL_DARK = "#B3B0A8"; // --fg-muted bajo [data-theme="dark"] (mismo tono que el resto de la app)
+const GREEN = BRAND.green;
+const GREEN_100 = BRAND.green100;
+const NEUTRAL_LIGHT = BRAND.oliveGray; // overlay previo, tema light
+const NEUTRAL_DARK = CHART.neutralOnDark; // --text-body en oscuro
 // Recharts pinta SVG con atributos stroke/fill directos — no hereda `currentColor`
 // ni CSS vars de forma confiable entre navegadores, así que el grid y las
 // líneas neutras se resuelven en JS según el tema (bug reportado: la
 // spiderweb era casi invisible en dark con el stroke fijo pensado para claro).
-const GRID_STROKE_LIGHT = "rgba(26,26,26,0.12)";
-const GRID_STROKE_DARK = "rgba(250,243,232,0.22)";
+const GRID_STROKE_LIGHT = CHART.gridLight;
+const GRID_STROKE_DARK = CHART.gridDark;
 
 export function Radar({
   values,
@@ -222,8 +223,8 @@ export function Radar({
         <RechartsRadar
           name="score"
           dataKey="value"
-          stroke="#E8530A"
-          fill="#E8530A"
+          stroke={BRAND.orange}
+          fill={BRAND.orange}
           fillOpacity={state === "empty" ? 0 : 0.25}
           isAnimationActive={false}
         />
@@ -246,7 +247,7 @@ export function Radar({
             <span
               aria-hidden
               className="inline-block h-2.5 w-2.5 rounded-full"
-              style={{ background: "#E8530A" }}
+              style={{ background: BRAND.orange }}
             />
             {hasPrevious ? "Ahora" : "Estado actual"}
           </span>

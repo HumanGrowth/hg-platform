@@ -6,7 +6,7 @@ import { Reveal } from "@/components/marketing/fx/Reveal";
 import { RotatingWord } from "@/components/marketing/fx/RotatingWord";
 import { WordReveal } from "@/components/marketing/fx/WordReveal";
 import { useMarketingCopy } from "@/components/marketing/LanguageProvider";
-import { DIM_COLORS } from "@/components/marketing/fx/dim-colors";
+import { DIM_COLORS } from "@/lib/brand-colors";
 import { PhotoFrame } from "@/components/marketing/people/PhotoFrame";
 import { BrowserFrame, PhoneFrame } from "@/components/marketing/platform/DeviceFrames";
 import { showHumanize } from "@/lib/flags";

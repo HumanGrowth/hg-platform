@@ -55,7 +55,7 @@ export function getStreakSummary(streak: StreakDay[]): StreakSummary {
 //   - El color NUNCA es el único portador de significado: cada widget incluye una
 //     <table> sr-only con los datos exactos + tooltips con texto, y los heatmaps
 //     llevan una leyenda "menos → más".
-//   - Texto sobre fondos: fg (#1A1A1A) y fg-muted (warm-600) sobre cream/bg-raised
+//   - Texto sobre fondos: fg y fg-muted (warm-600) sobre cream/bg-raised
 //     superan 4.5:1 (AA texto normal).
 //   - Las celdas/barras de color son decorativas (los datos se leen de la tabla),
 //     por lo que no requieren ratio de texto; aun así la escala mantiene saltos

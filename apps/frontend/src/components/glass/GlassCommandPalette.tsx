@@ -156,7 +156,7 @@ export function GlassCommandPalette() {
       {open && (
         <div
           className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh]"
-          style={{ background: "rgba(42,40,38,0.28)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)" }}
+          style={{ background: "var(--overlay-scrim)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)" }}
           onMouseDown={close}
         >
           <div

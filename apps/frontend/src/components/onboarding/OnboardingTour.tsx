@@ -196,7 +196,7 @@ function TourInner({
 
       <div
         className="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-primary"
-        style={{ background: "color-mix(in srgb, var(--hg-primary) 12%, transparent)" }}
+        style={{ background: "color-mix(in srgb, var(--color-primary) 12%, transparent)" }}
       >
         <Icon size={28} strokeWidth={1.75} aria-hidden />
       </div>
@@ -253,25 +253,25 @@ function TourInner({
         {/* Overlay oscuro con hueco (box-shadow gigante) sobre el elemento. */}
         <div
           aria-hidden
-          className="pointer-events-none fixed rounded-[10px] transition-all duration-300"
+          className="pointer-events-none fixed rounded-md transition-all duration-300"
           style={{
             top: spot.top,
             left: spot.left,
             width: spot.width,
             height: spot.height,
-            boxShadow: "0 0 0 9999px rgba(0,0,0,0.55)",
+            boxShadow: "0 0 0 9999px var(--overlay-scrim)",
           }}
         />
         {/* Anillo pulsante alrededor del hueco. */}
         <div
           aria-hidden
-          className="pointer-events-none fixed rounded-[10px] transition-all duration-300 motion-safe:animate-pulse"
+          className="pointer-events-none fixed rounded-md transition-all duration-300 motion-safe:animate-pulse"
           style={{
             top: spot.top,
             left: spot.left,
             width: spot.width,
             height: spot.height,
-            boxShadow: "0 0 0 3px var(--hg-primary), 0 0 20px rgba(74,122,84,0.6)",
+            boxShadow: "0 0 0 3px var(--color-primary), 0 0 20px color-mix(in srgb, var(--hg-green) 60%, transparent)",
           }}
         />
         {/* Card del paso, anclado cerca del elemento. */}

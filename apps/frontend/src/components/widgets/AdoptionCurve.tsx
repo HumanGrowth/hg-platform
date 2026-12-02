@@ -3,13 +3,14 @@
 import * as React from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+import { BRAND } from "@/lib/brand-colors";
 import type { AdoptionMonthPoint } from "@/lib/types";
 import { formatMonthShort, usePrefersReducedMotion } from "@/lib/widget-utils";
 
 import { WidgetSrTable } from "./WidgetSrTable";
 
 // Excepción a los 12 px mínimos: los ejes usan 10 px para que entren las etiquetas.
-const FOREST = "#4A7A54";
+const FOREST = BRAND.green;
 
 interface TooltipProps {
   active?: boolean;

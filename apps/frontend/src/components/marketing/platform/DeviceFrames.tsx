@@ -1,5 +1,11 @@
 import { cn } from "@/lib/utils";
 
+// Grises del marco del dispositivo: imitan hardware, no son tokens del DS.
+const BEZEL = "bg-[#0b0a09]";
+const WINDOW = "bg-[#1a1816]";
+const WINDOW_BAR = "bg-[#100f0e]";
+const WINDOW_DOT = "h-2.5 w-2.5 rounded-full bg-[#4a4541]";
+
 const BASE = "/marketing/plataforma";
 
 /** Ventana de navegador con la captura desktop (1440 px de ancho) recortada arriba. */
@@ -18,15 +24,16 @@ export function BrowserFrame({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[14px] border border-white/15 bg-[#1a1816] shadow-[0_40px_90px_rgba(0,0,0,0.5)]",
+        "overflow-hidden rounded-[14px] border border-white/15 shadow-device",
+        WINDOW,
         className,
       )}
     >
-      <div className="flex h-[34px] items-center gap-[7px] border-b border-white/[0.08] bg-[#100f0e] px-3.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#4a4541]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#4a4541]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#4a4541]" />
-        <span className="ml-3.5 rounded-full bg-white/[0.06] px-3.5 py-1 text-micro text-[#8e8e8e]">
+      <div className={cn("flex h-[34px] items-center gap-[7px] border-b border-white/[0.08] px-3.5", WINDOW_BAR)}>
+        <span className={WINDOW_DOT} />
+        <span className={WINDOW_DOT} />
+        <span className={WINDOW_DOT} />
+        <span className="ml-3.5 rounded-full bg-white/[0.06] px-3.5 py-1 text-micro text-hg-cream/60">
           app.humangrowth.io
         </span>
       </div>
@@ -60,7 +67,8 @@ export function PhoneFrame({
   return (
     <div
       className={cn(
-        "rounded-[2.4rem] border border-white/[0.18] bg-[#0b0a09] p-[7px] shadow-[0_30px_70px_rgba(0,0,0,0.55)]",
+        "rounded-[2.4rem] border border-white/[0.18] p-[7px] shadow-device",
+        BEZEL,
         className,
       )}
     >

@@ -104,7 +104,7 @@ export function PerspectiveDetailContent({ post }: { post: Perspective }) {
                     href={post.whitepaper.pdf_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="fx-cta fx-cta-shine group relative inline-flex w-fit items-center gap-2 overflow-hidden rounded-xl bg-primary px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_30px_-10px_rgba(74,122,84,0.8)] hover:bg-primary-hover"
+                    className="fx-cta fx-cta-shine group relative inline-flex w-fit items-center gap-2 overflow-hidden rounded-xl bg-primary px-6 py-3.5 text-[15px] font-semibold text-white shadow-cta hover:bg-primary-hover"
                   >
                     <span className="relative z-10">
                       <Tr k="perspectivesUi.downloadPdf" />

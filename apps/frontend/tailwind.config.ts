@@ -251,6 +251,10 @@ const config: Config = {
         "glow-green": "var(--glass-glow-green)",
         "glow-amber": "var(--glass-glow-amber)",
         dock: "var(--shadow-dock)",
+        selected: "var(--shadow-selected)",
+        "selected-amber": "var(--shadow-selected-amber)",
+        cta: "var(--shadow-cta)",
+        device: "var(--shadow-device)",
       },
       transitionTimingFunction: {
         out: "cubic-bezier(0.22, 1, 0.36, 1)",

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+import { BRAND, CHART } from "@/lib/brand-colors";
 import type { InactivityBuckets } from "@/lib/types";
 import { usePrefersReducedMotion } from "@/lib/widget-utils";
 
@@ -11,11 +12,11 @@ import { WidgetSrTable } from "./WidgetSrTable";
 // success → warning → danger según gravedad de la inactividad (umbral 21d).
 // Excepción a los 12 px mínimos: los ejes usan 10 px para que entren las etiquetas.
 const STAGES: { key: keyof InactivityBuckets; label: string; fill: string }[] = [
-  { key: "active_7d", label: "Activos (≤7d)", fill: "#4A7A54" },
-  { key: "d8_21", label: "8-21 días", fill: "#A8C4A0" },
-  { key: "d22_30", label: "22-30 días", fill: "#E8A030" },
-  { key: "gt_30", label: "+30 días", fill: "#B83A1A" },
-  { key: "never_active", label: "Nunca", fill: "#6B7061" },
+  { key: "active_7d", label: "Activos (≤7d)", fill: BRAND.green },
+  { key: "d8_21", label: "8-21 días", fill: BRAND.sage },
+  { key: "d22_30", label: "22-30 días", fill: BRAND.amber },
+  { key: "gt_30", label: "+30 días", fill: CHART.danger },
+  { key: "never_active", label: "Nunca", fill: BRAND.oliveGray },
 ];
 
 interface TooltipProps {

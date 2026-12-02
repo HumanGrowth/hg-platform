@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useMarketingCopy } from "@/components/marketing/LanguageProvider";
 import { useShouldAnimate } from "@/lib/motion/useShouldAnimate";
 
-import { DIM_COLORS } from "./dim-colors";
+import { DIM_COLORS } from "@/lib/brand-colors";
 
 /** Palabra que rota entre las 6 dimensiones, con el color de cada una. */
 export function RotatingWord({ className }: { className?: string }) {

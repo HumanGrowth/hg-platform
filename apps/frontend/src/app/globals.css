@@ -188,6 +188,10 @@
   --shadow-lg: 0 16px 40px rgba(42, 40, 38, 0.14);
   --shadow-focus: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--focus-ring);
   --shadow-dock: 0 12px 32px rgba(42, 40, 38, 0.12);
+  --shadow-selected: inset 0 0 0 1px rgba(74, 122, 84, 0.35);         /* ítem activo de nav */
+  --shadow-selected-amber: inset 0 0 0 1px rgba(232, 160, 48, 0.45);  /* acceso a admin */
+  --shadow-cta: 0 10px 30px -10px rgba(74, 122, 84, 0.8);             /* CTA de marketing */
+  --shadow-device: 0 36px 80px rgba(0, 0, 0, 0.5);                    /* marcos de dispositivo */
 
   /* Tonos de estado para dashboards (chips, barras, pills). Valores propios por
      tema: los pasteles de la paleta (hg-green-100, danger-bg) no funcionan sobre

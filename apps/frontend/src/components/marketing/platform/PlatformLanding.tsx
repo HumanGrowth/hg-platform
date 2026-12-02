@@ -12,6 +12,7 @@ import { HugieChatPreview } from "@/components/marketing/hugie/HugieChatPreview"
 import { HugieFunctions } from "@/components/marketing/hugie/HugieFunctions";
 import { HugieOrb } from "@/components/marketing/HugieOrb";
 import { BrowserFrame, PhoneFrame } from "@/components/marketing/platform/DeviceFrames";
+import { ROLE_COLORS } from "@/lib/brand-colors";
 import { showHumanize } from "@/lib/flags";
 import { cn } from "@/lib/utils";
 
@@ -41,8 +42,6 @@ const VIEW_ICONS = [
   <Users key="l" size={20} strokeWidth={1.8} className="text-hg-amber-600" aria-hidden />,
   <LayoutGrid key="r" size={20} strokeWidth={1.8} className="text-hg-orange" aria-hidden />,
 ];
-
-const ROLE_ACCENT = ["#a8c4a0", "#e8a030", "#f3a57c"];
 
 function Bullets({ items }: { items: readonly string[] }) {
   return (
@@ -204,11 +203,11 @@ export function PlatformLanding() {
                   "flex h-full cursor-pointer items-start gap-3.5 p-5 text-left transition-all duration-300 md:p-6",
                   active ? "" : "opacity-70 hover:opacity-100",
                 )}
-                style={active ? { boxShadow: `0 0 0 2px ${ROLE_ACCENT[i]}` } : undefined}
+                style={active ? { boxShadow: `0 0 0 2px ${ROLE_COLORS[i]}` } : undefined}
               >
                 <span
                   className="glass-fill flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl"
-                  style={active ? { background: `${ROLE_ACCENT[i]}26` } : undefined}
+                  style={active ? { background: `${ROLE_COLORS[i]}26` } : undefined}
                 >
                   {VIEW_ICONS[i]}
                 </span>
@@ -237,11 +236,11 @@ export function PlatformLanding() {
                 <Reveal variant="scale">
                   <div
                     className="glass-surface flex flex-col items-center gap-2 rounded-[32px] border p-10 text-center md:p-16"
-                    style={{ borderColor: `${f.roleColor}59` }}
+                    style={{ borderColor: `${ROLE_COLORS[f.roleIndex]}59` }}
                   >
                     <span
                       className="inline-flex w-fit rounded-full px-[11px] py-[5px] text-micro font-bold uppercase tracking-[0.08em] text-hg-ink"
-                      style={{ background: f.roleColor }}
+                      style={{ background: ROLE_COLORS[f.roleIndex] }}
                     >
                       {f.role}
                     </span>
@@ -274,7 +273,7 @@ export function PlatformLanding() {
                     <div className="flex flex-col gap-1">
                       <span
                         className="inline-flex w-fit rounded-full px-[11px] py-[5px] text-micro font-bold uppercase tracking-[0.08em] text-hg-ink"
-                        style={{ background: f.roleColor }}
+                        style={{ background: ROLE_COLORS[f.roleIndex] }}
                       >
                         {f.role}
                       </span>

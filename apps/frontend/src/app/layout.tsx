@@ -9,6 +9,7 @@ import {
 import { GlassTileBackdrop } from "@/components/glass/GlassTileBackdrop";
 import { Toaster } from "@/components/Toaster";
 import { ThemeProvider, type HgTheme } from "@/components/theme/ThemeProvider";
+import { BRAND } from "@/lib/brand-colors";
 
 import "./globals.css";
 
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
       { url: "/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
     ],
     apple: "/favicon/apple-touch-icon.png",
-    other: [{ rel: "mask-icon", url: "/favicon/safari-pinned-tab.svg", color: "#4A7A54" }],
+    other: [{ rel: "mask-icon", url: "/favicon/safari-pinned-tab.svg", color: BRAND.green }],
   },
   openGraph: {
     type: "website",
@@ -80,7 +81,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4A7A54",
+  themeColor: BRAND.green,
   // Sin viewport-fit=cover, env(safe-area-inset-*) vale 0 y el dock/player
   // quedan bajo el home indicator / barra de URL inferior en móvil.
   viewportFit: "cover",

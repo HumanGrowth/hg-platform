@@ -10,7 +10,7 @@ const twMerge = extendTailwindMerge({
         { text: ["micro", "md", "h1", "h2", "h3", "h4", "display-m", "display-l", "display-xl"] },
       ],
       rounded: [{ rounded: ["glass", "pill"] }],
-      shadow: [{ shadow: ["focus", "glass", "glow-green", "glow-amber", "dock"] }],
+      shadow: [{ shadow: ["focus", "glass", "glow-green", "glow-amber", "dock", "selected", "selected-amber", "cta", "device"] }],
     },
   },
 });

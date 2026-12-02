@@ -3,6 +3,7 @@ import { Reveal } from "@/components/marketing/fx/Reveal";
 import { WordReveal } from "@/components/marketing/fx/WordReveal";
 import { HugieOrb } from "@/components/marketing/HugieOrb";
 import { StandaloneShell } from "@/components/marketing/StandaloneShell";
+import { DIM_GRADIENT } from "@/lib/brand-colors";
 
 export const metadata = { title: "Página no encontrada — Human Growth" };
 
@@ -16,7 +17,7 @@ export default function NotFound() {
         </Reveal>
         <Reveal>
           <p className="display m-0 bg-clip-text text-[96px] leading-none text-transparent md:text-[160px]" style={{
-            backgroundImage: "linear-gradient(90deg,#e8530a,#c8a76e,#4a7a54,#a8c4a0,#7f9bb8,#e8a030)",
+            backgroundImage: DIM_GRADIENT,
           }}>
             404
           </p>

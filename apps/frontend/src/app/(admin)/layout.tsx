@@ -70,7 +70,7 @@ function AdminNavLink({
       className={cn(
         "flex items-center gap-2 rounded-xl px-3 py-2 font-sans text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         active
-          ? "bg-hg-green-100/90 text-hg-green-700 shadow-[inset_0_0_0_1px_rgba(74,122,84,0.35)]"
+          ? "bg-hg-green-100/90 text-hg-green-700 shadow-selected"
           : "glass-hover-bg text-fg",
       )}
     >

@@ -16,12 +16,12 @@ export function HomeCTAFinal() {
           <div
             aria-hidden
             className="pointer-events-none absolute -left-20 bottom-[-40%] h-[420px] w-[420px] rounded-full opacity-50 blur-3xl"
-            style={{ background: "radial-gradient(circle, rgba(74,122,84,0.7), transparent 70%)" }}
+            style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--hg-green) 70%, transparent), transparent 70%)" }}
           />
           <div
             aria-hidden
             className="pointer-events-none absolute -right-16 -top-1/3 h-[380px] w-[380px] rounded-full opacity-50 blur-3xl"
-            style={{ background: "radial-gradient(circle, rgba(232,83,10,0.5), transparent 70%)" }}
+            style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--hg-orange) 50%, transparent), transparent 70%)" }}
           />
           <div className="relative">
             <p className="eyebrow eyebrow-accent mb-5 flex justify-center">{c.eyebrow}</p>

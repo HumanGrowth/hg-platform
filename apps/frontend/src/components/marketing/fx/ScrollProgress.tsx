@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { DIM_COLORS } from "./dim-colors";
+import { DIM_COLORS } from "@/lib/brand-colors";
 
 /** Barra fina de progreso de lectura, con el degradado de las 6 dimensiones. */
 export function ScrollProgress() {

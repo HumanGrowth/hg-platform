@@ -19,7 +19,7 @@ export default function Quote() {
           <div
             aria-hidden
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-40 blur-3xl"
-            style={{ background: "radial-gradient(circle, rgba(232,160,48,0.6), transparent 70%)" }}
+            style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--hg-amber) 60%, transparent), transparent 70%)" }}
           />
           <div className="eyebrow eyebrow-accent relative mb-7">{c.quote.eyebrow}</div>
           <QuoteMark size={72} tone="amber" className="relative mb-6" />
@@ -71,7 +71,7 @@ function QuotePortrait() {
             <div
               aria-hidden
               className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full opacity-40 blur-3xl"
-              style={{ background: "radial-gradient(circle, rgba(232,160,48,0.6), transparent 70%)" }}
+              style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--hg-amber) 60%, transparent), transparent 70%)" }}
             />
             <blockquote className="relative m-0 flex flex-col gap-5 md:pl-[184px]">
               <p className="eyebrow eyebrow-accent m-0">{c.quote.eyebrow}</p>

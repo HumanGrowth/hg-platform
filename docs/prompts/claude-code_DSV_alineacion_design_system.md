@@ -139,12 +139,12 @@ Separá con cuidado **relleno** y **texto**: hoy `success`/`warning` se usan par
 - [x] Naranja como progreso o selección: `DimensionCatalog` (~314, ~376) y `PathRoute` (~167) → verde.
 - [x] `bg-dimension-p1` en `StreakHeatmap` y `widget-utils` es relleno de datos: **no tocar**.
 
-### DSV-06 · Valores sueltos — ⬜ TODO
-- [ ] Un solo origen para los colores de dimensión en JS: si un componente necesita el hex (SVG, canvas, gráficos de Recharts, badge kit), que lo lea de **un** módulo (`lib/brand-colors.ts`) que espeje los tokens. Eliminar `components/marketing/fx/dim-colors.ts` y los duplicados en `growth-paths.ts`, `radar-model.ts`, `Radar.tsx`, `ProgressRingsByPath.tsx`, `badge-kit/dimension-adapter.ts`, `Footer.tsx`, `not-found.tsx`.
-- [ ] `lib/locales/es.ts` y `en.ts`: sacar `roleColor` (hex dentro del copy) y resolver el color en el componente desde tokens.
-- [ ] Colores arbitrarios de Tailwind (`badge.tsx`, `PathCard` `text-[#B3B0A8]`, `DeviceFrames`) → tokens. `DeviceFrames` puede conservar los grises del marco del dispositivo si no existen como token; agrupalos en constantes con comentario.
-- [ ] `rgba` inline (`SpatialCanvas`, `Quote`, `HomeCTAFinal`, `OnboardingTour`, `GlassCommandPalette`, layout de admin) → variables existentes (`--glass-ambient-*`, `--glass-glow-*`, `--overlay-scrim`) o nuevas variables documentadas.
-- [ ] Estilos inline con color (`MentorStrip`, `Footer`, `Radar`, `not-found`) → clases o variables.
+### DSV-06 · Valores sueltos — ✅ DONE
+- [x] Un solo origen para los colores de dimensión en JS: si un componente necesita el hex (SVG, canvas, gráficos de Recharts, badge kit), que lo lea de **un** módulo (`lib/brand-colors.ts`) que espeje los tokens. Eliminar `components/marketing/fx/dim-colors.ts` y los duplicados en `growth-paths.ts`, `radar-model.ts`, `Radar.tsx`, `ProgressRingsByPath.tsx`, `badge-kit/dimension-adapter.ts`, `Footer.tsx`, `not-found.tsx`.
+- [x] `lib/locales/es.ts` y `en.ts`: sacar `roleColor` (hex dentro del copy) y resolver el color en el componente desde tokens.
+- [x] Colores arbitrarios de Tailwind (`badge.tsx`, `PathCard` `text-[#B3B0A8]`, `DeviceFrames`) → tokens. `DeviceFrames` puede conservar los grises del marco del dispositivo si no existen como token; agrupalos en constantes con comentario.
+- [x] `rgba` inline (`SpatialCanvas`, `Quote`, `HomeCTAFinal`, `OnboardingTour`, `GlassCommandPalette`, layout de admin) → variables existentes (`--glass-ambient-*`, `--glass-glow-*`, `--overlay-scrim`) o nuevas variables documentadas.
+- [x] Estilos inline con color (`MentorStrip`, `Footer`, `Radar`, `not-found`) → clases o variables.
 
 ### DSV-07 · Vidrio, radios, copy y alias — ⬜ TODO
 - [ ] `GlassTileBackdrop`: blur 38 → 26 px (`--glass-blur-deep`).
@@ -198,6 +198,6 @@ Commits sugeridos: `refactor(DSV-01): tokens del design system v1` · `refactor(
 | DSV-03 Dimensión como texto | ✅ |
 | DSV-04 Tipografía | ✅ |
 | DSV-05 Contraste y color | ✅ |
-| DSV-06 Valores sueltos | ⬜ |
+| DSV-06 Valores sueltos | ✅ |
 | DSV-07 Vidrio, radios, copy y alias | ⬜ |
 | DSV-08 Barandas automáticas | ⬜ |

@@ -29,7 +29,7 @@ export function PathCard({ path, cohortLabel }: { path: Path; cohortLabel?: stri
         <div className="eyebrow" style={{ color: dark ? "var(--hg-amber)" : "var(--hg-orange-700)" }}>
           {path.category}
         </div>
-        <span className={`body-xs ${dark ? "text-[#B3B0A8]" : "text-fg-muted"}`}>{path.meta}</span>
+        <span className={`body-xs ${dark ? "text-hg-cream/70" : "text-fg-muted"}`}>{path.meta}</span>
       </div>
       <h3
         className="display m-0 transition-transform duration-300 group-hover:translate-x-1"
@@ -37,7 +37,7 @@ export function PathCard({ path, cohortLabel }: { path: Path; cohortLabel?: stri
       >
         {path.title}
       </h3>
-      <p className={`mt-auto text-sm leading-[1.5] ${dark ? "text-[#B3B0A8]" : "text-fg-muted"}`}>{path.body}</p>
+      <p className={`mt-auto text-sm leading-[1.5] ${dark ? "text-hg-cream/70" : "text-fg-muted"}`}>{path.body}</p>
       {path.cohort != null && (
         <div className="flex items-center justify-between">
           <div className="flex">
@@ -54,7 +54,7 @@ export function PathCard({ path, cohortLabel }: { path: Path; cohortLabel?: stri
               />
             ))}
           </div>
-          <span className={`font-sans tabular-nums text-xs ${dark ? "text-[#B3B0A8]" : "text-fg-muted"}`}>
+          <span className={`font-sans tabular-nums text-xs ${dark ? "text-hg-cream/70" : "text-fg-muted"}`}>
             {path.cohort} {cohortLabel}
           </span>
         </div>

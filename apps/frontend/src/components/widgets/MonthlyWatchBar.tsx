@@ -3,13 +3,14 @@
 import * as React from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+import { BRAND } from "@/lib/brand-colors";
 import type { MonthlyWatchPoint } from "@/lib/types";
 import { formatMonthShort, usePrefersReducedMotion } from "@/lib/widget-utils";
 
 import { WidgetSrTable } from "./WidgetSrTable";
 
 // Excepción a los 12 px mínimos: los ejes usan 10 px para que entren las etiquetas.
-const GOLD = "#C8A76E";
+const GOLD = BRAND.gold;
 
 interface TooltipProps {
   active?: boolean;

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { DIM_COLORS } from "@/components/marketing/fx/dim-colors";
+import { DIM_COLORS } from "@/lib/brand-colors";
 import { Reveal } from "@/components/marketing/fx/Reveal";
 import { SectionHeader } from "@/components/marketing/fx/SectionHeader";
 import { useMarketingCopy } from "@/components/marketing/LanguageProvider";

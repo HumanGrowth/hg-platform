@@ -1,6 +1,6 @@
 "use client";
 
-import { DIM_COLORS, hexToRgbTriplet } from "@/components/marketing/fx/dim-colors";
+import { DIM_COLORS, hexToRgbTriplet } from "@/lib/brand-colors";
 import { RevealGroup } from "@/components/marketing/fx/Reveal";
 import { SpotlightCard } from "@/components/marketing/fx/SpotlightCard";
 import { HexIcon } from "@/components/ui/hex-icon";
