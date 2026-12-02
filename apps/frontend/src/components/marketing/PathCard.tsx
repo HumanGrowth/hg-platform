@@ -26,7 +26,7 @@ export function PathCard({ path, cohortLabel }: { path: Path; cohortLabel?: stri
       style={{ ["--glow" as string]: dark ? "232,160,48" : "74,122,84" }}
     >
       <div className="flex items-start justify-between">
-        <div className="eyebrow" style={{ color: dark ? "var(--hg-amber)" : "var(--hg-orange-700)" }}>
+        <div className="eyebrow" style={{ color: dark ? "var(--hg-amber)" : "var(--text-accent)" }}>
           {path.category}
         </div>
         <span className={`body-xs ${dark ? "text-hg-cream/70" : "text-fg-muted"}`}>{path.meta}</span>

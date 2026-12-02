@@ -176,7 +176,7 @@ adoptado como direction v1 (ver [ADR-0003](adrs/ADR-0003-design-system-beta-as-v
 ### Stack
 
 - Next.js 14 App Router · React 18 · TypeScript estricto.
-- Tailwind con tokens del DS · `next/font` (Anton/Manrope/Instrument Serif/JetBrains Mono).
+- Tailwind con tokens del DS · `next/font` (Anton/Poppins/Manrope). Tokens y clases: `docs/design-system/DS_v1_tokens.md`.
 - Zustand (auth en memoria) · react-hook-form + zod · axios · Recharts · lucide-react.
 - Tests: Vitest + Testing Library.
 
@@ -225,8 +225,8 @@ shells de onboarding. Ver [ADR-0006](adrs/ADR-0006-marketing-palette-v1-and-adap
   `cream`), marca (`gold`/`forest`/`orange`/`amber`/`sage`), semánticos, `pillar.p1–p6`.
 - Tokens semánticos (`bg`/`fg`/`border`) siguen wired a CSS vars; sólo se remapeó
   su valor en `globals.css`. Aliases de compat para clases legacy de la app v1.
-- Fuentes (`next/font`): **Anton → Poppins** (display), **Manrope → Lato** (body),
-  Instrument Serif (serif), JetBrains Mono (mono).
+- Fuentes (`next/font`): **Anton** (display), **Poppins** (títulos y UI), **Manrope** (lectura y tablas, cifras
+  tabulares). Instrument Serif, Roboto y JetBrains Mono se retiraron (DSV-04).
 - Pilares v1: P1 orange · P2 gold · P3 forest · P4 sage · P5 slate · P6 warm.
 
 ### Route groups

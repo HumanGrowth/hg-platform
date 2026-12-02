@@ -43,6 +43,16 @@ axios · TanStack Query · Recharts · framer-motion · hls.js · lucide-react �
 
 - Solo tokens del design system (`globals.css`, `glass.css`, `tailwind.config.ts`); nada de hex
   hardcodeado. Componentes base en `components/ui/`, glass en `components/glass/`.
+- Tabla de tokens y clases (texto, ink de dimensión, relleno vs. texto, foco): `docs/design-system/DS_v1_tokens.md`.
+  Dimensión como texto = `text-dimension-ink-pN`; `bg-dimension-pN` es solo relleno. Verde como texto =
+  `text-link`; acento en texto chico = `text-accent`; `text-fg-subtle` solo en placeholder y deshabilitado.
+- Colores en JS (SVG, Recharts, badge kit, metadata): únicamente desde `lib/brand-colors.ts`.
+- Tipografía: Anton (display), Poppins (`font-heading`), Manrope (`font-sans`; cifras con `tabular-nums`). Mínimo
+  12 px (`text-micro`), salvo ejes de Recharts.
+- `data-theme="light|dark"` se puede anidar en un contenedor para fijar el tema de un subárbol.
+- **Barandas automáticas** en `src/test/design-tokens.test.ts`: falla si aparece un hex, `rgba()` literal o color
+  arbitrario de Tailwind fuera de la lista blanca, si `brand-colors.ts` se desfasa de `globals.css`, si un par
+  crítico baja de AA o si vuelven `font-mono`/`font-data`/Roboto/JetBrains.
 - **Sin confetti.** El éxito se marca con un glow sutil. Todo movimiento respeta
   `prefers-reduced-motion` (`lib/motion/useShouldAnimate.ts`).
 - Las metáforas SVG por pilar se usan en cards, headers de dimensión y completion card, **no en el

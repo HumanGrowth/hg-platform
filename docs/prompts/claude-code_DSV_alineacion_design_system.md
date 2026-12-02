@@ -153,11 +153,11 @@ Separá con cuidado **relleno** y **texto**: hoy `success`/`warning` se usan par
 - [x] Terminología: según §6 decisión 4 (por defecto «insignias» en toda la UI en español; en inglés «badges»). Solo copy, no nombres de código.
 - [x] Alias legados (`var(--fg)`, `var(--bg)`, etc.) en `ReflectionBlockView`, `Nav` → tokens nuevos. (`BlockScreenLayout` queda para UR.) Si ya no quedan usos, eliminar los alias de `globals.css` (cierra DS-07) y documentarlo.
 
-### DSV-08 · Barandas automáticas — ⬜ TODO
-- [ ] Test Vitest `src/test/design-tokens.test.ts` que recorra `src/**/*.{ts,tsx}` (excluyendo tests, `globals.css`, `glass.css`, `lib/brand-colors.ts` y una lista blanca comentada) y falle si encuentra hex, `rgba(` con valores literales o colores arbitrarios de Tailwind. Mensaje de error con archivo y línea.
-- [ ] Test de contraste: calcular en Vitest los ratios de los pares de tokens críticos (texto sobre crema, sobre `glass-fill-strong` claro, sobre `surface-page` oscuro; badges; botón primario; eyebrow de acento; cada `dim-*-ink`) y exigir ≥ 4.5:1 (≥ 3:1 solo para texto ≥ 24 px y controles). Los valores salen de un objeto exportado por `lib/brand-colors.ts` que debe coincidir con `globals.css` (un test compara ambos).
-- [ ] Test que falle si `font-mono`, `font-data`, `Roboto` o `JetBrains` vuelven a aparecer.
-- [ ] Documentar las barandas en `apps/frontend/CLAUDE.md` (§ Diseño y accesibilidad).
+### DSV-08 · Barandas automáticas — ✅ DONE
+- [x] Test Vitest `src/test/design-tokens.test.ts` que recorra `src/**/*.{ts,tsx}` (excluyendo tests, `globals.css`, `glass.css`, `lib/brand-colors.ts` y una lista blanca comentada) y falle si encuentra hex, `rgba(` con valores literales o colores arbitrarios de Tailwind. Mensaje de error con archivo y línea.
+- [x] Test de contraste: calcular en Vitest los ratios de los pares de tokens críticos (texto sobre crema, sobre `glass-fill-strong` claro, sobre `surface-page` oscuro; badges; botón primario; eyebrow de acento; cada `dim-*-ink`) y exigir ≥ 4.5:1 (≥ 3:1 solo para texto ≥ 24 px y controles). Los valores salen de un objeto exportado por `lib/brand-colors.ts` que debe coincidir con `globals.css` (un test compara ambos).
+- [x] Test que falle si `font-mono`, `font-data`, `Roboto` o `JetBrains` vuelven a aparecer.
+- [x] Documentar las barandas en `apps/frontend/CLAUDE.md` (§ Diseño y accesibilidad).
 
 ## 5. Calidad y verificación
 
@@ -200,4 +200,4 @@ Commits sugeridos: `refactor(DSV-01): tokens del design system v1` · `refactor(
 | DSV-05 Contraste y color | ✅ |
 | DSV-06 Valores sueltos | ✅ |
 | DSV-07 Vidrio, radios, copy y alias | ✅ |
-| DSV-08 Barandas automáticas | ⬜ |
+| DSV-08 Barandas automáticas | ✅ |
