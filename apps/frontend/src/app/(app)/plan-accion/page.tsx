@@ -161,7 +161,7 @@ export default function PlanAccionPage() {
               glass="strong"
               className={cn("mb-6 flex break-inside-avoid flex-col gap-2", t.is_completed && "opacity-60")}
             >
-              <span className="self-start rounded-full bg-bg-sunken px-2 py-0.5 font-sans text-[10.5px] font-semibold uppercase tracking-meta text-fg-muted">
+              <span className="self-start rounded-full bg-bg-sunken px-2 py-0.5 font-sans text-micro font-semibold uppercase tracking-meta text-fg-muted">
                 {dimName(t.dimension_code)}
               </span>
               <p className={cn("whitespace-pre-line text-sm text-fg", t.is_completed && "line-through")}>

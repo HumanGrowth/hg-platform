@@ -133,7 +133,7 @@ export function GlassSmartCard({
               transition={{ duration: 0.24 }}
               className="glass-fill-strong-flat mt-2 w-[210px] rounded-2xl glass-edge border p-2 shadow-md"
             >
-              <p className="mb-1.5 px-1.5 pt-1 font-sans text-[10.5px] font-semibold uppercase tracking-meta text-fg-subtle">
+              <p className="mb-1.5 px-1.5 pt-1 font-sans text-micro font-semibold uppercase tracking-meta text-fg-subtle">
                 Acciones IA
               </p>
               <ul className="flex flex-col gap-0.5">

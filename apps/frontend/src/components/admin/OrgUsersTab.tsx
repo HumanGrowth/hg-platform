@@ -178,7 +178,7 @@ export function OrgUsersTab({ org, onMutated }: { org: Org | null; onMutated: ()
                 <td className="hidden px-3 py-3 sm:px-5 text-sm text-fg-muted lg:table-cell">
                   {u.manager_id ? (nameById.get(u.manager_id) ?? "—") : "—"}
                 </td>
-                <td className="hidden px-3 py-3 sm:px-5 font-mono text-xs text-fg-muted lg:table-cell">
+                <td className="hidden px-3 py-3 sm:px-5 font-sans tabular-nums text-xs text-fg-muted lg:table-cell">
                   {u.last_active_at ? fmtDate(u.last_active_at) : "Nunca"}
                 </td>
                 <td className="px-3 py-3 sm:px-5">

@@ -42,7 +42,7 @@ export default function MentorStrip() {
               >
                 <Image src={m.img} alt={m.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                 <div
-                  className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase z-10"
+                  className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-micro font-bold uppercase z-10"
                   style={{
                     background: m.ring,
                     color: m.ring === "var(--hg-orange)" ? "#fff" : "var(--surface-page)",

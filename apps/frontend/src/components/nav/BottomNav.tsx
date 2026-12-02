@@ -31,7 +31,7 @@ export function BottomNav({ className }: { className?: string }) {
               href={item.href as Route}
               data-tour-id={`nav-${item.href.slice(1)}`}
               className={cn(
-                "flex flex-1 flex-col items-center justify-center gap-1 py-2.5 font-sans text-[11px] font-medium transition-colors",
+                "flex flex-1 flex-col items-center justify-center gap-1 py-2.5 font-sans text-micro font-medium transition-colors",
                 active ? "text-primary" : "text-fg-muted",
               )}
             >
@@ -44,7 +44,7 @@ export function BottomNav({ className }: { className?: string }) {
           type="button"
           onClick={() => setMoreOpen(true)}
           aria-label="Más opciones"
-          className="flex flex-1 flex-col items-center justify-center gap-1 py-2.5 font-sans text-[11px] font-medium text-fg-muted transition-colors"
+          className="flex flex-1 flex-col items-center justify-center gap-1 py-2.5 font-sans text-micro font-medium text-fg-muted transition-colors"
         >
           <Menu size={22} strokeWidth={1.75} />
           Más

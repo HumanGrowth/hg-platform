@@ -36,14 +36,14 @@ function CompareRow({
         <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-bg-sunken">
           <div className="h-full rounded-full bg-primary" style={{ width: `${(team / max) * 100}%` }} />
         </div>
-        <span className="w-12 shrink-0 text-right font-mono text-xs text-fg">{format(team)}</span>
+        <span className="w-12 shrink-0 text-right font-sans tabular-nums text-xs text-fg">{format(team)}</span>
       </div>
       <div className="flex items-center gap-2">
         <span className="w-14 shrink-0 text-xs text-fg-muted">Org</span>
         <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-bg-sunken">
           <div className="h-full rounded-full bg-fg-subtle" style={{ width: `${(org / max) * 100}%` }} />
         </div>
-        <span className="w-12 shrink-0 text-right font-mono text-xs text-fg-muted">{format(org)}</span>
+        <span className="w-12 shrink-0 text-right font-sans tabular-nums text-xs text-fg-muted">{format(org)}</span>
       </div>
     </div>
   );

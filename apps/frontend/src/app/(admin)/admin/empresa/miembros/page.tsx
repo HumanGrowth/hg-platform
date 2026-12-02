@@ -407,7 +407,7 @@ function MembersContent() {
                 <tr key={m.id} className="border-b border-border last:border-0 align-middle">
                   <td className="px-4 py-3">
                     <div className="font-sans text-sm font-semibold text-fg">{m.full_name}</div>
-                    <div className="break-all font-mono text-xs text-fg-muted">{m.email}</div>
+                    <div className="break-all font-sans text-xs text-fg-muted">{m.email}</div>
                   </td>
                   <td className="max-w-[12rem] px-4 py-3">
                     <SelectPopover
@@ -492,7 +492,7 @@ function MembersContent() {
                     />
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 font-mono text-sm text-fg">
+                  <td className="whitespace-nowrap px-4 py-3 font-sans tabular-nums text-sm text-fg">
                     {m.modules_assigned > 0 ? (
                       <>
                         {m.modules_assigned_completed}

@@ -171,14 +171,7 @@ const config: Config = {
           "system-ui",
           "sans-serif",
         ],
-        data: [
-          "var(--font-data)",      // Roboto (data tables)
-          "Segoe UI",
-          "system-ui",
-          "sans-serif",
-        ],
         serif: ["var(--font-serif)", "Source Serif 4", "Georgia", "serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "SF Mono", "monospace"],
       },
       fontSize: {
         // Micro + xs (utility)

@@ -141,7 +141,7 @@ export default function SoportePage() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <Card className="p-6">
-          <h2 className="mb-4 font-sans text-lg font-bold text-fg">Nueva solicitud</h2>
+          <h2 className="mb-4 font-heading text-lg font-bold text-fg">Nueva solicitud</h2>
           <SupportTicketForm
             onCreated={(t) => {
               void load();
@@ -151,7 +151,7 @@ export default function SoportePage() {
         </Card>
 
         <section aria-labelledby="my-tickets-title">
-          <h2 id="my-tickets-title" className="mb-4 font-sans text-lg font-bold text-fg">
+          <h2 id="my-tickets-title" className="mb-4 font-heading text-lg font-bold text-fg">
             Mis solicitudes
           </h2>
           {status === "loading" && (

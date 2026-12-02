@@ -54,7 +54,7 @@ export function PathCard({ path, cohortLabel }: { path: Path; cohortLabel?: stri
               />
             ))}
           </div>
-          <span className={`font-mono text-xs ${dark ? "text-[#B3B0A8]" : "text-fg-muted"}`}>
+          <span className={`font-sans tabular-nums text-xs ${dark ? "text-[#B3B0A8]" : "text-fg-muted"}`}>
             {path.cohort} {cohortLabel}
           </span>
         </div>

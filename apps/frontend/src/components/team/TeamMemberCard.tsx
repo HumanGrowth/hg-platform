@@ -62,8 +62,8 @@ function Stat({
   return (
     <div className="glass-inset flex flex-col items-center gap-0.5 rounded-lg px-2 py-2 text-center">
       <Icon size={16} strokeWidth={2} className={tone} aria-hidden />
-      <span className="font-mono text-sm font-semibold text-fg">{value}</span>
-      <span className="text-[10px] font-medium uppercase tracking-meta text-fg-muted">{label}</span>
+      <span className="font-sans tabular-nums text-sm font-semibold text-fg">{value}</span>
+      <span className="text-micro font-medium uppercase tracking-meta text-fg-muted">{label}</span>
     </div>
   );
 }
@@ -123,7 +123,7 @@ export function TeamMemberCard({ member: m }: { member: TeamMember }) {
       <div className="mt-4">
         <div className="mb-1 flex items-center justify-between text-xs text-fg-muted">
           <span>Progreso de módulos</span>
-          <span className="font-mono tabular-nums">
+          <span className="font-sans tabular-nums">
             {m.courses_completed}/{started}
           </span>
         </div>

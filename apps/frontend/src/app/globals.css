@@ -320,6 +320,10 @@
     line-height: 1.15;
     color: var(--text-body);
   }
+  /* Código (markdown): monoespaciada del sistema, sin fuente cargada. */
+  .code-font {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
   .serif-italic {
     font-family: var(--font-serif), Georgia, serif;
     font-style: italic;

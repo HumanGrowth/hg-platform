@@ -37,7 +37,7 @@ function StatCard({
     >
       <Icon size={22} strokeWidth={1.75} className="text-primary" aria-hidden />
       <div>
-        <p className="font-mono text-2xl font-semibold text-fg">{value}</p>
+        <p className="font-sans tabular-nums text-2xl font-semibold text-fg">{value}</p>
         <p className="text-xs text-fg-muted">{label}</p>
       </div>
     </Card>

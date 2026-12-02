@@ -240,7 +240,7 @@ export function PlatformLanding() {
                     style={{ borderColor: `${f.roleColor}59` }}
                   >
                     <span
-                      className="inline-flex w-fit rounded-full px-[11px] py-[5px] text-[11px] font-bold uppercase tracking-[0.08em] text-hg-ink"
+                      className="inline-flex w-fit rounded-full px-[11px] py-[5px] text-micro font-bold uppercase tracking-[0.08em] text-hg-ink"
                       style={{ background: f.roleColor }}
                     >
                       {f.role}
@@ -273,7 +273,7 @@ export function PlatformLanding() {
                     </span>
                     <div className="flex flex-col gap-1">
                       <span
-                        className="inline-flex w-fit rounded-full px-[11px] py-[5px] text-[11px] font-bold uppercase tracking-[0.08em] text-hg-ink"
+                        className="inline-flex w-fit rounded-full px-[11px] py-[5px] text-micro font-bold uppercase tracking-[0.08em] text-hg-ink"
                         style={{ background: f.roleColor }}
                       >
                         {f.role}
@@ -311,10 +311,10 @@ export function PlatformLanding() {
 function HugieTags({ tags }: { tags: readonly string[] }) {
   return (
     <div className="flex flex-wrap gap-2">
-      <span className="inline-flex rounded-full bg-hg-amber px-[11px] py-[5px] text-[11px] font-bold uppercase tracking-[0.08em] text-hg-ink">
+      <span className="inline-flex rounded-full bg-hg-amber px-[11px] py-[5px] text-micro font-bold uppercase tracking-[0.08em] text-hg-ink">
         {tags[0]}
       </span>
-      <span className="glass-fill-strong inline-flex rounded-full px-[11px] py-[5px] text-[11px] font-bold uppercase tracking-[0.08em] text-fg">
+      <span className="glass-fill-strong inline-flex rounded-full px-[11px] py-[5px] text-micro font-bold uppercase tracking-[0.08em] text-fg">
         {tags[1]}
       </span>
     </div>

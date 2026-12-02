@@ -254,7 +254,7 @@ export function VideoPlayer({ src, poster, startAt = 0, onProgress, onComplete }
               className="h-1 w-20 cursor-pointer accent-orange"
             />
           </div>
-          <span className="font-mono text-xs text-hg-linen">
+          <span className="font-sans tabular-nums text-xs text-hg-linen">
             {formatDuration(current)} / {formatDuration(duration)}
           </span>
           <div className="flex-1" />
@@ -264,7 +264,7 @@ export function VideoPlayer({ src, poster, startAt = 0, onProgress, onComplete }
             <button
               type="button"
               onClick={() => setMenu((m) => (m === "speed" ? null : "speed"))}
-              className={`${ctrlBtn} font-mono text-xs`}
+              className={`${ctrlBtn} font-sans tabular-nums text-xs`}
               aria-label="Velocidad"
             >
               {speed}x

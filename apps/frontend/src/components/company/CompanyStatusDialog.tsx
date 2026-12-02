@@ -143,17 +143,17 @@ export function CompanyStatusDialog({
             </p>
             <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm">
               <dt className="text-fg-muted">{c.dialog.activeUsers}</dt>
-              <dd className="font-mono text-fg">{preview.active_users_total}</dd>
+              <dd className="font-sans tabular-nums text-fg">{preview.active_users_total}</dd>
               {Object.entries(preview.active_users_by_role).map(([role, n]) => (
                 <React.Fragment key={role}>
                   <dt className="pl-4 text-fg-subtle">{ROLE_LABELS[role] ?? role}</dt>
-                  <dd className="font-mono text-fg-muted">{n}</dd>
+                  <dd className="font-sans tabular-nums text-fg-muted">{n}</dd>
                 </React.Fragment>
               ))}
               <dt className="text-fg-muted">{c.dialog.pendingInvites}</dt>
-              <dd className="font-mono text-fg">{preview.pending_invitations}</dd>
+              <dd className="font-sans tabular-nums text-fg">{preview.pending_invitations}</dd>
               <dt className="text-fg-muted">{c.dialog.admins}</dt>
-              <dd className="font-mono text-fg">{preview.admins}</dd>
+              <dd className="font-sans tabular-nums text-fg">{preview.admins}</dd>
             </dl>
             {preview.grace_ends_at ? (
               <p className="mt-3 text-sm font-semibold text-warning">

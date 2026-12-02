@@ -223,7 +223,7 @@ function EditorInner() {
               <Label htmlFor="metrics">Métricas (una por línea, formato «etiqueta: valor»)</Label>
               <textarea id="metrics" rows={3} value={f.metrics} onChange={(e) => set("metrics", e.target.value)}
                 placeholder={"Retención: +12%\nTiempo de ramp-up: -30%"}
-                className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 font-mono text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2" />
+                className="w-full rounded-md border border-border bg-bg-raised px-3 py-2 code-font text-sm text-fg focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2" />
             </div>
           </div>
         )}

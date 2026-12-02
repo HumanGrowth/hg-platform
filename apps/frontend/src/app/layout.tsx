@@ -2,10 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import {
   Anton,
-  JetBrains_Mono,
   Manrope,
   Poppins,
-  Roboto,
 } from "next/font/google";
 
 import { GlassTileBackdrop } from "@/components/glass/GlassTileBackdrop";
@@ -20,11 +18,11 @@ import "./globals.css";
  *
  *   --font-display  → Anton (display / headlines · ALL-CAPS, tight, heavy)
  *   --font-heading  → Poppins (subheads / UI labels / buttons — dedicated tier)
- *   --font-body     → Manrope (body copy · humanist, legible)
- *   --font-data     → Roboto (data tables · dense document text)
+ *   --font-body     → Manrope (body copy y tablas, con `tabular-nums` en cifras)
  *
  * Serif tier removido en v2 (Instrument Serif ya no forma parte del Brand Book).
- * Mono se mantiene solo para bloques de código puntuales (debug, admin).
+ * Sin fuente monoespaciada cargada: el código (markdown) usa `.code-font`, la
+ * monoespaciada del sistema.
  */
 const anton = Anton({
   subsets: ["latin"],
@@ -40,16 +38,6 @@ const manrope = Manrope({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-body",
-});
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
-  variable: "--font-data",
-});
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://app.humangrowth.io";
@@ -115,7 +103,7 @@ export default function RootLayout({
       lang="es"
       data-theme={theme}
       suppressHydrationWarning
-      className={`${anton.variable} ${poppins.variable} ${manrope.variable} ${roboto.variable} ${mono.variable}`}
+      className={`${anton.variable} ${poppins.variable} ${manrope.variable}`}
     >
       <head>
         {/* Sin cookie (el usuario nunca eligió tema): antes del primer paint

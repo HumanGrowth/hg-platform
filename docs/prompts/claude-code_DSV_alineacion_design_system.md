@@ -126,11 +126,11 @@ Separá con cuidado **relleno** y **texto**: hoy `success`/`warning` se usan par
 - [x] Reemplazar `text-dimension-pN` usado como texto por la clase ink en todo el código (no tocar rellenos de gráficos, puntos ni radar).
 - [x] Test unitario de `dimension-styles` que verifique que las 6 dimensiones exponen clase ink.
 
-### DSV-04 · Tipografía — ⬜ TODO
-- [ ] Sacar Roboto y JetBrains Mono de `app/layout.tsx` y de `tailwind.config.ts` (`fontFamily.data`, `fontFamily.mono`).
-- [ ] Reemplazar `font-mono`/`font-data` por `font-sans tabular-nums` (o una utilidad `.num` en `globals.css` si se repite mucho). Prioridad: `OrgInsightWidgets`, `OrgDashboard`, `GlassCommandPalette`, `OrgComparison`, `CompanyStatusDialog`, `TeamPerformersList`, `TeamMemberCard`, `TraditionalForm`, `DimensionStateCard`, `VideoPlayer`, `ProgressRingsByPath`. Si algún lugar necesita monoespaciado real (códigos, IDs), usá `ui-monospace` del sistema, no una fuente cargada, y anotalo.
-- [ ] Títulos que hoy usan `font-sans` con peso semibold/bold y tamaño ≥ 20 px → `font-heading`.
-- [ ] `text-[10px]`/`text-[11px]` → `text-micro` (12 px). Excepción permitida: etiquetas de ejes de gráficos, si 12 px rompe el layout; documentá cada excepción en un comentario.
+### DSV-04 · Tipografía — ✅ DONE
+- [x] Sacar Roboto y JetBrains Mono de `app/layout.tsx` y de `tailwind.config.ts` (`fontFamily.data`, `fontFamily.mono`).
+- [x] Reemplazar `font-mono`/`font-data` por `font-sans tabular-nums` (o una utilidad `.num` en `globals.css` si se repite mucho). Prioridad: `OrgInsightWidgets`, `OrgDashboard`, `GlassCommandPalette`, `OrgComparison`, `CompanyStatusDialog`, `TeamPerformersList`, `TeamMemberCard`, `TraditionalForm`, `DimensionStateCard`, `VideoPlayer`, `ProgressRingsByPath`. Si algún lugar necesita monoespaciado real (códigos, IDs), usá `ui-monospace` del sistema, no una fuente cargada, y anotalo.
+- [x] Títulos que hoy usan `font-sans` con peso semibold/bold y tamaño ≥ 20 px → `font-heading`.
+- [x] `text-[10px]`/`text-[11px]` → `text-micro` (12 px). Excepción permitida: etiquetas de ejes de gráficos, si 12 px rompe el layout; documentá cada excepción en un comentario.
 
 ### DSV-05 · Contraste y color — ⬜ TODO
 - [ ] `text-fg-subtle`/`text-hg-gray` usados como **texto de lectura** (metadatos, ayudas, fechas) → `text-fg-muted`. Quedan solo en placeholder, deshabilitado y decoración. Revisá uno por uno (≈ 70).
@@ -196,7 +196,7 @@ Commits sugeridos: `refactor(DSV-01): tokens del design system v1` · `refactor(
 | DSV-01 Tokens | ✅ |
 | DSV-02 Componentes base | ✅ |
 | DSV-03 Dimensión como texto | ✅ |
-| DSV-04 Tipografía | ⬜ |
+| DSV-04 Tipografía | ✅ |
 | DSV-05 Contraste y color | ⬜ |
 | DSV-06 Valores sueltos | ⬜ |
 | DSV-07 Vidrio, radios, copy y alias | ⬜ |

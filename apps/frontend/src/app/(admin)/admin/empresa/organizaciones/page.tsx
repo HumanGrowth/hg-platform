@@ -188,8 +188,8 @@ function OrganizacionesContent() {
       {company && (
         <div className="glass-surface-strong mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border border-border bg-bg-raised px-5 py-4">
           <div>
-            <span className="font-mono text-2xl font-semibold text-fg">{assigned}</span>
-            <span className="font-mono text-lg text-fg-muted"> / {pool}</span>
+            <span className="font-sans tabular-nums text-2xl font-semibold text-fg">{assigned}</span>
+            <span className="font-sans tabular-nums text-lg text-fg-muted"> / {pool}</span>
             <span className="ml-2 text-sm text-fg-muted">licencias asignadas</span>
           </div>
           <div className="h-2 min-w-[8rem] flex-1 overflow-hidden rounded-full bg-bg-sunken">
@@ -222,10 +222,10 @@ function OrganizacionesContent() {
               <tr key={o.id} className="border-b border-border last:border-0">
                 <td className="px-5 py-3">
                   <div className="font-sans text-sm font-semibold text-fg">{o.name}</div>
-                  <div className="font-mono text-xs text-fg-muted">{o.slug}</div>
+                  <div className="font-sans text-xs text-fg-muted">{o.slug}</div>
                 </td>
                 <td className="px-5 py-3 text-sm text-fg-muted">{countryName(o.country)}</td>
-                <td className="px-5 py-3 font-mono text-sm tabular-nums text-fg">{o.user_count}</td>
+                <td className="px-5 py-3 font-sans tabular-nums text-sm text-fg">{o.user_count}</td>
                 <td className="px-5 py-3">
                   <div className="flex items-center gap-2">
                     <input
@@ -235,7 +235,7 @@ function OrganizacionesContent() {
                       onChange={(e) =>
                         setQuotaEdit((q) => ({ ...q, [o.id]: e.target.value }))
                       }
-                      className="h-8 w-20 rounded-md border border-border bg-bg-raised px-2 font-mono text-sm text-fg tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+                      className="h-8 w-20 rounded-md border border-border bg-bg-raised px-2 font-sans tabular-nums text-sm text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                     />
                     {editing && (
                       <Button
@@ -249,7 +249,7 @@ function OrganizacionesContent() {
                     {!editing && overCapacity && (
                       <span
                         title="Hay más miembros que el cupo asignado"
-                        className="rounded-full bg-warning-bg px-2 py-0.5 text-[10px] font-semibold text-warning"
+                        className="rounded-full bg-warning-bg px-2 py-0.5 text-micro font-semibold text-warning"
                       >
                         excedido
                       </span>

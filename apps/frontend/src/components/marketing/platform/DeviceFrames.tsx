@@ -26,7 +26,7 @@ export function BrowserFrame({
         <span className="h-2.5 w-2.5 rounded-full bg-[#4a4541]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#4a4541]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#4a4541]" />
-        <span className="ml-3.5 rounded-full bg-white/[0.06] px-3.5 py-1 text-[11px] text-[#8e8e8e]">
+        <span className="ml-3.5 rounded-full bg-white/[0.06] px-3.5 py-1 text-micro text-[#8e8e8e]">
           app.humangrowth.io
         </span>
       </div>

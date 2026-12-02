@@ -178,7 +178,7 @@ function CompaniesContent() {
             {companies?.map((c) => (
               <tr key={c.id} className="border-b border-border last:border-0">
                 <td className="px-5 py-3 font-sans text-sm font-semibold text-fg">{c.name}</td>
-                <td className="px-5 py-3 font-mono text-xs text-fg-muted">{c.slug}</td>
+                <td className="px-5 py-3 font-sans text-xs text-fg-muted">{c.slug}</td>
                 <td className="px-5 py-3">
                   <Badge variant={STATUS_BADGE[c.status]}>{lc.statusLabels[c.status]}</Badge>
                   {c.status === "grace" && c.grace_ends_at ? (
@@ -187,8 +187,8 @@ function CompaniesContent() {
                     </p>
                   ) : null}
                 </td>
-                <td className="px-5 py-3 font-mono text-sm text-fg">{c.org_count}</td>
-                <td className="px-5 py-3 font-mono text-sm text-fg">
+                <td className="px-5 py-3 font-sans tabular-nums text-sm text-fg">{c.org_count}</td>
+                <td className="px-5 py-3 font-sans tabular-nums text-sm text-fg">
                   <div className="flex items-center gap-2">
                     <span>
                       {c.licenses_used}/{c.licenses_total}
@@ -362,7 +362,7 @@ function CompaniesContent() {
                     }}
                     className="h-4 w-4 rounded border-border"
                   />
-                  <span className="font-mono text-xs">{d.code}</span>
+                  <span className="font-sans text-xs">{d.code}</span>
                   <span>{d.name}</span>
                 </label>
                 {pillars.length > 0 ? (
@@ -386,7 +386,7 @@ function CompaniesContent() {
                             }}
                             className="h-4 w-4 rounded border-border"
                           />
-                          <span className="font-mono text-xs">{p.code}</span>
+                          <span className="font-sans text-xs">{p.code}</span>
                           <span className="text-fg-muted">{p.name}</span>
                         </label>
                       );
@@ -415,7 +415,7 @@ function CompaniesContent() {
                   }}
                   className="h-4 w-4 rounded border-border"
                 />
-                <span className="font-mono text-xs font-semibold">{a.code}</span>
+                <span className="font-sans text-xs font-semibold">{a.code}</span>
                 <span className="text-fg-muted">{a.name}</span>
                 {!a.is_active ? <Badge>inactiva</Badge> : null}
               </label>

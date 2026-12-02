@@ -133,7 +133,7 @@ function buildComponents(t: Tokens, emphasis: EmphasisLevel, fluid: boolean): Co
       />
     ),
     code: ({ node: _n, ...props }) => (
-      <code className={cn("rounded bg-bg-sunken px-1 py-0.5 font-mono text-sm", t.fg)} {...props} />
+      <code className={cn("rounded bg-bg-sunken px-1 py-0.5 code-font text-sm", t.fg)} {...props} />
     ),
     // `==mark==` (remarkHighlight) → mdast-to-hast lo emite como <mark>.
     mark: ({ node: _n, ...props }) => <mark className={cn("rounded", t.markBg, "px-1 py-0.5", t.markFg)} {...props} />,

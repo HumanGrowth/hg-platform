@@ -163,7 +163,7 @@ function BadgeModal({ badge, onClose }: { badge: MyBadge; onClose: () => void })
         >
           <BadgeArt badge={badge} size={64} />
         </div>
-        <h3 className="font-sans text-lg font-semibold text-fg">{displayName(badge)}</h3>
+        <h3 className="font-heading text-lg font-semibold text-fg">{displayName(badge)}</h3>
         <p className="text-sm text-fg-muted">{displayDescription(badge)}</p>
         {badge.unlocked ? (
           <p className="text-xs font-semibold text-success">

@@ -48,7 +48,7 @@ export default function BadgesShowcasePage() {
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-10">
-      <h1 className="font-sans text-2xl font-semibold text-fg">HG Badge Kit — showcase</h1>
+      <h1 className="font-heading text-2xl font-semibold text-fg">HG Badge Kit — showcase</h1>
       <p className="mt-1 text-sm text-fg-muted">
         Piso interno para el badge-kit vendorizado. No enlazado desde la nav de la app.
       </p>

@@ -46,11 +46,11 @@ function Ring({ code, pct }: { code: CareerPathCode; pct: number }) {
             </Pie>
           </PieChart>
         </ResponsiveContainer>
-        <span className="absolute inset-0 flex items-center justify-center font-mono text-sm font-semibold text-fg">
+        <span className="absolute inset-0 flex items-center justify-center font-sans tabular-nums text-sm font-semibold text-fg">
           {pct}%
         </span>
       </div>
-      <span className="font-mono text-xs text-fg-muted">{code}</span>
+      <span className="font-sans tabular-nums text-xs text-fg-muted">{code}</span>
     </div>
   );
 }

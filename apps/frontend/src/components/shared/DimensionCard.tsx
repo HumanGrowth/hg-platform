@@ -40,7 +40,7 @@ export function DimensionCard({
       )}
     >
       {comingSoon && (
-        <span className="absolute right-3 top-3 rounded-full bg-bg-sunken px-2 py-0.5 text-[10px] font-semibold uppercase tracking-meta text-fg-muted">
+        <span className="absolute right-3 top-3 rounded-full bg-bg-sunken px-2 py-0.5 text-micro font-semibold uppercase tracking-meta text-fg-muted">
           Próximamente
         </span>
       )}
@@ -57,7 +57,7 @@ export function DimensionCard({
       <div className="mt-auto">
         <div className="mb-1 flex items-center justify-between text-xs text-fg-muted">
           <span>Tu estado</span>
-          <span className="font-mono tabular-nums">{score}</span>
+          <span className="font-sans tabular-nums">{score}</span>
         </div>
         <Progress value={score} label={`Estado ${dimension.name}`} />
       </div>

@@ -108,7 +108,7 @@ export default function MentorPreviewPage({ params }: { params: { slug: string }
     return (
       <div className="mx-auto max-w-md px-6 py-24 text-center">
         <p className="text-sm text-fg-muted">
-          No pudimos cargar la unit <span className="font-mono">{slug}</span>. Verificá el slug o iniciá sesión.
+          No pudimos cargar la unit <span className="font-sans">{slug}</span>. Verificá el slug o iniciá sesión.
         </p>
       </div>
     );

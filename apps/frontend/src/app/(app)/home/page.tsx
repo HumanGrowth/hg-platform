@@ -183,7 +183,7 @@ export default function HomePage() {
             <MiniRadar values={radarValues} />
             <div>
               <Eyebrow>Tu radar</Eyebrow>
-              <h2 className="mt-1 font-sans text-lg font-semibold text-fg">Vista rápida</h2>
+              <h2 className="mt-1 font-heading text-lg font-semibold text-fg">Vista rápida</h2>
               <Link
                 href={"/perfil" as Route}
                 className="mt-1 inline-flex items-center gap-1 font-sans text-sm font-semibold text-primary"

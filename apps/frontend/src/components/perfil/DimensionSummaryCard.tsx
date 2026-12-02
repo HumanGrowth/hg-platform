@@ -77,7 +77,7 @@ export function DimensionSummaryCard({
       <div>
         <div className="mb-1 flex items-center justify-between text-xs text-fg-muted">
           <span>Tu estado</span>
-          <span className="font-mono tabular-nums">{score}</span>
+          <span className="font-sans tabular-nums">{score}</span>
         </div>
         <Progress value={score} label={`Estado ${dimension.name}`} />
       </div>

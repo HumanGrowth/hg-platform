@@ -30,7 +30,7 @@ export function GrowthArchetypeCard({ archetype }: { archetype: GrowthArchetype 
       </div>
       <div className="min-w-0">
         <Eyebrow accent>Tu arquetipo de crecimiento</Eyebrow>
-        <h2 className="mt-1 font-sans text-xl font-semibold text-fg">{archetype.title}</h2>
+        <h2 className="mt-1 font-heading text-xl font-semibold text-fg">{archetype.title}</h2>
         <p className="mt-1 text-sm text-fg-muted">{archetype.description}</p>
       </div>
     </Card>

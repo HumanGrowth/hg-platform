@@ -104,7 +104,7 @@ export function SpatialCanvas({ children }: { children: React.ReactNode }) {
           <div className="min-w-0">
             <p className="truncate font-heading text-[13.5px] font-medium leading-none text-fg">{header.title}</p>
             {header.description && (
-              <p className="mt-0.5 truncate font-sans text-[11px] text-fg-muted">{header.description}</p>
+              <p className="mt-0.5 truncate font-sans text-micro text-fg-muted">{header.description}</p>
             )}
           </div>
         </div>
