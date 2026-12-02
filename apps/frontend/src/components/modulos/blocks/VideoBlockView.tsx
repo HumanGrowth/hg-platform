@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Check,
   ChevronsLeft,
   ChevronsRight,
   Gauge,
@@ -590,7 +591,11 @@ export function VideoBlockView({ block, isCompleted, onCompleteBlock, dimensionC
             <div className="flex items-center justify-between text-micro font-medium text-white/90 drop-shadow">
               <span className="tabular-nums">
                 {formatTime(currentTime)} / {formatTime(duration)}
-                {isCompleted && <span className="ml-2 font-semibold text-primary">✓ Completado</span>}
+                {isCompleted && (
+                  <span className="ml-2 inline-flex items-center gap-1 align-middle font-semibold text-hg-sage">
+                    <Check size={12} strokeWidth={2.5} aria-hidden /> Completado
+                  </span>
+                )}
               </span>
               {chapters && chapters.length > 0 && (
                 <button

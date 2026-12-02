@@ -162,7 +162,7 @@ function ApprovalStatus({ matrix }: { matrix: BehaviorMatrix }) {
     return (
       <p className="mt-4 flex items-center gap-1.5 text-xs text-success">
         <CheckCircle2 size={14} strokeWidth={2} className="shrink-0" />
-        Aprobado — habilita el badge de nivel de {matrix.dimension_name} (junto con el completion de
+        Aprobado — habilita la insignia de nivel de {matrix.dimension_name} (junto con el completion de
         aprendizaje y assessment).
       </p>
     );
@@ -171,7 +171,7 @@ function ApprovalStatus({ matrix }: { matrix: BehaviorMatrix }) {
     <p className="mt-4 flex items-center gap-1.5 text-xs text-fg-muted">
       <Clock size={14} strokeWidth={2} className="shrink-0" />
       Pendiente de aprobación — calificá "Demostrando" todos los comportamientos activos para
-      habilitar el badge de nivel de {matrix.dimension_name}.
+      habilitar la insignia de nivel de {matrix.dimension_name}.
     </p>
   );
 }

@@ -249,7 +249,7 @@ function ScoreRing({ score, color, size = 96 }: { score: number; color: string; 
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--border)" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--border-subtle)" strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -298,7 +298,7 @@ function StateLadder({
             key={i}
             className="h-1.5 flex-1 rounded-full transition-colors"
             style={{
-              background: i <= index ? color : "var(--border)",
+              background: i <= index ? color : "var(--border-subtle)",
               opacity: i === index ? 1 : i < index ? 0.55 : 1,
             }}
           />

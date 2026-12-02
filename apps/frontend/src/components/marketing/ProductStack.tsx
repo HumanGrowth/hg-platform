@@ -113,7 +113,7 @@ export function ProductStack() {
                 onClick={() => setActiveIndex(i)}
                 className="h-2 w-2 rounded-full transition-all"
                 style={{
-                  background: i === activeIndex ? "var(--primary)" : "var(--border)",
+                  background: i === activeIndex ? "var(--color-primary)" : "var(--border-subtle)",
                   transform: i === activeIndex ? "scale(1.2)" : "scale(1)",
                 }}
                 aria-label={`${ui.goTo} ${i + 1}`}

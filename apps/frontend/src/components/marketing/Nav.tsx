@@ -53,7 +53,7 @@ export default function Nav() {
   // Mismo cristal esmerilado del nav desktop al hacer scroll — el drawer mobile
   // lo usa siempre (es un panel flotante, nunca "top of page" transparente).
   const glassStyle = {
-    background: "color-mix(in srgb, var(--bg) 80%, transparent)",
+    background: "color-mix(in srgb, var(--surface-page) 80%, transparent)",
     backdropFilter: "blur(12px)",
     WebkitBackdropFilter: "blur(12px)",
   } as const;
@@ -64,7 +64,7 @@ export default function Nav() {
       className="fixed top-0 left-0 right-0 z-50 h-16 transition-[background,border-color] duration-200"
       style={{
         ...(scrolled ? glassStyle : { background: "transparent", backdropFilter: "none", WebkitBackdropFilter: "none" }),
-        borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
+        borderBottom: scrolled ? "1px solid var(--border-subtle)" : "1px solid transparent",
       }}
     >
       <div className="max-w-marketing mx-auto h-full px-8 flex items-center gap-8">
@@ -125,7 +125,7 @@ export default function Nav() {
         />
         <div
           className="absolute right-0 top-0 flex h-full w-[82%] max-w-xs flex-col gap-6 px-6 py-5 shadow-lg"
-          style={{ ...glassStyle, borderLeft: "1px solid var(--border)" }}
+          style={{ ...glassStyle, borderLeft: "1px solid var(--border-subtle)" }}
         >
           <div className="flex items-center justify-between">
             <span className="eyebrow">{common.menu}</span>

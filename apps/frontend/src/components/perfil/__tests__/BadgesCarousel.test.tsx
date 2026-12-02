@@ -28,13 +28,13 @@ describe("BadgesCarousel", () => {
   it("shows the empty state when there are no badges", async () => {
     getMyBadges.mockResolvedValue([]);
     render(<BadgesCarousel />);
-    await waitFor(() => expect(screen.getByText("Todavía no desbloqueaste badges.")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Todavía no desbloqueaste insignias.")).toBeTruthy());
   });
 
   it("falls back to empty state when the endpoint fails (catalog not ready)", async () => {
     getMyBadges.mockRejectedValueOnce(new Error("404")).mockResolvedValue([]);
     render(<BadgesCarousel />);
-    await waitFor(() => expect(screen.getByText("Todavía no desbloqueaste badges.")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Todavía no desbloqueaste insignias.")).toBeTruthy());
   });
 
   it("renders badges and opens the detail modal on tap", async () => {

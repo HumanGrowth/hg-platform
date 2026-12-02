@@ -110,8 +110,8 @@ export const es = {
         role: "Líder",
         area: "Revisión",
         title: "Revisión del comportamiento en proceso de aprendizaje",
-        body: "Cada líder califica los comportamientos del pilar en curso del colaborador — Sin demostrar, En progreso, Demostrando — y esa revisión habilita su badge de nivel.",
-        bullets: ["3 niveles de calificación por comportamiento", "Habilita el badge de nivel del colaborador", "Historial de quién calificó y cuándo"],
+        body: "Cada líder califica los comportamientos del pilar en curso del colaborador — Sin demostrar, En progreso, Demostrando — y esa revisión habilita su insignia de nivel.",
+        bullets: ["3 niveles de calificación por comportamiento", "Habilita la insignia de nivel del colaborador", "Historial de quién calificó y cuándo"],
       },
       {
         id: "progreso-equipo",

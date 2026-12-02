@@ -54,7 +54,7 @@ export function StatCardsRow({
   return (
     <div className={cn("grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4", className)}>
       <StatCard icon={Trophy} value={modulesCompleted} label="modulos completados" />
-      <StatCard icon={Award} value={badgesUnlocked} label="badges alcanzados" />
+      <StatCard icon={Award} value={badgesUnlocked} label="insignias alcanzadas" />
       <StatCard
         icon={Layers}
         value={blocksThisMonth}

@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, ArrowLeft, CheckCircle2, Info, Plus, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Award, CheckCircle2, Info, Plus, X } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
 
@@ -208,8 +208,8 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                     {st.state_label ?? st.state ?? "—"}
                   </p>
                   {st.recaida_detected && (
-                    <span className="mt-1 inline-block rounded-full bg-warning-bg px-2 py-0.5 text-xs font-semibold text-warning">
-                      ⚠ Recaída — conversación recomendada
+                    <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-warning-bg px-2 py-0.5 text-xs font-semibold text-warning">
+                      <AlertTriangle size={12} strokeWidth={2} aria-hidden /> Recaída — conversación recomendada
                     </span>
                   )}
                   {st.suggested_next_step && (
@@ -336,7 +336,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                   key={m.badge_code}
                   className="inline-flex items-center gap-1 rounded-full bg-bg-sunken px-2.5 py-1 text-xs text-fg-muted"
                 >
-                  🏅 {m.badge_name} · faltan {m.units_remaining}
+                  <Award size={12} strokeWidth={2} aria-hidden /> {m.badge_name} · faltan {m.units_remaining}
                 </span>
               ))}
             </div>

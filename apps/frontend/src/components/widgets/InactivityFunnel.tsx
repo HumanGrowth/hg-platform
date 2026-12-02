@@ -61,9 +61,9 @@ export function InactivityFunnel({ buckets, total }: { buckets: InactivityBucket
               type="category"
               dataKey="label"
               width={90}
-              tick={{ fontSize: 10, fill: "var(--fg-muted)" }}
+              tick={{ fontSize: 10, fill: "var(--text-body)" }}
             />
-            <Tooltip content={<FunnelTooltip />} cursor={{ fill: "var(--bg-sunken)" }} />
+            <Tooltip content={<FunnelTooltip />} cursor={{ fill: "var(--surface-sunken)" }} />
             <Bar dataKey="value" radius={[0, 3, 3, 0]} isAnimationActive={!reduced}>
               {rows.map((r) => (
                 <Cell key={r.label} fill={r.fill} />

@@ -401,7 +401,7 @@ export function OrgUsersTab({ org, onMutated }: { org: Org | null; onMutated: ()
           setConfirmEmail("");
         }}
         title="Eliminar usuario"
-        description="Acción irreversible: borra al usuario y TODOS sus datos (evaluaciones, progreso, badges, consentimientos…)."
+        description="Acción irreversible: borra al usuario y TODOS sus datos (evaluaciones, progreso, insignias, consentimientos…)."
       >
         {deleteModal ? (
           <div className="flex flex-col gap-3">

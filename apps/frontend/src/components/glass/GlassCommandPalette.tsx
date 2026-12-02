@@ -268,12 +268,12 @@ export function GlassCommandPalette() {
                             onMouseEnter={() => setActive(i)}
                             onClick={() => run(row, i)}
                             className={cn(
-                              "flex cursor-pointer items-center gap-3 rounded-[13px] px-2.5 py-2.5 transition-colors",
+                              "flex cursor-pointer items-center gap-3 rounded-md px-2.5 py-2.5 transition-colors",
                               isActive ? "bg-white/70 shadow-sm" : "bg-transparent",
                             )}
                           >
                             <span
-                              className="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[9px]"
+                              className="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-sm"
                               style={{ background: `color-mix(in srgb, ${accent} 12%, transparent)` }}
                               aria-hidden
                             >

@@ -88,7 +88,7 @@ export function DimensionDetail({ dimension }: { dimension: Dimension }) {
             </Link>
             {/* Panel de vidrio para que el ícono + título tengan legibilidad
                 sobre el fondo de blobs. */}
-            <div className="glass-surface-strong flex flex-col items-center gap-5 rounded-[28px] px-8 py-8">
+            <div className="glass-surface-strong flex flex-col items-center gap-5 rounded-glass px-8 py-8">
               <div
                 className="flex h-28 w-28 items-center justify-center rounded-full"
                 style={{

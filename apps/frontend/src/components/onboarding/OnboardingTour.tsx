@@ -96,7 +96,7 @@ function TourInner({
       { icon: Sparkles, title: "Módulos", body: "Acá vas a encontrar todos los contenidos de aprendizaje.", targetId: "nav-modulos" },
       { icon: ClipboardList, title: "Plan de Acción", body: "Tus tips guardados y los próximos pasos que te propusiste.", targetId: "nav-plan-accion" },
       { icon: Calendar, title: "Eventos", body: "Webinars, sesiones en vivo y material extra para seguir creciendo.", targetId: "nav-eventos" },
-      { icon: User, title: "Mi Perfil", body: "Tus badges, tu radar y tu historial de reevaluaciones.", targetId: "nav-perfil" },
+      { icon: User, title: "Mi Perfil", body: "Tus insignias, tu radar y tu historial de reevaluaciones.", targetId: "nav-perfil" },
     ],
     [userName],
   );

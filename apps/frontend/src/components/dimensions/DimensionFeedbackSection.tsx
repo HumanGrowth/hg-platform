@@ -52,7 +52,7 @@ export function DimensionFeedbackSection({ dimensionCode }: { dimensionCode: Dim
       <Eyebrow>Feedback de tu manager</Eyebrow>
       <p className="mt-1 text-sm text-fg-muted">
         Cómo te calificó tu manager en los comportamientos de esta dimensión. Necesitás
-        &quot;Demostrando&quot; en todos para desbloquear el badge de nivel.
+        &quot;Demostrando&quot; en todos para desbloquear la insignia de nivel.
       </p>
       <Card className="mt-4 flex flex-col gap-3 bg-bg-raised">
         {rows.map((e) => (

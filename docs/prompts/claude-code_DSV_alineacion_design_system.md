@@ -146,12 +146,12 @@ Separá con cuidado **relleno** y **texto**: hoy `success`/`warning` se usan par
 - [x] `rgba` inline (`SpatialCanvas`, `Quote`, `HomeCTAFinal`, `OnboardingTour`, `GlassCommandPalette`, layout de admin) → variables existentes (`--glass-ambient-*`, `--glass-glow-*`, `--overlay-scrim`) o nuevas variables documentadas.
 - [x] Estilos inline con color (`MentorStrip`, `Footer`, `Radar`, `not-found`) → clases o variables.
 
-### DSV-07 · Vidrio, radios, copy y alias — ⬜ TODO
-- [ ] `GlassTileBackdrop`: blur 38 → 26 px (`--glass-blur-deep`).
-- [ ] Radios fuera de escala en componentes de app (`GlassCommandPalette` 13/9 px) → `md`/`sm`. Los marcos de dispositivo del marketing pueden quedar.
-- [ ] Emojis y glifos: «🎉» en `ProgressionSection` y `team/page.tsx` → sin emoji (el copy se sostiene solo); «⚠» en `DimensionStatesGrid` → `AlertTriangle` de Lucide; «✓» en `VideoBlockView` → `Check` de Lucide. Ambos con `aria-hidden` y el texto visible.
-- [ ] Terminología: según §6 decisión 4 (por defecto «insignias» en toda la UI en español; en inglés «badges»). Solo copy, no nombres de código.
-- [ ] Alias legados (`var(--fg)`, `var(--bg)`, etc.) en `ReflectionBlockView`, `Nav` → tokens nuevos. (`BlockScreenLayout` queda para UR.) Si ya no quedan usos, eliminar los alias de `globals.css` (cierra DS-07) y documentarlo.
+### DSV-07 · Vidrio, radios, copy y alias — ✅ DONE
+- [x] `GlassTileBackdrop`: blur 38 → 26 px (`--glass-blur-deep`).
+- [x] Radios fuera de escala en componentes de app (`GlassCommandPalette` 13/9 px) → `md`/`sm`. Los marcos de dispositivo del marketing pueden quedar.
+- [x] Emojis y glifos: «🎉» en `ProgressionSection` y `team/page.tsx` → sin emoji (el copy se sostiene solo); «⚠» en `DimensionStatesGrid` → `AlertTriangle` de Lucide; «✓» en `VideoBlockView` → `Check` de Lucide. Ambos con `aria-hidden` y el texto visible.
+- [x] Terminología: según §6 decisión 4 (por defecto «insignias» en toda la UI en español; en inglés «badges»). Solo copy, no nombres de código.
+- [x] Alias legados (`var(--fg)`, `var(--bg)`, etc.) en `ReflectionBlockView`, `Nav` → tokens nuevos. (`BlockScreenLayout` queda para UR.) Si ya no quedan usos, eliminar los alias de `globals.css` (cierra DS-07) y documentarlo.
 
 ### DSV-08 · Barandas automáticas — ⬜ TODO
 - [ ] Test Vitest `src/test/design-tokens.test.ts` que recorra `src/**/*.{ts,tsx}` (excluyendo tests, `globals.css`, `glass.css`, `lib/brand-colors.ts` y una lista blanca comentada) y falle si encuentra hex, `rgba(` con valores literales o colores arbitrarios de Tailwind. Mensaje de error con archivo y línea.
@@ -199,5 +199,5 @@ Commits sugeridos: `refactor(DSV-01): tokens del design system v1` · `refactor(
 | DSV-04 Tipografía | ✅ |
 | DSV-05 Contraste y color | ✅ |
 | DSV-06 Valores sueltos | ✅ |
-| DSV-07 Vidrio, radios, copy y alias | ⬜ |
+| DSV-07 Vidrio, radios, copy y alias | ✅ |
 | DSV-08 Barandas automáticas | ⬜ |

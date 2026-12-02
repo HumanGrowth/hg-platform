@@ -62,10 +62,10 @@ export function AdoptionCurve({ data }: { data: AdoptionMonthPoint[] }) {
       <div className="h-40 w-full" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={rows} margin={{ top: 4, right: 8, bottom: 0, left: -20 }}>
-            <CartesianGrid vertical={false} stroke="var(--border)" />
-            <XAxis dataKey="label" tick={{ fontSize: 10, fill: "var(--fg-muted)" }} interval={1} />
+            <CartesianGrid vertical={false} stroke="var(--border-subtle)" />
+            <XAxis dataKey="label" tick={{ fontSize: 10, fill: "var(--text-body)" }} interval={1} />
             <YAxis
-              tick={{ fontSize: 10, fill: "var(--fg-muted)" }}
+              tick={{ fontSize: 10, fill: "var(--text-body)" }}
               domain={[0, 100]}
               tickFormatter={(v: number) => `${v}%`}
             />

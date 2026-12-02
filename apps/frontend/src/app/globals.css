@@ -14,9 +14,7 @@
    Delta baseline→v2 documentado en: docs/design-system/DS_v2_delta.md
 
    Diff clave: primary ORANGE → GREEN, accent recae en orange (emphasis words).
-   Dual maintenance: los aliases legacy (--orange, --cream-100, --fg, --bg, ...)
-   siguen presentes durante 1 sprint mientras los callsites migran a los nombres
-   nuevos (hg-*, color-*, text-*, surface-*). Eliminación programada en DS-07.
+   Quedan solo los alias --fg*, --bg* y --border* (ver su comentario en :root).
 
    Design system v1 (alineación DSV, 2-dic-2026): los tokens `*-ink`, `text-link`,
    `text-accent`, `on-primary`, `danger-fill`, `*-fill`, el anillo de foco y los
@@ -131,33 +129,20 @@
   --color-info: var(--hg-slate);
   --color-info-bg: #dce3eb;
 
-  /* Feedback (aliases cortos usados por algunos inline styles). */
-  --success: var(--color-success);
-  --success-bg: var(--color-success-bg);
-  --warning: var(--color-warning);
-  --warning-bg: var(--color-warning-bg);
-  --danger: var(--color-danger);
-  --danger-bg: var(--color-danger-bg);
-  --info: var(--color-info);
-  --info-bg: var(--color-info-bg);
-
-  /* Semantic tokens wired to CSS variables (light default).
-     ⚠️ CAMBIO CLAVE: --accent ahora es GREEN (primary), no orange.
-     Componentes que usan bg-accent, text-accent, ring-accent verán el swap. */
+  /* Alias v2. Los consume tailwind.config.ts (bg-*, text-fg-*, border-*) y, como var
+     directa, solo BlockScreenLayout (lo migra el bloque UR). En código nuevo usar
+     --surface-*, --text-* y --border-*. Los alias --accent* y --success/--warning/
+     --danger/--info cortos se eliminaron en DSV-07 (sin usos). */
   --bg: var(--surface-page);
   --bg-raised: var(--surface-card);
   --bg-sunken: var(--surface-sunken);
   --bg-inverse: var(--surface-dark);
   --fg: var(--text-strong);
   --fg-muted: var(--text-body);
-  --fg-subtle: var(--text-muted);
+  --fg-subtle: var(--text-subtle);
   --fg-inverse: var(--text-on-dark);
   --border: var(--border-subtle);
   --border-focus: var(--focus-ring);
-  --accent: var(--color-primary);            /* 🔴 SWAP: green (era orange) */
-  --accent-fg: var(--hg-white);
-  --accent-hover: var(--color-primary-hover);
-  --accent-press: var(--hg-green-700);
 
   /* =========================================================================
      MOTION — DS v2 curves + durations
@@ -218,7 +203,6 @@
   --fg-inverse: var(--hg-ink);
   --border: rgba(250, 243, 232, 0.1);
   --border-strong: rgba(250, 243, 232, 0.22);
-  --accent-fg: var(--hg-ink);
 
   --surface-page: #1a1816;
   --surface-card: #242120;

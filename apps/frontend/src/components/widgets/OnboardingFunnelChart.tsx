@@ -62,9 +62,9 @@ export function OnboardingFunnelChart({ funnel }: { funnel: OnboardingFunnel }) 
               type="category"
               dataKey="label"
               width={100}
-              tick={{ fontSize: 10, fill: "var(--fg-muted)" }}
+              tick={{ fontSize: 10, fill: "var(--text-body)" }}
             />
-            <Tooltip content={<StageTooltip />} cursor={{ fill: "var(--bg-sunken)" }} />
+            <Tooltip content={<StageTooltip />} cursor={{ fill: "var(--surface-sunken)" }} />
             <Bar dataKey="value" radius={[0, 3, 3, 0]} isAnimationActive={!reduced}>
               {rows.map((r) => (
                 <Cell key={r.label} fill={r.fill} />

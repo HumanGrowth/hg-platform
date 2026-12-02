@@ -16,8 +16,8 @@ import { cn } from "@/lib/utils";
 /** Textura de cuaderno: renglones tenues sobre un papel cálido (Sprint UI T8). */
 const NOTEBOOK_TEXTURE: React.CSSProperties = {
   backgroundImage:
-    "repeating-linear-gradient(to bottom, transparent, transparent 27px, color-mix(in srgb, var(--fg) 8%, transparent) 27px, color-mix(in srgb, var(--fg) 8%, transparent) 28px)",
-  backgroundColor: "color-mix(in srgb, var(--hg-amber) 4%, var(--bg))",
+    "repeating-linear-gradient(to bottom, transparent, transparent 27px, color-mix(in srgb, var(--text-strong) 8%, transparent) 27px, color-mix(in srgb, var(--text-strong) 8%, transparent) 28px)",
+  backgroundColor: "color-mix(in srgb, var(--hg-amber) 4%, var(--surface-page))",
 };
 
 export function ReflectionBlockView({

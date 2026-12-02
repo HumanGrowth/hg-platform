@@ -3,8 +3,8 @@ import type { Config } from "tailwindcss";
 /**
  * Human Growth · Design System v2 · Tailwind config (Jul 2 2026).
  *
- * Fuente de verdad: HG/Design/Nueva Marca - Brand Book/HumanGrowth Design System/tokens/
- * Delta baseline→v2: docs/design-system/DS_v2_delta.md
+ * Fuente de verdad: design system v1 · tabla de tokens y clases en
+ * docs/design-system/DS_v1_tokens.md (DS_v2_delta.md queda como historia).
  *
  * Los tokens de color se dividen en 3 capas:
  *   1. Brand core (hg-*) — hex verbatim del Brand Book.
@@ -14,9 +14,6 @@ import type { Config } from "tailwindcss";
  * DS-07: los aliases legacy v1 (orange/cream/warm/ink/gold/forest/sage/amber)
  * fueron eliminados; todo el código usa los tokens v2 (hg-*, primary, surface-*,
  * bg/fg/border semánticos, dimension-*).
- *
- * ⚠️ SWAP CLAVE: --accent es GREEN (era ORANGE). Componentes que usan
- * bg-accent, ring-accent ven el swap.
  */
 const config: Config = {
   darkMode: ["class", '[data-theme="dark"]'],

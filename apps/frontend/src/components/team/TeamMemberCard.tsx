@@ -134,7 +134,7 @@ export function TeamMemberCard({ member: m }: { member: TeamMember }) {
           está trabajando (su actividad más reciente). */}
       <div className="mt-4 grid grid-cols-3 gap-3">
         <Stat icon={Check} value={m.courses_completed} label="completados" tone="text-success" />
-        <Stat icon={Award} value={m.badges_unlocked_count} label="badges" tone="text-primary" />
+        <Stat icon={Award} value={m.badges_unlocked_count} label="insignias" tone="text-primary" />
         <Stat
           icon={Compass}
           value={m.current_focus_dimension ? dimensionShortName(m.current_focus_dimension) : "—"}
