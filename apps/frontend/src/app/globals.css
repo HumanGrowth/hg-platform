@@ -637,6 +637,9 @@
 @media (prefers-reduced-motion: reduce) { .fx-stage .fx-blob { animation: none; } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .fx-stage { display: none; } }
 
+/* Línea punteada que une los pasos numerados (StepsTemplate): guiones 4/4. */
+.step-line { background: repeating-linear-gradient(180deg, var(--hg-sage) 0 4px, transparent 4px 8px); }
+
 /* Flotación suave (mockups, orbes) */
 @keyframes fx-float {
   0%, 100% { transform: translateY(0); }

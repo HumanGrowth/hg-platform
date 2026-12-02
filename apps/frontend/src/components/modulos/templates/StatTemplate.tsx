@@ -6,11 +6,11 @@ import { detectHeroStat } from "@/lib/parsers/autoDetect";
 import { cn } from "@/lib/utils";
 
 import { useTemplateFrame } from "./frame-context";
-import { SourceLine, STACK, TemplateDots, TemplateEyebrow, type TemplateProps } from "./parts";
-import { EMPHASIS } from "./style";
+import { STACK, TemplateEyebrow, TemplateFooter, type TemplateProps } from "./parts";
+import { EMPHASIS, statSizeClass } from "./style";
 
 /**
- * Stat: número gigante (Anton, accent) + label + cuerpo. El dato sale, en orden,
+ * Stat (registro `dato`): cifra enorme en el ink de la dimensión + label + cuerpo. El dato sale, en orden,
  * de `hero_stat` → `[[stat: V · L]]` inline → auto-detect del cuerpo. Sin dato
  * cae a un cuerpo editorial (no rompe). En un marco apaisado el número y el texto
  * pasan a dos columnas; en retrato se apilan.
@@ -27,8 +27,8 @@ export function StatTemplate({ block, body, dimensionCode, p }: TemplateProps) {
       value={hero.value}
       label={hero.label}
       dimensionCode={dimensionCode}
-      valueClassName={cn("font-display leading-none", size.stat, p.accent.text)}
-      labelClassName={cn("font-heading text-[length:clamp(0.95rem,4cqmin,1.4rem)] font-medium", p.t.fg)}
+      valueClassName={cn("font-display", statSizeClass(hero.value), "leading-none", p.accent.text)}
+      labelClassName={cn("font-heading text-[length:clamp(1rem,5.4cqmin,1.75rem)] font-medium", p.t.fg)}
     />
   );
   const number =
@@ -41,14 +41,19 @@ export function StatTemplate({ block, body, dimensionCode, p }: TemplateProps) {
           {rest}
         </MarkdownBody>
       )}
-      <SourceLine block={block} source={block.hero_stat?.source} p={p} />
-      <TemplateDots p={p} />
+      <TemplateFooter
+        block={block}
+        source={block.hero_stat?.source}
+        dimensionCode={dimensionCode}
+        saveText={hero ? `${hero.value} ${hero.label}` : undefined}
+        saveSource="custom"
+      />
     </>
   );
 
   return (
     <div className={STACK}>
-      <TemplateEyebrow label={block.eyebrow} p={p} />
+      <TemplateEyebrow label={block.eyebrow} />
       {landscape && number ? (
         <div className="grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-[clamp(1.5rem,6cqmin,3rem)]">
           {number}

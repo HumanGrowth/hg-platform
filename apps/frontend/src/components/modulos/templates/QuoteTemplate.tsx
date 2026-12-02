@@ -1,8 +1,9 @@
 import { MarkdownBody } from "@/components/modulos/blocks/MarkdownBody";
 import { QuoteMark } from "@/components/ui/brand";
+import { AccentText } from "@/components/modulos/stage/AccentText";
 import { cn } from "@/lib/utils";
 
-import { SourceLine, STACK, TemplateEyebrow, type TemplateProps } from "./parts";
+import { STACK, TemplateEyebrow, TemplateFooter, type TemplateProps } from "./parts";
 import { EMPHASIS } from "./style";
 
 /** Separa las líneas `> cita` (no `>>`) del resto del cuerpo. */
@@ -20,10 +21,9 @@ function splitQuoteLines(body: string): { quote: string | null; rest: string } {
 }
 
 /**
- * Quote: QuoteMark grande + la frase en display (Anton) + atribución. La frase sale
- * de `pull_quote` → líneas `> cita` del cuerpo → el cuerpo entero. La frase se
- * renderiza como headline (`>> …`) para reusar el estilo display y que sus marcadores
- * inline (`==`, `**`) sigan funcionando.
+ * Quote (registro `pausa`, oscuro): comillas ámbar, la frase en Poppins con una palabra
+ * en ámbar y la atribución con un filete dorado. La frase sale de `pull_quote` → líneas
+ * `> cita` del cuerpo → el cuerpo entero (sin frase clara cae a cuerpo editorial).
  */
 export function QuoteTemplate({ block, body, p }: TemplateProps) {
   const pull = block.presentation?.pull_quote;
@@ -31,32 +31,32 @@ export function QuoteTemplate({ block, body, p }: TemplateProps) {
   const quoteText = pull?.text ?? fromBody?.quote ?? null;
   const rest = pull ? body : (fromBody?.quote ? fromBody.rest : "");
   const size = EMPHASIS[p.emphasis];
-  const showMark = p.motif === "quote";
 
   return (
     <div className={STACK}>
-      <TemplateEyebrow label={block.eyebrow} p={p} />
-      {showMark && <QuoteMark size={72} tone={p.accent.quote} className={cn("h-auto", size.quoteMark)} />}
+      <TemplateEyebrow label={block.eyebrow} />
+      {p.motif === "quote" && <QuoteMark size={64} tone={p.accent.quote} />}
       {quoteText ? (
-        <MarkdownBody variant={p.t.md} emphasis={p.emphasis} fluid className={size.body}>
-          {`>> ${quoteText.replace(/\s*\n+\s*/g, " ")}`}
-        </MarkdownBody>
+        <p className="font-heading text-[length:clamp(1.35rem,min(7.2cqmin,5.4cqh),2.5rem)] font-semibold leading-[1.25] text-fg">
+          <AccentText accentClassName="text-hg-amber">{quoteText.replace(/\s*\n+\s*/g, " ")}</AccentText>
+        </p>
       ) : (
         <MarkdownBody variant={p.t.md} emphasis={p.emphasis} fluid className={size.body}>
           {body}
         </MarkdownBody>
       )}
       {pull?.attribution && (
-        <p className={cn("font-heading text-[length:clamp(0.95rem,4cqmin,1.4rem)] font-semibold", p.accent.text)}>
-          — {pull.attribution}
-        </p>
+        <div className="flex items-center gap-3">
+          <span aria-hidden className="h-0.5 w-7 shrink-0 bg-hg-gold" />
+          <p className="font-heading text-sm font-semibold text-fg">{pull.attribution}</p>
+        </div>
       )}
       {rest && (
-        <MarkdownBody variant={p.t.md} emphasis={p.emphasis} fluid className={size.body}>
+        <MarkdownBody variant={p.t.md} emphasis={p.emphasis} fluid className={cn(size.body, "[&_p]:text-fg-muted")}>
           {rest}
         </MarkdownBody>
       )}
-      <SourceLine block={block} p={p} />
+      <TemplateFooter block={block} />
     </div>
   );
 }

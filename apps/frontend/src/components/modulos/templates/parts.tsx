@@ -1,9 +1,7 @@
-import * as React from "react";
-
 import { SaveTipButton } from "@/components/plan-accion/SaveTipButton";
+import { MotifDots } from "@/components/ui/brand";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import type { TextBlock } from "@/lib/types";
-import { cn } from "@/lib/utils";
 
 import type { ResolvedPresentation } from "./style";
 
@@ -19,81 +17,70 @@ export interface TemplateProps {
   p: ResolvedPresentation;
 }
 
-/** Eyebrow del social kit: punto de acento + label en mayúsculas. */
-export function TemplateEyebrow({ label, p }: { label: string; p: ResolvedPresentation }) {
+/** Superficie del registro `vidrio`: lo que se toca, se elige o se escribe. */
+export const GLASS_SURFACE = "rounded-glass border glass-fill-strong glass-edge shadow-glass";
+
+/** Eyebrow del DS: los dos puntos de marca (verde + ámbar) + label. */
+export function TemplateEyebrow({ label }: { label: string }) {
+  if (!label) return null;
   return (
     <div className="flex items-center gap-2">
-      <span aria-hidden className={cn("h-2.5 w-2.5 shrink-0 rounded-full", p.accent.bg)} />
-      <Eyebrow className={p.t.muted}>{label}</Eyebrow>
+      <MotifDots size={9} gap={5} />
+      <Eyebrow className="text-link">{label}</Eyebrow>
     </div>
   );
 }
 
-/** Fuente/atribución al pie (caption). Usa `citation` si existe, o `source` explícito. */
-export function SourceLine({
+/**
+ * Pie de la pantalla: filete, fuente a la izquierda y «Guardar en mi cuaderno» a la
+ * derecha. `source` explícito gana sobre `citation`; sin fuente ni texto para guardar
+ * no dibuja nada.
+ */
+export function TemplateFooter({
   block,
   source,
-  p,
+  dimensionCode,
+  saveText,
+  saveSource = "solution",
 }: {
   block: TextBlock;
   source?: string | null;
-  p: ResolvedPresentation;
+  dimensionCode?: string;
+  saveText?: string;
+  saveSource?: "solution" | "custom";
 }) {
   const label = source ?? block.citation?.source;
-  if (!label) return null;
   const url = block.citation?.doi_or_url;
   const isValidUrl = !!url && /^https?:\/\//.test(url) && !source;
+  const canSave = !!saveText?.trim();
+  if (!label && !canSave) return null;
   return (
-    <p className={cn("font-sans text-xs", p.t.muted)}>
-      Fuente: {label}
-      {isValidUrl && (
-        <>
-          {" · "}
-          <a href={url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-            Ver fuente
-          </a>
-        </>
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border pt-3">
+      {label ? (
+        <p className="min-w-0 font-sans text-xs text-fg-muted">
+          Fuente: {label}
+          {isValidUrl && (
+            <>
+              {" · "}
+              <a href={url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                Ver fuente
+              </a>
+            </>
+          )}
+        </p>
+      ) : (
+        <span />
       )}
-    </p>
-  );
-}
-
-/** Two-dot de la marca (verde + ámbar). Sobre fondo oscuro el verde pasa a cream
- * para no desaparecer (p.ej. `tone: green`). */
-export function TemplateDots({ p }: { p: ResolvedPresentation }) {
-  return (
-    <span aria-hidden className="inline-flex gap-1.5">
-      <span className={cn("h-2.5 w-2.5 rounded-full", p.t.dark ? "bg-hg-cream" : "bg-hg-green")} />
-      <span className="h-2.5 w-2.5 rounded-full bg-hg-amber" />
-    </span>
-  );
-}
-
-/**
- * "Guardar en mi cuaderno" dentro de una plantilla de solución (steps/tip).
- * Centrado: las zonas de navegación del player (15% por lado) tapan los bordes.
- */
-export function TemplateSaveTip({
-  block,
-  dimensionCode,
-  prefillText,
-  p,
-}: {
-  block: TextBlock;
-  dimensionCode?: string;
-  prefillText: string;
-  p: ResolvedPresentation;
-}) {
-  if (!prefillText.trim()) return null;
-  return (
-    <div className="flex justify-center pt-1">
-      <SaveTipButton
-        prefillText={prefillText}
-        dimensionCode={dimensionCode}
-        blockId={block.id}
-        source="solution"
-        tone={p.t.dark ? "onDark" : "default"}
-      />
+      {canSave && (
+        <SaveTipButton
+          prefillText={saveText}
+          dimensionCode={dimensionCode}
+          blockId={block.id}
+          source={saveSource}
+          tone="text"
+          className="ml-auto"
+        />
+      )}
     </div>
   );
 }

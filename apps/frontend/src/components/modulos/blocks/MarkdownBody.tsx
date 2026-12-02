@@ -51,21 +51,21 @@ const TOKENS: Record<"default" | MarkdownVariant, Tokens> = {
     stat: "text-link",
     headlineMark: "[&_mark]:text-link",
   },
-  // Cream (o dimensión clara): colores fijos de marca, no theme-aware — la pieza
-  // social se ve igual en tema claro y oscuro.
+  // Escenario de una unit: tokens del `data-theme` que fija `UnitStage`. El acento
+  // del titular es naranja sobre crema y ámbar sobre oscuro.
   onLight: {
-    fg: "text-hg-ink",
-    muted: "text-hg-olive-gray",
-    em: "text-hg-green-700",
+    fg: "text-fg",
+    muted: "text-fg-muted",
+    em: "text-link",
     markBg: "bg-hg-amber/30",
-    markFg: "text-hg-ink",
-    quoteBorder: "border-hg-green",
-    stat: "text-hg-green",
-    headlineMark: "[&_mark]:text-hg-orange-700",
+    markFg: "text-fg",
+    quoteBorder: "border-primary",
+    stat: "text-link",
+    headlineMark: "[&_mark]:text-hg-orange",
   },
   onDark: {
-    fg: "text-hg-cream",
-    muted: "text-hg-cream/75",
+    fg: "text-fg",
+    muted: "text-fg-muted",
     em: "text-hg-amber",
     markBg: "bg-hg-amber",
     markFg: "text-hg-ink",
@@ -104,16 +104,17 @@ function buildComponents(t: Tokens, emphasis: EmphasisLevel, fluid: boolean): Co
       hasClass(className, "hg-headline") ? (
         <p
           className={cn(
-            "font-display uppercase leading-[1.02] tracking-tight [&:not(:first-child)]:mt-4",
+            "font-display uppercase tracking-tight [&:not(:first-child)]:mt-4",
             "[&_mark]:bg-transparent [&_mark]:p-0",
             t.headlineMark,
             fluid ? HEADLINE_FLUID[emphasis] : HEADLINE_SIZE[emphasis],
+            "leading-[1.02]", // después del tamaño: tailwind-merge descarta un leading previo
             t.fg,
           )}
           {...props}
         />
       ) : (
-        <p className={className ?? cn("leading-relaxed", t.fg, "[&:not(:first-child)]:mt-3")} {...props} />
+        <p className={className ?? cn(fluid ? "leading-[1.58]" : "leading-relaxed", t.fg, "[&:not(:first-child)]:mt-3")} {...props} />
       ),
     strong: ({ node: _n, ...props }) => <strong className={cn("font-semibold", t.fg)} {...props} />,
     em: ({ node: _n, ...props }) => <em className={cn("italic", t.em)} {...props} />,

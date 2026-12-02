@@ -4,9 +4,10 @@ import * as React from "react";
 
 import { DimensionMetaphor } from "@/components/modulos/DimensionMetaphor";
 import { usePillarMark } from "@/components/modulos/blocks/pillar-mark-context";
+import { UnitStage } from "@/components/modulos/stage/UnitStage";
 import { TemplateFrameContext } from "@/components/modulos/templates/frame-context";
 import type { ResolvedPresentation } from "@/components/modulos/templates/style";
-import { MosaicBand, QuoteMark } from "@/components/ui/brand";
+import { QuoteMark } from "@/components/ui/brand";
 import { dimensionStyle } from "@/lib/dimension-styles";
 import { useElementBox } from "@/lib/hooks/useElementBox";
 import { cn } from "@/lib/utils";
@@ -18,8 +19,7 @@ import { cn } from "@/lib/utils";
  * contenido verticalmente y hace scroll suave sólo si no entra en pantalla.
  *
  * Con `presentation` (bloque con tags de plantilla social) el shell pasa a ser un
- * marco con el aspect-ratio de `format` (default 9:16), el fondo de `tone` y el
- * motivo de marca de `motif`. Sin `presentation` renderiza el shell clásico,
+ * escenario (`UnitStage`) con el tema que resuelven el registro y `tone`. Sin `presentation` renderiza el shell clásico,
  * idéntico al de siempre.
  */
 export function BlockScreenLayout({
@@ -36,7 +36,7 @@ export function BlockScreenLayout({
   const showPillarMark = usePillarMark();
   if (presentation) {
     return (
-      <SocialFrame presentation={presentation} className={className}>
+      <SocialFrame presentation={presentation} dimensionCode={dimensionCode} className={className}>
         {children}
       </SocialFrame>
     );
@@ -76,10 +76,12 @@ export function BlockScreenLayout({
  */
 function SocialFrame({
   presentation: p,
+  dimensionCode,
   className,
   children,
 }: {
   presentation: ResolvedPresentation;
+  dimensionCode?: string;
   className?: string;
   children: React.ReactNode;
 }) {
@@ -88,21 +90,15 @@ function SocialFrame({
   const frame = React.useMemo(() => ({ orientation: box.orientation, landscape }), [box.orientation, landscape]);
 
   return (
-    <div className="h-full min-h-full w-full">
+    <UnitStage theme={p.theme} boost={p.boost} dimensionCode={dimensionCode} className="md:rounded-glass">
       <div
         ref={ref}
-        // El fondo de `tone` es fijo (no sigue el tema): los inks de dimensión tienen que
-        // resolverse con los valores claros también cuando la app está en oscuro.
-        data-theme="light"
+        data-register={p.register}
         data-template={p.template}
         data-tone={p.tone}
         data-format={p.format}
         data-orientation={box.orientation}
-        className={cn(
-          "relative flex h-full w-full flex-col overflow-hidden rounded-lg shadow-lg ring-1 ring-black/10 [container-type:size]",
-          p.t.bg,
-          p.t.fg,
-        )}
+        className={cn("relative flex h-full w-full flex-col overflow-hidden [container-type:size]", p.t.fg)}
       >
         {/* `quote` en una plantilla que no es Quote: marca chica decorativa arriba. */}
         {p.motif === "quote" && p.template !== "quote" && (
@@ -123,8 +119,7 @@ function SocialFrame({
             <TemplateFrameContext.Provider value={frame}>{children}</TemplateFrameContext.Provider>
           </div>
         </div>
-        {p.motif === "mosaic" && <MosaicBand count={48} tile={28} className="shrink-0" />}
       </div>
-    </div>
+    </UnitStage>
   );
 }

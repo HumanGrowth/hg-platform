@@ -142,19 +142,21 @@ Cada pantalla de una unit usa **uno** de cuatro registros. El material le dice a
 
 > **Notas:** el `data-theme` anidado funciona por subárbol (los tokens se redefinen por selector de atributo); las variantes `dark:` de Tailwind no, por eso dentro del escenario se usan tokens. El texto chico usa tokens propios en `.unit-stage` porque los blobs bajaban el secundario y los acentos de AA. Alpha del blob A: 40 % (55 % reforzado), opacidad 0,35 / 0,24 como pide la spec.
 
-### TASK UR-02 · Plantillas de texto rediseñadas — ⬜ TODO
+### TASK UR-02 · Plantillas de texto rediseñadas — ✅ DONE
 
 Reescribí el render de las cinco plantillas sobre `UnitStage` (el registry y el auto-detect **no cambian**):
 
-- [ ] **Editorial** (`aire`): eyebrow, titular opcional, body grande, sin tarjeta.
-- [ ] **Stat** (`dato`): cifra Anton enorme en el `-ink` de la dimensión (`dim-*-ink`: en claro `hg-orange-700`, `hg-gold-800`, `hg-green-700`, `#4f6a46`, `hg-slate`, `hg-amber-800`; usá los tokens `dim-*-ink` que agregó DSV, nunca hex inline), label Poppins 22 px, body, filete 1px y pie con «Fuente: …» + guardar. **Sin `hero_stat` ni stat inline, no se dibuja cifra** (cae a Editorial, como hoy).
-- [ ] **Quote** (`pausa`, oscuro): comillas ámbar grandes (SVG, 64 px), cita Poppins 600 ~29 px, atribución con filete dorado. Bajada opcional en `text-body` del tema oscuro, sin tarjeta.
-- [ ] **Steps** (`aire`): pasos numerados en círculos verdes de 40 px con número Anton blanco, unidos por una línea vertical punteada salvia (2 px, guiones 4/4); título Poppins 18 px y detalle 14 px. Puede ir en una superficie de vidrio **solo si** los pasos son interactivos (checks persistentes); si es estático, sin tarjeta.
-- [ ] **Tip** (`aire`): hexágono de la dimensión + acción corta; si es `variant=reflection` mantiene `PracticeChecklist` (que es `vidrio`).
-- [ ] Respetar `EMPHASIS` fluido y el layout apaisado de `useTemplateFrame` (en desktop con sidebar no puede romperse).
-- [ ] Contraste AA verificado en los seis colores de dimensión y en ambos temas (dejá la tabla de ratios en el PR).
-- [ ] Actualizar `app/%5Fshowcase/lu-templates/page.tsx` con las cinco plantillas × claro/oscuro × las seis dimensiones.
-- [ ] Actualizar tests de `templates/__tests__/` (los snapshots de plantillas **taggeadas** pueden cambiar; explicá el cambio en el commit).
+- [x] **Editorial** (`aire`): eyebrow, titular opcional, body grande, sin tarjeta.
+- [x] **Stat** (`dato`): cifra Anton enorme en el `-ink` de la dimensión (`dim-*-ink`: en claro `hg-orange-700`, `hg-gold-800`, `hg-green-700`, `#4f6a46`, `hg-slate`, `hg-amber-800`; usá los tokens `dim-*-ink` que agregó DSV, nunca hex inline), label Poppins 22 px, body, filete 1px y pie con «Fuente: …» + guardar. **Sin `hero_stat` ni stat inline, no se dibuja cifra** (cae a Editorial, como hoy).
+- [x] **Quote** (`pausa`, oscuro): comillas ámbar grandes (SVG, 64 px), cita Poppins 600 ~29 px, atribución con filete dorado. Bajada opcional en `text-body` del tema oscuro, sin tarjeta.
+- [x] **Steps** (`aire`): pasos numerados en círculos verdes de 40 px con número Anton blanco, unidos por una línea vertical punteada salvia (2 px, guiones 4/4); título Poppins 18 px y detalle 14 px. Puede ir en una superficie de vidrio **solo si** los pasos son interactivos (checks persistentes); si es estático, sin tarjeta.
+- [x] **Tip** (`aire`): hexágono de la dimensión + acción corta; si es `variant=reflection` mantiene `PracticeChecklist` (que es `vidrio`).
+- [x] Respetar `EMPHASIS` fluido y el layout apaisado de `useTemplateFrame` (en desktop con sidebar no puede romperse).
+- [x] Contraste AA verificado en los seis colores de dimensión y en ambos temas (dejá la tabla de ratios en el PR).
+- [x] Actualizar `app/%5Fshowcase/lu-templates/page.tsx` con las cinco plantillas × claro/oscuro × las seis dimensiones.
+- [x] Actualizar tests de `templates/__tests__/` (los snapshots de plantillas **taggeadas** pueden cambiar; explicá el cambio en el commit).
+
+> **Notas:** la cifra baja de escala si el valor es largo («3 de cada 4»). Dialog pasa a portal en <body>: dentro del marco (container-type) un fixed quedaba encerrado. La banda de mosaico (motif=mosaic) ya no se dibuja. Contraste medido en stage-contrast.test.ts.
 
 ### TASK UR-03 · Units sin `presentation` (look clásico) — ⬜ TODO
 
@@ -366,7 +368,7 @@ Si un test ya fallaba antes del cambio, decilo explícitamente; no lo arregles e
 | TASK | Estado |
 |---|---|
 | UR-01 UnitStage y registros | ✅ |
-| UR-02 Plantillas de texto | ⬜ |
+| UR-02 Plantillas de texto | ✅ |
 | UR-03 Flag para units sin presentation | ⬜ |
 | UR-04 Chrome del player y apertura | ⬜ |
 | UR-05 Backend de cierre y feedback | ⬜ |
