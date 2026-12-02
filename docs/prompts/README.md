@@ -44,4 +44,4 @@ Plantillas y prompts ejecutados para mover el Kanban de Human Growth.
 4. **(post-DEC)** Motor de assessment + recomendación path (~3d) — cuando los coaches firmen Decisions Kit.
 
 ## Issues abiertos
-- **ISSUE-2** · CodeQL falla por falta GHAS — decisión de infra (habilitar o borrar `codeql.yml`).
+- ✅ **ISSUE-2** · CodeQL: se borró `codeql.yml`; el análisis queda a cargo del default setup de GitHub (Settings → Code security).
