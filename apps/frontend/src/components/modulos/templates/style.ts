@@ -22,7 +22,7 @@ import type { MarkdownVariant } from "@/components/modulos/blocks/MarkdownBody";
 
 import { registerFor, stageFor, type StageBoost, type StageTheme, type UnitRegister } from "../stage/registers";
 
-import { resolveTextTemplate, type TextTemplate } from "./registry";
+import { hasPresentation, resolveTextTemplate, type TextTemplate } from "./registry";
 
 export type QuoteMarkTone = "orange" | "amber" | "green" | "gold";
 export type PencilTone = "sage" | "green" | "orange" | "amber" | "gold";
@@ -156,6 +156,9 @@ export interface ResolvedPresentation {
   careerPath: string;
   /** Nombre corto de la dimensión (para aria/alt) o undefined. */
   dimensionName: string | undefined;
+  /** Bloque SIN tags (flag `unitsV3Look`): conserva lo que hacía `TextBlockView`,
+   * checks persistentes y cita completa. */
+  untagged: boolean;
   /** Registro de pantalla y escenario (UR-01). */
   register: UnitRegister;
   theme: StageTheme;
@@ -190,6 +193,7 @@ export function resolvePresentation(
     emphasis: p.emphasis_level ?? (ctx.narrativeTone === "active" ? "bold" : "calm"),
     careerPath,
     dimensionName: (dimensionByCode(ctx.dimensionCode) ?? dimensionByCareerPath(careerPath))?.short,
+    untagged: !hasPresentation(block),
     register,
     theme,
     boost,

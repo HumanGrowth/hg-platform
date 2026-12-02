@@ -43,6 +43,7 @@ export function StatTemplate({ block, body, dimensionCode, p }: TemplateProps) {
       )}
       <TemplateFooter
         block={block}
+        fullCitation={p.untagged}
         source={block.hero_stat?.source}
         dimensionCode={dimensionCode}
         saveText={hero ? `${hero.value} ${hero.label}` : undefined}

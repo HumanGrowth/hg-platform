@@ -56,7 +56,7 @@ export function QuoteTemplate({ block, body, p }: TemplateProps) {
           {rest}
         </MarkdownBody>
       )}
-      <TemplateFooter block={block} />
+      <TemplateFooter block={block} fullCitation={p.untagged} />
     </div>
   );
 }

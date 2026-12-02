@@ -37,6 +37,9 @@ axios · TanStack Query · Recharts · framer-motion · hls.js · lucide-react �
 - Agrupar por `pillar_number`, ordenar por `level_code`, `unit_number` (invariante 6 del raíz).
 - Copy de UI en `lib/locales/es.ts` (canónico) y `en.ts` con la misma forma; acceso con `t()` /
   `getCopy()` de `lib/i18n.ts`. Cambiar una clave exige cambiarla en ambos.
+- `NEXT_PUBLIC_UNITS_V3_LOOK` (`unitsV3Look()`, default `false`): encendido, los bloques de texto SIN
+  `presentation` también van por las plantillas (`TemplatedTextBlock`); apagado, `TextBlockView` con DOM
+  congelado por `lu-templates-regression`. Es build-time y global, no por org.
 - Flags de build: funciones en `lib/flags.ts` que leen `NEXT_PUBLIC_*` (testeables en vitest).
 
 ## Diseño y accesibilidad

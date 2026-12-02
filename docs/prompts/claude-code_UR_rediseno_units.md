@@ -158,14 +158,16 @@ Reescribí el render de las cinco plantillas sobre `UnitStage` (el registry y el
 
 > **Notas:** la cifra baja de escala si el valor es largo («3 de cada 4»). Dialog pasa a portal en <body>: dentro del marco (container-type) un fixed quedaba encerrado. La banda de mosaico (motif=mosaic) ya no se dibuja. Contraste medido en stage-contrast.test.ts.
 
-### TASK UR-03 · Units sin `presentation` (look clásico) — ⬜ TODO
+### TASK UR-03 · Units sin `presentation` (look clásico) — ✅ DONE
 
 Hoy las units sin tags siguen por `TextBlockView` con DOM congelado por el test de regresión. Para que el rediseño llegue a **todas** las units sin romper nada:
 
-- [ ] Flag `NEXT_PUBLIC_UNITS_V3_LOOK` en `lib/flags.ts` (default `false`). Con el flag encendido, `BlockRenderer` enruta **todo** bloque de texto por `TemplatedTextBlock` usando el auto-detect; con el flag apagado, comportamiento idéntico al actual.
-- [ ] Antes de enrutar, cubrí en las plantillas lo que el Paso 0 encontró que `TextBlockView` hace y las plantillas no (citas `[n]`, checklist persistente, etc.). Si algo no se puede cubrir sin decisión de producto, **parás acá y lo reportás**.
-- [ ] El test `lu-templates-regression` se mantiene para el flag apagado; agregá un test equivalente para el flag encendido.
-- [ ] Documentá el flag en `apps/frontend/CLAUDE.md`.
+- [x] Flag `NEXT_PUBLIC_UNITS_V3_LOOK` en `lib/flags.ts` (default `false`). Con el flag encendido, `BlockRenderer` enruta **todo** bloque de texto por `TemplatedTextBlock` usando el auto-detect; con el flag apagado, comportamiento idéntico al actual.
+- [x] Antes de enrutar, cubrí en las plantillas lo que el Paso 0 encontró que `TextBlockView` hace y las plantillas no (citas `[n]`, checklist persistente, etc.). Si algo no se puede cubrir sin decisión de producto, **parás acá y lo reportás**.
+- [x] El test `lu-templates-regression` se mantiene para el flag apagado; agregá un test equivalente para el flag encendido.
+- [x] Documentá el flag en `apps/frontend/CLAUDE.md`.
+
+> **Notas:** no existen popovers de citas: hoy los marcadores [n] se borran y así queda. Lo que faltaba (checks persistentes, nivel de evidencia y texto de la cita) se cubre solo para bloques sin tags.
 
 ### TASK UR-04 · Chrome del player y apertura — ⬜ TODO
 
@@ -369,7 +371,7 @@ Si un test ya fallaba antes del cambio, decilo explícitamente; no lo arregles e
 |---|---|
 | UR-01 UnitStage y registros | ✅ |
 | UR-02 Plantillas de texto | ✅ |
-| UR-03 Flag para units sin presentation | ⬜ |
+| UR-03 Flag para units sin presentation | ✅ |
 | UR-04 Chrome del player y apertura | ⬜ |
 | UR-05 Backend de cierre y feedback | ⬜ |
 | UR-06 Cierre con Hugie y feedback | ⬜ |

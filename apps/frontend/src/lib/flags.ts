@@ -31,3 +31,12 @@ export const customPathsEnabled = (): boolean =>
  */
 export const showHumanize = (): boolean =>
   process.env.NEXT_PUBLIC_SHOW_HUMANIZE === "true";
+
+/**
+ * Look v3 de las units para bloques de texto SIN `presentation` (UR-03). Default
+ * `false`: siguen en `TextBlockView`, con el DOM congelado por
+ * `lu-templates-regression`. Con `"true"`, todo bloque de texto va por
+ * `TemplatedTextBlock` con auto-detect de plantilla.
+ */
+export const unitsV3Look = (): boolean =>
+  process.env.NEXT_PUBLIC_UNITS_V3_LOOK === "true";

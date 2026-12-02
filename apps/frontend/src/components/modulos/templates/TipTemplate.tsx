@@ -35,6 +35,7 @@ export function TipTemplate({ block, body, dimensionCode, p }: TemplateProps) {
       )}
       <TemplateFooter
         block={block}
+        fullCitation={p.untagged}
         dimensionCode={dimensionCode}
         saveText={block.variant === "reflection" ? undefined : body}
       />

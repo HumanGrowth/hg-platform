@@ -5,6 +5,7 @@ import { BookOpen, ExternalLink, Lightbulb, ListChecks, MessageCircle, type Luci
 import * as React from "react";
 
 import { BlockScreenLayout } from "@/components/modulos/blocks/BlockScreenLayout";
+import { CITATION_TIER_LABEL } from "@/components/modulos/blocks/citation-tier";
 import { HeroDataPoint } from "@/components/modulos/blocks/HeroDataPoint";
 import { InteractiveChecklist, type ChecklistEntry } from "@/components/modulos/blocks/InteractiveChecklist";
 import { MarkdownBody } from "@/components/modulos/blocks/MarkdownBody";
@@ -17,13 +18,6 @@ import { stripCitationMarkers } from "@/lib/parsers/stripCitationMarkers";
 import { dimensionStyle } from "@/lib/dimension-styles";
 import type { TextBlock } from "@/lib/types";
 import { cn } from "@/lib/utils";
-
-const CITATION_TIER_LABEL: Record<string, string> = {
-  meta_analysis: "Meta-análisis",
-  rct: "Estudio controlado",
-  observational: "Estudio observacional",
-  expert_opinion: "Opinión experta",
-};
 
 /** Color del eyebrow por variante (TASK polish-02) — situación neutra,
  * evidencia ámbar, solución verde primary. */

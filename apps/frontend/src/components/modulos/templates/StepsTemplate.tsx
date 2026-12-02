@@ -1,10 +1,11 @@
+import { InteractiveChecklist } from "@/components/modulos/blocks/InteractiveChecklist";
 import { MarkdownBody } from "@/components/modulos/blocks/MarkdownBody";
 import { PencilCircle } from "@/components/ui/brand";
 import { detectChecklistItems, numberedListStart } from "@/lib/parsers/autoDetect";
 import { cn } from "@/lib/utils";
 
 import { useTemplateFrame } from "./frame-context";
-import { STACK, TemplateEyebrow, TemplateFooter, type TemplateProps } from "./parts";
+import { GLASS_SURFACE, STACK, TemplateEyebrow, TemplateFooter, type TemplateProps } from "./parts";
 import { EMPHASIS } from "./style";
 
 interface Step {
@@ -15,8 +16,8 @@ interface Step {
 /**
  * Steps (registro `aire`): pasos numerados (máx 5). Vienen de `checklist_items` o, si no hay, de la
  * lista `1. 2. 3.` del cuerpo (en ese caso el cuerpo se recorta a la intro para no
- * duplicar los pasos). Es una pieza visual estática — a diferencia del look clásico
- * (`InteractiveChecklist`) no persiste checks. Sin pasos cae a cuerpo editorial.
+ * duplicar los pasos). Es una pieza visual estática — con tags no persiste
+ * checks; sin tags usa `InteractiveChecklist` sobre vidrio, como el look clásico. Sin pasos cae a cuerpo editorial.
  */
 export function StepsTemplate({ block, body, dimensionCode, p }: TemplateProps) {
   const { landscape } = useTemplateFrame();
@@ -30,6 +31,8 @@ export function StepsTemplate({ block, body, dimensionCode, p }: TemplateProps) 
     intro = start > 0 ? body.slice(0, start).trim() : "";
   }
   const shown = steps.slice(0, 5);
+  // Sin tags, los pasos conservan los checks persistentes (y su propio «guardar»).
+  const interactive = p.untagged && steps.length > 0;
   const size = EMPHASIS[p.emphasis];
 
   return (
@@ -40,7 +43,12 @@ export function StepsTemplate({ block, body, dimensionCode, p }: TemplateProps) 
           {intro}
         </MarkdownBody>
       )}
-      {shown.length > 0 && (
+      {interactive && (
+        <div className={cn(GLASS_SURFACE, "p-4")}>
+          <InteractiveChecklist items={steps} storageKey={block.id} dimensionCode={dimensionCode} />
+        </div>
+      )}
+      {!interactive && shown.length > 0 && (
         <ol className={landscape ? "grid grid-cols-2 gap-6" : "flex flex-col"}>
           {shown.map((step, i) => {
             const badge = (
@@ -78,8 +86,9 @@ export function StepsTemplate({ block, body, dimensionCode, p }: TemplateProps) 
       )}
       <TemplateFooter
         block={block}
+        fullCitation={p.untagged}
         dimensionCode={dimensionCode}
-        saveText={shown.map((s) => `• ${s.title}`).join("\n")}
+        saveText={interactive ? undefined : shown.map((s) => `• ${s.title}`).join("\n")}
       />
     </div>
   );

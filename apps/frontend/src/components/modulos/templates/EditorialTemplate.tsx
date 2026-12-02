@@ -11,7 +11,7 @@ export function EditorialTemplate({ block, body, p }: TemplateProps) {
       <MarkdownBody variant={p.t.md} emphasis={p.emphasis} fluid className={EMPHASIS[p.emphasis].body}>
         {body}
       </MarkdownBody>
-      <TemplateFooter block={block} />
+      <TemplateFooter block={block} fullCitation={p.untagged} />
     </div>
   );
 }

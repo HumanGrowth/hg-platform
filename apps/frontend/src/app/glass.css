@@ -385,3 +385,9 @@
 .unit-stage[data-theme="dark"] {
   --text-accent: var(--hg-amber);
 }
+
+/* Vidrio dentro de vidrio en el escenario: un solo backdrop-filter por pila. */
+.unit-stage .glass-fill-strong :is(.glass-fill, .glass-fill-strong) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

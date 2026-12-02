@@ -1,3 +1,4 @@
+import { CITATION_TIER_LABEL } from "@/components/modulos/blocks/citation-tier";
 import { SaveTipButton } from "@/components/plan-accion/SaveTipButton";
 import { MotifDots } from "@/components/ui/brand";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -42,12 +43,15 @@ export function TemplateFooter({
   dimensionCode,
   saveText,
   saveSource = "solution",
+  fullCitation = false,
 }: {
   block: TextBlock;
   source?: string | null;
   dimensionCode?: string;
   saveText?: string;
   saveSource?: "solution" | "custom";
+  /** Suma el nivel de evidencia y el texto de la cita (bloques sin tags). */
+  fullCitation?: boolean;
 }) {
   const label = source ?? block.citation?.source;
   const url = block.citation?.doi_or_url;
@@ -58,6 +62,11 @@ export function TemplateFooter({
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border pt-3">
       {label ? (
         <p className="min-w-0 font-sans text-xs text-fg-muted">
+          {fullCitation && block.citation && (
+            <span className="mb-1 block">
+              {CITATION_TIER_LABEL[block.citation.tier] ?? block.citation.tier}: {block.citation.text}
+            </span>
+          )}
           Fuente: {label}
           {isValidUrl && (
             <>
