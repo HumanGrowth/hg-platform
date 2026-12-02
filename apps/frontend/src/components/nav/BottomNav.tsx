@@ -32,7 +32,7 @@ export function BottomNav({ className }: { className?: string }) {
               data-tour-id={`nav-${item.href.slice(1)}`}
               className={cn(
                 "flex flex-1 flex-col items-center justify-center gap-1 py-2.5 font-sans text-micro font-medium transition-colors",
-                active ? "text-primary" : "text-fg-muted",
+                active ? "text-link" : "text-fg-muted",
               )}
             >
               <Icon size={22} strokeWidth={1.75} />

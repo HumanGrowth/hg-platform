@@ -61,7 +61,7 @@ export function WeeklyChallengeCard({ challenge }: { challenge: WeeklyChallenge 
       {driveCode && (
         <Link
           href={`/dimensiones/${driveCode}` as Route}
-          className="inline-flex items-center gap-1 self-start font-sans text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 self-start font-sans text-sm font-semibold text-link hover:underline"
         >
           Ver {challenge.focusName}
           <ArrowRight size={16} strokeWidth={1.75} />
@@ -133,7 +133,7 @@ export function StoryTimeline({ events }: { events: TimelineEvent[] }) {
                     "flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
                     first
                       ? "bg-primary text-white"
-                      : "border border-border bg-bg-raised text-primary",
+                      : "border border-border bg-bg-raised text-link",
                   )}
                 >
                   <Icon size={16} strokeWidth={2} />

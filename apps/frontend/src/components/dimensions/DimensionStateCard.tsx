@@ -154,7 +154,7 @@ export function DimensionStateCard({
               {insight.parts.map((p) => (
                 <div key={p.code} className="rounded-lg bg-bg-sunken px-4 py-3">
                   <p className="font-sans text-sm font-semibold text-fg">
-                    {p.name} · <span className="text-primary">{p.stateLabel}</span>
+                    {p.name} · <span className="text-link">{p.stateLabel}</span>
                   </p>
                   {p.meaning && <p className="mt-1 text-sm text-fg-muted">{p.meaning}</p>}
                 </div>
@@ -182,7 +182,7 @@ export function DimensionStateCard({
           {/* Lo que ya calcula el motor de assessment (Carrera: cuello de botella). */}
           {insight.suggestedNextStep && (
             <section className="flex items-start gap-3 rounded-lg bg-bg-sunken px-4 py-3">
-              <Target size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-primary" aria-hidden />
+              <Target size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-link" aria-hidden />
               <div className="min-w-0">
                 <h3 className="font-sans text-sm font-semibold text-fg">Tu foco ahora</h3>
                 <p className="mt-0.5 text-sm text-fg-muted">{insight.suggestedNextStep}</p>
@@ -226,7 +226,7 @@ export function DimensionStateCard({
         )}
         <Link
           href={"/path" as Route}
-          className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-link hover:underline"
         >
           Ver mi ruta
           <ArrowRight size={16} strokeWidth={1.75} />

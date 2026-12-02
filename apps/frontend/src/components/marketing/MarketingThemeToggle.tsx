@@ -23,7 +23,7 @@ export function MarketingThemeToggle({ className = "" }: { className?: string })
       onClick={() => applyTheme(isDark ? "light" : "dark")}
       aria-label={label}
       title={label}
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-fg transition-colors hover:bg-fg/10 ${className}`}
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-fg transition-colors hover:bg-fg-tint ${className}`}
     >
       <Icon size={18} strokeWidth={1.75} aria-hidden />
     </button>

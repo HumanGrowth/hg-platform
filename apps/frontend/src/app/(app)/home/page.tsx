@@ -186,7 +186,7 @@ export default function HomePage() {
               <h2 className="mt-1 font-heading text-lg font-semibold text-fg">Vista rápida</h2>
               <Link
                 href={"/perfil" as Route}
-                className="mt-1 inline-flex items-center gap-1 font-sans text-sm font-semibold text-primary"
+                className="mt-1 inline-flex items-center gap-1 font-sans text-sm font-semibold text-link"
               >
                 Ver radar completo
                 <ArrowRight size={16} strokeWidth={1.75} />

@@ -62,7 +62,7 @@ export function EventCard({ event, variant = "grid" }: { event: CommunityEvent; 
       )}
       <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
         {date && (
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-link">
             <Calendar size={13} strokeWidth={2} aria-hidden />
             {date}
           </p>
@@ -76,7 +76,7 @@ export function EventCard({ event, variant = "grid" }: { event: CommunityEvent; 
             href={event.cta_url}
             target="_blank"
             rel="noreferrer"
-            className="mt-auto inline-flex items-center gap-1 pt-1 font-sans text-sm font-semibold text-primary hover:underline"
+            className="mt-auto inline-flex items-center gap-1 pt-1 font-sans text-sm font-semibold text-link hover:underline"
           >
             {ctaLabel}
             <ArrowUpRight size={15} strokeWidth={2} aria-hidden />

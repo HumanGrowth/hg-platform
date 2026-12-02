@@ -117,7 +117,7 @@ export default function BadgesShowcasePage() {
                   onClick={() => togglePillar(code)}
                   className={
                     pillars.includes(code)
-                      ? "rounded-full border border-primary bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+                      ? "rounded-full border border-primary bg-tone-sel-bg px-3 py-1 text-xs font-medium text-link"
                       : "rounded-full border border-border px-3 py-1 text-xs text-fg-muted"
                   }
                 >

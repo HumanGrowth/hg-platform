@@ -30,8 +30,8 @@ const CITATION_TIER_LABEL: Record<string, string> = {
 const EYEBROW_COLOR: Record<TextBlock["variant"], string> = {
   context: "text-fg-muted",
   evidence: "text-warning",
-  solution: "text-primary",
-  reflection: "text-primary",
+  solution: "text-link",
+  reflection: "text-link",
 };
 
 /** Icono lateral por variante (TASK polish-03) — situación / evidencia / acción. */
@@ -248,7 +248,7 @@ function SolutionBody({
         </span>
         {/* El círculo con glow ya es el ícono de esta sección → el eyebrow va sin
             su ícono chico para no repetir el Lightbulb (títulos de sección). */}
-        <span className="font-sans text-micro font-semibold uppercase tracking-meta text-primary">
+        <span className="font-sans text-micro font-semibold uppercase tracking-meta text-link">
           {block.eyebrow}
         </span>
       </div>
@@ -276,7 +276,7 @@ function CitationCard({ citation }: { citation: NonNullable<TextBlock["citation"
           href={citation.doi_or_url}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex w-fit items-center gap-1 font-sans text-xs font-semibold text-primary hover:underline"
+          className="inline-flex w-fit items-center gap-1 font-sans text-xs font-semibold text-link hover:underline"
         >
           Ver fuente <ExternalLink size={12} strokeWidth={1.75} />
         </a>

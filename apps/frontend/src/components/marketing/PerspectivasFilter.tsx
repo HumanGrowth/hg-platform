@@ -105,7 +105,7 @@ export function PerspectivasFilter() {
                 type="button"
                 disabled={loading}
                 onClick={() => void load(items.length)}
-                className="glass-fill-strong rounded-xl px-6 py-2.5 font-sans text-sm font-semibold text-fg transition-colors hover:text-primary disabled:opacity-60"
+                className="glass-fill-strong rounded-xl px-6 py-2.5 font-sans text-sm font-semibold text-fg transition-colors hover:text-link disabled:opacity-60"
               >
                 {loading ? ui.loading : ui.loadMore}
               </button>

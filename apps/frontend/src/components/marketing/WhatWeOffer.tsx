@@ -44,7 +44,7 @@ export default function WhatWeOffer() {
           </div>
           <Link
             href="/paths"
-            className="text-primary font-semibold border-b border-primary pb-0.5 hover:text-primary"
+            className="text-link font-semibold border-b border-primary pb-0.5 hover:text-fg"
           >
             Ver todo →
           </Link>

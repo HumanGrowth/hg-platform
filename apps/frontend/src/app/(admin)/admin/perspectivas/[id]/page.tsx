@@ -141,7 +141,7 @@ function EditorInner() {
             <Link
               href={`/perspectivas/${p.slug}` as Route}
               target="_blank"
-              className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
+              className="inline-flex items-center gap-1 text-sm text-link hover:underline"
             >
               Ver <ExternalLink size={14} strokeWidth={1.75} />
             </Link>

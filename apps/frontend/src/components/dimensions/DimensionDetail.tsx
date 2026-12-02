@@ -349,7 +349,7 @@ function HistorySection({
           <p className="text-sm text-fg-muted">Todavía no reevaluaste esta dimensión.</p>
           <Link
             href={`/onboarding/detail/${dimension.assessmentDimension}` as Route}
-            className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-primary"
+            className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-link"
           >
             Hacé tu primera evaluación
             <ArrowRight size={16} strokeWidth={1.75} />

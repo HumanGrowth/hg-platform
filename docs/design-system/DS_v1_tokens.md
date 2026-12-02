@@ -10,10 +10,10 @@ historia del cambio de marca de julio: si contradicen esta tabla, vale esta tabl
 | Token | Claro | Oscuro | Clase | Uso |
 |---|---|---|---|---|
 | `--text-strong` | `#1a1a1a` | `#faf3e8` | `text-fg` | Títulos y texto principal |
-| `--text-body` | `#6b7061` | `#b3b0a8` | `text-fg-muted` | Lectura, metadatos, ayudas |
+| `--text-body` | `#676c5d` | `#b3b0a8` | `text-fg-muted` | Lectura, metadatos, ayudas |
 | `--text-subtle` | `#8e8e8e` | `#8e8e8e` | `text-fg-subtle` | **Solo** placeholder, deshabilitado y decoración |
 | `--text-link` | `#3c6444` | `#a8c4a0` | `text-link` | Verde como texto, links, valores positivos |
-| `--text-accent` | `#c4440a` | `#e8530a` | `text-accent` | Eyebrows de acento, acento en texto chico |
+| `--text-accent` | `#c4440a` | `#ee6420` | `text-accent` | Eyebrows de acento, acento en texto chico |
 | `--on-primary` | `#ffffff` | `#ffffff` | `text-on-primary` | Texto sobre verde |
 
 ## Dimensiones
@@ -23,7 +23,7 @@ El hue es **relleno** (`bg-dimension-pN`, `border-dimension-pN`); el ink es **te
 
 | Dimensión | Hue | Token ink | Claro | Oscuro |
 |---|---|---|---|---|
-| P1 Carrera | `#e8530a` | `--dim-carrera-ink` | `#c4440a` | `#e8530a` |
+| P1 Carrera | `#e8530a` | `--dim-carrera-ink` | `#c4440a` | `#ee6420` |
 | P2 Propósito | `#c8a76e` | `--dim-proposito-ink` | `#7d6232` | `#c8a76e` |
 | P3 Relaciones | `#4a7a54` | `--dim-relaciones-ink` | `#3c6444` | `#6fa37a` |
 | P4 Salud | `#a8c4a0` | `--dim-salud-ink` | `#4f6a46` | `#a8c4a0` |
@@ -37,9 +37,16 @@ El hue es **relleno** (`bg-dimension-pN`, `border-dimension-pN`); el ink es **te
 | success | `#3c6444` / `#a8c4a0` | `bg-success-fill` `#4a7a54` | `#e3ebdf` / `rgba(74,122,84,.22)` |
 | warning | `#8f5a0c` / `#e8a030` | `bg-warning-fill` `#e8a030` | `#fbe9cc` / `rgba(232,160,48,.18)` |
 | danger | `#b83a1a` / `#e58060` | `bg-danger-fill` `#b83a1a` | `#fce3dc` / `rgba(184,58,26,.22)` |
-| info | `#2c3e50` / `#7f9bb8` | — | `#dce3eb` / `rgba(127,155,184,.18)` |
+| info | `#2c3e50` / `#8fa9c4` | — | `#dce3eb` / `rgba(127,155,184,.18)` |
 
 `danger-bg` claro era `#fadad2`; con `danger` como texto daba 4.38:1 y se aclaró para llegar a AA.
+
+Otros tres valores se apartan del design system de origen por AA sobre tarjeta o lino (pasarlos a la
+fuente): `--text-body` claro (era `#6b7061`), `--text-accent` y `--dim-carrera-ink` en oscuro (eran
+`#e8530a`) e `--color-info` en oscuro (era `#7f9bb8`).
+
+Bordes y fondos translúcidos: `border-{success,warning,danger,info}-line` (30 %), `border-primary-line`,
+`bg-primary-tint`, `bg-fg-tint`, `bg-bg-veil`; `text-fg-ghost` solo en numerales decorativos.
 
 ## Tonos de marca agregados
 
@@ -59,8 +66,8 @@ El hue es **relleno** (`bg-dimension-pN`, `border-dimension-pN`); el ink es **te
 
 ## Trampas
 
-- Los colores definidos como CSS var **no admiten opacidad** (`bg-danger/10` genera CSS inválido). Usar el
-  token `-bg` o un color de marca en hex (`bg-hg-green/20`).
+- Los colores definidos como CSS var **no admiten opacidad** (`bg-danger/10` no genera CSS; un test lo
+  bloquea). Usar el token `-bg`, `-line` o un color de marca en hex (`bg-hg-green/20`).
 - `.glass-fill*` no está en un layer: su fondo **gana** sobre cualquier `bg-*`. Una superficie con color
   propio (badge, chip seleccionado) no lleva `glass-fill*`.
 - `cn()` conoce los tokens propios (`text-micro`, `rounded-glass`, `shadow-glass`…) por

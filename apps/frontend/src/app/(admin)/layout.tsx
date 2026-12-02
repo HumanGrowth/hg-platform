@@ -193,7 +193,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   eventos de puntero para no bloquear lo que hay debajo. */}
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-bg/40 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
+                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-bg-veil backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
               />
               {/* Chip de usuario: se mantiene en modo admin (tema, perfil, logout). */}
               <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-end px-3 py-2 md:px-4">

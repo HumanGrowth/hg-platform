@@ -170,7 +170,7 @@ export function GlassCommandPalette() {
               <Search
                 size={19}
                 strokeWidth={2}
-                className={phase === "thinking" ? "shrink-0 text-hg-amber" : "shrink-0 text-primary"}
+                className={phase === "thinking" ? "shrink-0 text-hg-amber" : "shrink-0 text-link"}
                 aria-hidden
               />
               <input
@@ -197,7 +197,7 @@ export function GlassCommandPalette() {
               {phase === "thinking" && (
                 <div className="px-3.5 py-5">
                   <div className="flex items-center gap-2.5 font-heading text-sm font-medium text-fg">
-                    <Sparkles size={17} strokeWidth={1.9} className="text-primary" aria-hidden />
+                    <Sparkles size={17} strokeWidth={1.9} className="text-link" aria-hidden />
                     Pensando
                     <span className="ml-0.5 inline-flex gap-1" aria-hidden>
                       <span className="h-1.5 w-1.5 animate-[hgDot_1s_ease-in-out_infinite] rounded-full bg-primary" />
@@ -214,7 +214,7 @@ export function GlassCommandPalette() {
               {phase === "done" && (
                 <div className="px-1.5 pb-2 pt-1.5">
                   <div className="flex gap-2.5 rounded-2xl border border-hg-green-100 bg-hg-green-100 px-3 py-3.5">
-                    <Check size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-primary" aria-hidden />
+                    <Check size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-link" aria-hidden />
                     <p className="font-sans text-sm text-fg">{MOCK_RESULT.summary}</p>
                   </div>
                   <ul className="mt-2 flex flex-col gap-2">

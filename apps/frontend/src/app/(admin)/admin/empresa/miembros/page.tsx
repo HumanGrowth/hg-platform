@@ -58,7 +58,7 @@ const INVITE_LABEL: Record<string, string> = {
 const INVITE_TONE: Record<string, string> = {
   staged: "bg-bg-sunken text-fg-muted",
   sent: "bg-warning-bg text-warning",
-  expired: "bg-danger/10 text-danger",
+  expired: "bg-danger-bg text-danger",
 };
 const ROLE_CHIP: Record<string, string> = {
   collaborator: "bg-bg-sunken text-fg-muted",
@@ -126,9 +126,9 @@ function ValueText({
 /** Header que abre un filtro de columna; se resalta cuando el filtro está activo. */
 function HeaderFilterLabel({ label, active }: { label: string; active: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-1", active ? "text-primary" : "text-fg-muted")}>
+    <span className={cn("inline-flex items-center gap-1", active ? "text-link" : "text-fg-muted")}>
       {label}
-      <ListFilter size={12} strokeWidth={2} className={active ? "text-primary" : "text-fg-muted"} />
+      <ListFilter size={12} strokeWidth={2} className={active ? "text-link" : "text-fg-muted"} />
     </span>
   );
 }
@@ -519,7 +519,7 @@ function MembersContent() {
                           }
                           disabled={busy}
                           onClick={() => void sendOne(m)}
-                          className="rounded-md p-1.5 text-primary hover:bg-hg-green-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:opacity-40"
+                          className="rounded-md p-1.5 text-link hover:bg-success-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:opacity-40"
                         >
                           {m.invite_status === "expired" ? (
                             <RefreshCw size={16} strokeWidth={1.75} />
@@ -549,7 +549,7 @@ function MembersContent() {
                             setConfirmEmail("");
                             setDeleteModal(m);
                           }}
-                          className="rounded-md p-1.5 text-danger hover:bg-danger/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+                          className="rounded-md p-1.5 text-danger hover:bg-danger-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                         >
                           <Trash2 size={16} strokeWidth={1.75} />
                         </button>

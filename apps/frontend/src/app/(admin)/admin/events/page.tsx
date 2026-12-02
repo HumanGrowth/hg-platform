@@ -255,7 +255,7 @@ function AdminEventsContent() {
                 <button
                   type="button"
                   onClick={() => setHeroMode("upload")}
-                  className={heroMode === "upload" ? "font-semibold text-primary" : "text-fg-muted hover:text-fg"}
+                  className={heroMode === "upload" ? "font-semibold text-link" : "text-fg-muted hover:text-fg"}
                 >
                   Subir archivo
                 </button>
@@ -263,7 +263,7 @@ function AdminEventsContent() {
                 <button
                   type="button"
                   onClick={() => setHeroMode("url")}
-                  className={heroMode === "url" ? "font-semibold text-primary" : "text-fg-muted hover:text-fg"}
+                  className={heroMode === "url" ? "font-semibold text-link" : "text-fg-muted hover:text-fg"}
                 >
                   Pegar URL
                 </button>

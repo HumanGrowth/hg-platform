@@ -65,7 +65,7 @@ export default function SupportPublicForm() {
         <CheckCircle2 size={48} strokeWidth={1.5} className="mx-auto mb-4 text-hg-green" />
         <h2 className="display mb-3 text-2xl text-fg">{f.thanksTitle}</h2>
         <p className="mx-auto mb-8 max-w-prose text-hg-charcoal">{f.thanksBody}</p>
-        <Link href="/" className="font-semibold text-primary hover:underline">
+        <Link href="/" className="font-semibold text-link hover:underline">
           {f.backHome}
         </Link>
       </Card>

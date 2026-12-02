@@ -36,7 +36,7 @@ function DockLink({ item, pathname }: { item: NavItem; pathname: string }) {
         active ? "bg-hg-green-100/90 shadow-selected" : "glass-hover-bg",
       )}
     >
-      <Icon size={19} strokeWidth={1.8} className={cn(active ? "text-primary" : "text-fg-muted")} />
+      <Icon size={19} strokeWidth={1.8} className={cn(active ? "text-link" : "text-fg-muted")} />
     </Link>
   );
 }
@@ -160,7 +160,7 @@ export function SpatialCanvas({ children }: { children: React.ReactNode }) {
                             : "glass-hover-bg text-fg",
                       )}
                     >
-                      <Icon size={17} strokeWidth={1.8} className={isAdminEntry ? "text-hg-amber" : active ? "text-primary" : "text-fg-muted"} />
+                      <Icon size={17} strokeWidth={1.8} className={isAdminEntry ? "text-hg-amber" : active ? "text-link" : "text-fg-muted"} />
                       <span className="flex-1">{item.label}</span>
                       {isAdminEntry && <Sparkles size={13} strokeWidth={2} className="text-hg-amber" aria-hidden />}
                     </Link>
@@ -197,7 +197,7 @@ export function SpatialCanvas({ children }: { children: React.ReactNode }) {
                 <Users
                   size={19}
                   strokeWidth={1.8}
-                  className={groupOpen || groupActive ? "text-primary" : "text-fg-muted"}
+                  className={groupOpen || groupActive ? "text-link" : "text-fg-muted"}
                 />
                 {hasAdminEntry && (
                   <span

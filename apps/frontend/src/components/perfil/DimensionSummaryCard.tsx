@@ -54,7 +54,7 @@ export function DimensionSummaryCard({
           <div className="min-w-0">
             <h3 className="truncate font-sans text-md font-semibold text-fg">{dimension.name}</h3>
             {result ? (
-              <p className="truncate text-sm font-semibold text-primary">{result.state_label}</p>
+              <p className="truncate text-sm font-semibold text-link">{result.state_label}</p>
             ) : (
               <p className="text-sm text-fg-muted">Sin evaluar</p>
             )}
@@ -105,7 +105,7 @@ export function DimensionSummaryCard({
         )}
         <Link
           href={`/dimensiones/${dimension.code}` as Route}
-          className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-link hover:underline"
         >
           Ver dimensión
           <ArrowRight size={15} strokeWidth={1.75} />

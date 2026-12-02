@@ -112,7 +112,7 @@ export function GlassSmartCard({
             expanded ? "w-[190px] justify-start rounded-2xl px-3 py-2.5" : "h-9 w-9 justify-center px-0 py-0",
           )}
         >
-          <Sparkles size={16} strokeWidth={1.8} className="shrink-0 text-primary" aria-hidden />
+          <Sparkles size={16} strokeWidth={1.8} className="shrink-0 text-link" aria-hidden />
           {expanded && <span className="truncate font-heading">Copilot</span>}
           {expanded && (
             <ChevronDown
@@ -148,7 +148,7 @@ export function GlassSmartCard({
                       className="flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left font-sans text-xs text-fg transition-colors hover:bg-hg-green-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                     >
                       {action.icon ?? (
-                        <ArrowRight size={14} strokeWidth={1.9} className="shrink-0 text-primary" aria-hidden />
+                        <ArrowRight size={14} strokeWidth={1.9} className="shrink-0 text-link" aria-hidden />
                       )}
                       <span className="truncate">{action.label}</span>
                     </button>

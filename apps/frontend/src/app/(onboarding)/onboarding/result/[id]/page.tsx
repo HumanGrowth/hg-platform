@@ -80,7 +80,7 @@ export default function OnboardingResult() {
                     </span>
                   )}
                   <h3 className="font-sans text-md font-semibold text-fg">{d.name}</h3>
-                  <p className="mt-1 font-sans text-sm font-semibold text-primary">{r.state_label}</p>
+                  <p className="mt-1 font-sans text-sm font-semibold text-link">{r.state_label}</p>
                   {r.suggested_next_step && (
                     <p className="mt-2 text-xs text-fg-muted">{r.suggested_next_step}</p>
                   )}

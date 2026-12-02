@@ -258,7 +258,7 @@ export function OrgUsersTab({ org, onMutated }: { org: Org | null; onMutated: ()
                               setConfirmEmail("");
                               setDeleteModal(u);
                             }}
-                            className="mt-1 block w-full rounded-md border-t border-border px-3 py-2 text-left font-sans text-sm text-danger hover:bg-danger/10"
+                            className="mt-1 block w-full rounded-md border-t border-border px-3 py-2 text-left font-sans text-sm text-danger hover:bg-danger-bg"
                           >
                             Eliminar usuario
                           </button>

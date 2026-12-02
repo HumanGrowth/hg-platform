@@ -341,7 +341,7 @@ function AdminSoporteContent() {
                 <tr key={t.id} className="border-t border-border hover:bg-bg-sunken">
                   <td className="px-4 py-3 font-semibold">{t.code}</td>
                   <td className="px-4 py-3">
-                    <button type="button" className="text-left font-medium text-primary hover:underline" onClick={() => setOpenId(t.id)}>
+                    <button type="button" className="text-left font-medium text-link hover:underline" onClick={() => setOpenId(t.id)}>
                       {t.subject}
                     </button>
                   </td>

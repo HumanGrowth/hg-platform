@@ -51,6 +51,20 @@ describe("sin colores literales", () => {
   });
 });
 
+describe("clases que no existen o no llegan a AA", () => {
+  it("sin opacidad sobre colores definidos como CSS var (Tailwind no genera la clase)", () => {
+    const hits = findAll(
+      /\b(?:bg|text|border|ring|from|via|to|divide|outline|fill|stroke)-(?:primary|secondary|bg|fg|border|surface|success|warning|danger|info|tone|link|accent|focus|current|on-primary|dimension-(?:p5|ink|tint))(?:-[a-z0-9-]+)?\/[\d[]/,
+    );
+    expect(hits, `Usá -bg, -line o -tint:\n${hits.join("\n")}`).toEqual([]);
+  });
+
+  it("verde como texto = text-link, no text-primary", () => {
+    const hits = findAll(/\btext-primary\b.*["'`]/);
+    expect(hits, hits.join("\n")).toEqual([]);
+  });
+});
+
 // ─────────────────────────── 2. Espejo con globals.css ───────────────────────────
 
 const CSS = readFileSync(path.join(SRC, "app/globals.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -156,9 +170,19 @@ describe.each(THEMES)("contraste AA · %s", (theme) => {
     },
   );
 
+  it.each(["--text-body", "--text-link", "--text-accent", ...INKS])("%s sobre tarjeta", (name) => {
+    expect(ratio(token(name), token("--surface-card"))).toBeGreaterThanOrEqual(AA_TEXT);
+  });
+
+  it("--text-body sobre superficie hundida", () => {
+    expect(ratio(token("--text-body"), token("--surface-sunken"))).toBeGreaterThanOrEqual(AA_TEXT);
+  });
+
   it.each(["success", "warning", "danger", "info"])("badge %s", (name) => {
-    const bg = over(resolve(theme, `--color-${name}-bg`), page);
-    expect(ratio(token(`--color-${name}`), bg)).toBeGreaterThanOrEqual(AA_TEXT);
+    for (const base of [page, token("--surface-card")]) {
+      const bg = over(resolve(theme, `--color-${name}-bg`), base);
+      expect(ratio(token(`--color-${name}`), bg)).toBeGreaterThanOrEqual(AA_TEXT);
+    }
   });
 
   it.each(INKS.map((ink, i) => [ink, `--dimension-p${i + 1}`]))("badge de dimensión %s", (ink, hue) => {

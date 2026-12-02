@@ -56,7 +56,7 @@ export function FeaturedPaths() {
       </div>
 
       <div className="mt-10">
-        <Link href="/paths" className="font-semibold text-primary hover:text-primary-hover">
+        <Link href="/paths" className="font-semibold text-link hover:underline">
           Ver todas las rutas →
         </Link>
       </div>

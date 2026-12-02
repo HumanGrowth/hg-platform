@@ -298,7 +298,7 @@ function UpcomingStep({ step }: { step: PathStep }) {
         <span className="line-clamp-1 block font-heading text-sm font-medium text-fg">{step.title}</span>
         <span className="mt-0.5 block text-xs text-fg-muted">{stepMeta(step)}</span>
       </span>
-      <span className="font-heading text-sm font-medium text-primary">Empezar</span>
+      <span className="font-heading text-sm font-medium text-link">Empezar</span>
     </Link>
   );
 }
@@ -306,7 +306,7 @@ function UpcomingStep({ step }: { step: PathStep }) {
 /** Un hito intercalado en la línea: la insignia que ganás al llegar a ese punto. */
 function MilestoneRow({ milestone }: { milestone: PathMilestone }) {
   return (
-    <div className="flex items-center gap-4 rounded-2xl border border-dashed border-primary/40 bg-primary/[0.04] px-4 py-3">
+    <div className="flex items-center gap-4 rounded-2xl border border-dashed border-primary-line bg-primary-tint px-4 py-3">
       <MilestoneBadge milestone={milestone} size={40} />
       <div className="min-w-0">
         <p className="font-heading text-sm font-medium text-fg">{milestone.title}</p>

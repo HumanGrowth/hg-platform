@@ -91,7 +91,7 @@
   --color-accent-hover: var(--hg-orange-700);
 
   --text-strong: var(--hg-ink);
-  --text-body: var(--hg-olive-gray);
+  --text-body: #676c5d;       /* oliva un paso más oscuro: 4.63:1 sobre linen */
   --text-muted: var(--hg-gray);
   --text-on-dark: var(--hg-cream);
   --text-on-brand: var(--hg-cream);
@@ -211,7 +211,7 @@
   --text-body: #b3b0a8;
   --text-muted: var(--hg-gray);
   --text-link: #a8c4a0;
-  --text-accent: #e8530a;
+  --text-accent: #ee6420;
   --border-subtle: rgba(250, 243, 232, 0.1);
 
   --focus-ring: #faf3e8;
@@ -220,7 +220,7 @@
   --shadow-dock: 0 12px 32px rgba(0, 0, 0, 0.35);
 
   --dimension-p5: #7f9bb8;
-  --dim-carrera-ink: #e8530a;
+  --dim-carrera-ink: #ee6420;
   --dim-proposito-ink: #c8a76e;
   --dim-relaciones-ink: #6fa37a;
   --dim-salud-ink: #a8c4a0;
@@ -235,7 +235,7 @@
   --color-warning-bg: rgba(232, 160, 48, 0.18);
   --color-danger: #e58060;
   --color-danger-bg: rgba(184, 58, 26, 0.22);
-  --color-info: #7f9bb8;
+  --color-info: #8fa9c4;
   --color-info-bg: rgba(127, 155, 184, 0.18);
 
   --tone-done: #6fa57b;

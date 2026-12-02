@@ -46,7 +46,7 @@ export function CtaLink({
     "fx-cta group relative inline-flex items-center gap-2 overflow-hidden rounded-xl px-6 py-3.5 text-[15px] font-semibold whitespace-nowrap",
     variant === "primary"
       ? "fx-cta-shine bg-primary text-white shadow-cta hover:bg-primary-hover"
-      : "glass-fill-strong text-fg hover:text-primary",
+      : "glass-fill-strong text-fg hover:text-link",
     className,
   );
   const inner = (

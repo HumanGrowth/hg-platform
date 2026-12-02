@@ -73,7 +73,7 @@ export function ThemeToggle({ className, variant = "inline" }: ThemeToggleProps)
       )}
     >
       {isDark ? (
-        <Moon size={14} strokeWidth={1.75} aria-hidden className="text-primary" />
+        <Moon size={14} strokeWidth={1.75} aria-hidden className="text-link" />
       ) : (
         <Sun size={14} strokeWidth={1.75} aria-hidden />
       )}

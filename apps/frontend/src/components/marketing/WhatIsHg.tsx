@@ -18,7 +18,7 @@ export default function WhatIsHg() {
       <RevealGroup className="grid grid-cols-1 gap-5 md:grid-cols-3" step={0.1}>
         {cards.map((card, i) => (
           <SpotlightCard key={card.title} className="flex h-full flex-col gap-3 p-8">
-            <span className="display text-5xl leading-none text-fg/15">{String(i + 1).padStart(2, "0")}</span>
+            <span className="display text-5xl leading-none text-fg-ghost">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="font-heading text-lg font-semibold text-fg">{card.title}</h3>
             {/* whitespace-pre-line: la card "¿Cómo funciona HG?" usa \n para listar
                 las 4 etapas en líneas separadas; sin esto HTML colapsa el salto. */}

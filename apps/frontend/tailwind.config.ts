@@ -41,6 +41,8 @@ const config: Config = {
         primary: {
           DEFAULT: "var(--color-primary)",
           hover: "var(--color-primary-hover)",
+          line: "color-mix(in srgb, var(--color-primary) 40%, transparent)",
+          tint: "color-mix(in srgb, var(--color-primary) 4%, transparent)",
         },
         secondary: {
           DEFAULT: "var(--color-secondary)",
@@ -52,12 +54,15 @@ const config: Config = {
           raised: "var(--bg-raised)",
           sunken: "var(--bg-sunken)",
           inverse: "var(--bg-inverse)",
+          veil: "color-mix(in srgb, var(--bg) 40%, transparent)",
         },
         fg: {
           DEFAULT: "var(--fg)",
           muted: "var(--fg-muted)",
           subtle: "var(--fg-subtle)",
           inverse: "var(--fg-inverse)",
+          ghost: "color-mix(in srgb, var(--fg) 18%, transparent)", // numerales decorativos
+          tint: "color-mix(in srgb, var(--fg) 10%, transparent)",
         },
         border: {
           DEFAULT: "var(--border)",
@@ -76,24 +81,31 @@ const config: Config = {
         "overlay-scrim": "var(--overlay-scrim)",
 
         // Feedback (semantic pairs)
-        // DEFAULT = texto · fill = relleno · bg = fondo tenue.
-        // Son CSS vars: NO admiten modificador de opacidad (`bg-danger/10` sale inválido).
+        // DEFAULT = texto · fill = relleno · bg = fondo tenue · line = borde tenue.
+        // Son CSS vars: NO admiten modificador de opacidad (`bg-danger/10` no genera CSS).
         success: {
           DEFAULT: "var(--color-success)",
           fill: "var(--color-success-fill)",
           bg: "var(--color-success-bg)",
+          line: "color-mix(in srgb, var(--color-success) 30%, transparent)",
         },
         warning: {
           DEFAULT: "var(--color-warning)",
           fill: "var(--color-warning-fill)",
           bg: "var(--color-warning-bg)",
+          line: "color-mix(in srgb, var(--color-warning) 30%, transparent)",
         },
         danger: {
           DEFAULT: "var(--color-danger)",
           fill: "var(--danger-fill)",
           bg: "var(--color-danger-bg)",
+          line: "color-mix(in srgb, var(--color-danger) 30%, transparent)",
         },
-        info: { DEFAULT: "var(--color-info)", bg: "var(--color-info-bg)" },
+        info: {
+          DEFAULT: "var(--color-info)",
+          bg: "var(--color-info-bg)",
+          line: "color-mix(in srgb, var(--color-info) 30%, transparent)",
+        },
 
         // Tonos de estado de dashboards (valores por tema en globals.css).
         tone: {

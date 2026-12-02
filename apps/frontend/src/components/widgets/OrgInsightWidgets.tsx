@@ -349,7 +349,7 @@ export function AccountProgressTable({ accounts }: { accounts: AccountProgress[]
         </span>
         <span className="flex items-center gap-2">
           {filtering && (
-            <button type="button" onClick={reset} className="font-semibold text-primary hover:underline">
+            <button type="button" onClick={reset} className="font-semibold text-link hover:underline">
               Limpiar filtros
             </button>
           )}

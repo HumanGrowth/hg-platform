@@ -44,12 +44,12 @@ const TOKENS: Record<"default" | MarkdownVariant, Tokens> = {
   default: {
     fg: "text-fg",
     muted: "text-fg-muted",
-    em: "text-primary",
+    em: "text-link",
     markBg: "bg-hg-amber/20",
     markFg: "text-fg",
     quoteBorder: "border-primary",
-    stat: "text-primary",
-    headlineMark: "[&_mark]:text-primary",
+    stat: "text-link",
+    headlineMark: "[&_mark]:text-link",
   },
   // Cream (o dimensión clara): colores fijos de marca, no theme-aware — la pieza
   // social se ve igual en tema claro y oscuro.
@@ -126,7 +126,7 @@ function buildComponents(t: Tokens, emphasis: EmphasisLevel, fluid: boolean): Co
     ),
     a: ({ node: _n, ...props }) => (
       <a
-        className="text-primary underline underline-offset-2 hover:text-primary-hover"
+        className="text-link underline underline-offset-2 hover:text-fg"
         target="_blank"
         rel="noreferrer"
         {...props}

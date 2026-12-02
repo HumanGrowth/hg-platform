@@ -267,7 +267,7 @@ export function PlatformLanding() {
               >
                 <Reveal variant={flip ? "right" : "left"} className="flex flex-col gap-[18px] md:w-[440px] md:shrink-0">
                   <div className="flex items-center gap-3">
-                    <span className="display text-[40px] leading-none text-fg/20 md:text-[56px]">
+                    <span className="display text-[40px] leading-none text-fg-ghost md:text-[56px]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <div className="flex flex-col gap-1">

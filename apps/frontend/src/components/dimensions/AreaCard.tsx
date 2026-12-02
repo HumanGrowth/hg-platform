@@ -88,7 +88,7 @@ export function AreaCard({
                   className={cn(
                     "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full",
                     done && "bg-success-fill text-white",
-                    inProgress && "text-primary",
+                    inProgress && "text-link",
                     !done && !inProgress && !locked && "border border-border",
                     locked && "text-fg-subtle",
                   )}

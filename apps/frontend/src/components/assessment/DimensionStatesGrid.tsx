@@ -71,7 +71,7 @@ export function DimensionStatesGrid({
             <h3 className="font-sans text-md font-semibold text-fg">
               {DIMENSION_FULL_LABEL[r.dimension_code]}
             </h3>
-            <p className="font-sans text-sm font-semibold text-primary">{r.state_label}</p>
+            <p className="font-sans text-sm font-semibold text-link">{r.state_label}</p>
             {r.recaida_detected && (
               <span className="inline-flex w-fit items-center gap-1 rounded-full bg-warning-bg px-2 py-0.5 text-xs font-semibold text-warning">
                 <AlertTriangle size={12} strokeWidth={2} aria-hidden /> Recaída detectada

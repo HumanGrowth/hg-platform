@@ -188,7 +188,7 @@ export function DimensionCatalog({
                 key={skill}
                 value={skill}
                 variant="bare"
-                className="glass-fill-strong shrink-0 whitespace-nowrap rounded-md border border-border px-3 py-1.5 font-sans text-xs font-semibold text-fg-muted transition-colors hover:text-fg aria-selected:text-primary aria-selected:ring-2 aria-selected:ring-primary"
+                className="glass-fill-strong shrink-0 whitespace-nowrap rounded-md border border-border px-3 py-1.5 font-sans text-xs font-semibold text-fg-muted transition-colors hover:text-fg aria-selected:text-link aria-selected:ring-2 aria-selected:ring-primary"
               >
                 {skill}
               </TabsTrigger>

@@ -195,7 +195,7 @@ function TourInner({
       </button>
 
       <div
-        className="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-primary"
+        className="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-link"
         style={{ background: "color-mix(in srgb, var(--color-primary) 12%, transparent)" }}
       >
         <Icon size={28} strokeWidth={1.75} aria-hidden />

@@ -119,7 +119,7 @@ function LoginInner() {
 
       <p className="mt-6 text-center text-sm text-fg-muted">
         ¿No tenés cuenta?{" "}
-        <Link href="/contacto" className="font-semibold text-primary hover:underline">
+        <Link href="/contacto" className="font-semibold text-link hover:underline">
           Solicitá unirte
         </Link>
       </p>

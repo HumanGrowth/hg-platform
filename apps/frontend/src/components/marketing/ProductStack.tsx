@@ -47,7 +47,7 @@ export function ProductStack() {
           className="display mb-6 m-0 text-[36px] leading-[0.98] text-fg sm:text-5xl"
         />
         <p className="body-lg mb-6 text-fg-muted">{c.body}</p>
-        <Link href="/plataforma" className="font-semibold text-primary hover:text-primary-hover">
+        <Link href="/plataforma" className="font-semibold text-link hover:underline">
           {c.cta}
         </Link>
       </div>
@@ -91,7 +91,7 @@ export function ProductStack() {
         <div className="absolute -bottom-10 left-0 flex items-center gap-3 sm:-bottom-12">
           <button
             type="button"
-            className="h-8 w-8 rounded-full border border-border text-sm text-fg-muted transition-colors hover:border-primary hover:text-primary"
+            className="h-8 w-8 rounded-full border border-border text-sm text-fg-muted transition-colors hover:border-primary hover:text-link"
             onClick={() => rotateStack(-1)}
             aria-label={ui.prev}
           >
@@ -99,7 +99,7 @@ export function ProductStack() {
           </button>
           <button
             type="button"
-            className="h-8 w-8 rounded-full border border-border text-sm text-fg-muted transition-colors hover:border-primary hover:text-primary"
+            className="h-8 w-8 rounded-full border border-border text-sm text-fg-muted transition-colors hover:border-primary hover:text-link"
             onClick={() => rotateStack(1)}
             aria-label={ui.next}
           >

@@ -74,7 +74,7 @@ export function SelectPopover({
             }}
             className={cn(
               "block w-full truncate rounded-md px-3 py-2 text-left font-sans text-sm hover:bg-bg-sunken",
-              o.value === value ? "font-semibold text-primary" : "text-fg",
+              o.value === value ? "font-semibold text-link" : "text-fg",
             )}
           >
             {o.label}

@@ -143,7 +143,7 @@ export default function PlanAccionPage() {
             Cuando encuentres una idea que quieras aplicar, dale al botón “Guardar en mi cuaderno” en
             cualquier módulo.
           </p>
-          <Link href={"/modulos" as Route} className="mt-2 font-sans text-sm font-semibold text-primary">
+          <Link href={"/modulos" as Route} className="mt-2 font-sans text-sm font-semibold text-link">
             Explorar módulos →
           </Link>
         </Card>
@@ -171,7 +171,7 @@ export default function PlanAccionPage() {
                 {t.unit_slug ? (
                   <Link
                     href={`/modulos/${t.unit_slug}` as Route}
-                    className="line-clamp-1 text-xs text-fg-muted hover:text-primary"
+                    className="line-clamp-1 text-xs text-fg-muted hover:text-link"
                   >
                     {t.unit_title ?? "Ver módulo"}
                   </Link>
@@ -187,7 +187,7 @@ export default function PlanAccionPage() {
                       "flex h-7 w-7 items-center justify-center rounded-md border",
                       t.is_completed
                         ? "border-success-fill bg-success-fill text-white"
-                        : "border-border text-fg-muted hover:border-primary hover:text-primary",
+                        : "border-border text-fg-muted hover:border-primary hover:text-link",
                     )}
                   >
                     <Check size={15} strokeWidth={2.5} />

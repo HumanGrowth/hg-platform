@@ -24,7 +24,7 @@ export function StatCard({ value, label, sub, icon, info, footer, className, ...
           <InfoTip text={info} label={label} />
         </span>
       ) : null}
-      {icon && <div className="mb-1 text-primary">{icon}</div>}
+      {icon && <div className="mb-1 text-link">{icon}</div>}
       <span className="font-display text-4xl leading-none text-fg">{value}</span>
       <span className="font-heading text-sm font-semibold text-fg">{label}</span>
       {sub && <span className="text-xs text-fg-muted">{sub}</span>}

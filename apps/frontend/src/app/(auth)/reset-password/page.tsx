@@ -63,7 +63,7 @@ function ResetPasswordInner() {
         <p className="mb-6 text-fg-muted">
           Este enlace venció, ya se usó o no es correcto. Pedí uno nuevo.
         </p>
-        <Link href="/forgot-password" className="font-semibold text-primary hover:underline">
+        <Link href="/forgot-password" className="font-semibold text-link hover:underline">
           Pedir un enlace nuevo
         </Link>
       </Card>

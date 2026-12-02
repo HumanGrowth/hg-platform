@@ -53,7 +53,7 @@ export default function Footer() {
             <FooterLink
               key={s.title}
               href={s.href}
-              className="font-heading text-sm font-semibold text-fg transition-colors hover:text-primary"
+              className="font-heading text-sm font-semibold text-fg transition-colors hover:text-link"
             >
               {s.title}
             </FooterLink>
@@ -73,7 +73,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Human Growth"
-              className="text-fg-muted transition-colors hover:text-primary"
+              className="text-fg-muted transition-colors hover:text-link"
             >
               <Linkedin size={20} strokeWidth={1.75} />
             </a>
@@ -82,13 +82,13 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram Human Growth"
-              className="text-fg-muted transition-colors hover:text-primary"
+              className="text-fg-muted transition-colors hover:text-link"
             >
               <Instagram size={20} strokeWidth={1.75} />
             </a>
             <a
               href={`mailto:${c.email}`}
-              className="text-sm text-fg-muted transition-colors hover:text-primary"
+              className="text-sm text-fg-muted transition-colors hover:text-link"
             >
               {c.email}
             </a>
