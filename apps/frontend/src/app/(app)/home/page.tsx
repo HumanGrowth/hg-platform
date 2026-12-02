@@ -201,7 +201,7 @@ export default function HomePage() {
         </>
       )}
 
-      <p className="mt-10 text-xs text-fg-subtle">
+      <p className="mt-10 text-xs text-fg-muted">
         <Link href={"/perfil" as Route} className="underline underline-offset-2">
           Ver tu perfil y radar completo →
         </Link>

@@ -146,7 +146,7 @@ export function CompanyStatusDialog({
               <dd className="font-sans tabular-nums text-fg">{preview.active_users_total}</dd>
               {Object.entries(preview.active_users_by_role).map(([role, n]) => (
                 <React.Fragment key={role}>
-                  <dt className="pl-4 text-fg-subtle">{ROLE_LABELS[role] ?? role}</dt>
+                  <dt className="pl-4 text-fg-muted">{ROLE_LABELS[role] ?? role}</dt>
                   <dd className="font-sans tabular-nums text-fg-muted">{n}</dd>
                 </React.Fragment>
               ))}

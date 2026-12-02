@@ -401,7 +401,7 @@ export function AssessmentOverviewWidget({ data }: { data: AssessmentOverview })
                 <span className="font-sans tabular-nums text-xs text-fg-muted">{d.n} personas</span>
               </div>
               {d.suppressed ? (
-                <p className="text-xs text-fg-subtle">
+                <p className="text-xs text-fg-muted">
                   Grupo menor a {data.min_group}: no se muestra para proteger la privacidad.
                 </p>
               ) : (

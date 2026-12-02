@@ -156,7 +156,7 @@ export function SpatialCanvas({ children }: { children: React.ReactNode }) {
                         isAdminEntry
                           ? "bg-hg-amber/15 text-fg shadow-[inset_0_0_0_1px_rgba(232,160,48,0.45)]"
                           : active
-                            ? "bg-hg-green-100/90 text-primary shadow-[inset_0_0_0_1px_rgba(74,122,84,0.35)]"
+                            ? "bg-hg-green-100/90 text-hg-green-700 shadow-[inset_0_0_0_1px_rgba(74,122,84,0.35)]"
                             : "glass-hover-bg text-fg",
                       )}
                     >

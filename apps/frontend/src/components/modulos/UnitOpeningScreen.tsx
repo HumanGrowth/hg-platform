@@ -107,7 +107,7 @@ export function UnitOpeningScreen({
             {duration ? ` · ${duration}` : ""}
           </p>
           {EYEBROW_NOTE[mode] && (
-            <p className="font-sans text-xs text-fg-subtle">{EYEBROW_NOTE[mode]}</p>
+            <p className="font-sans text-xs text-fg-muted">{EYEBROW_NOTE[mode]}</p>
           )}
         </div>
 

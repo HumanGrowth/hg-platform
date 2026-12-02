@@ -116,7 +116,7 @@ export function AssignPathDialog({
           onClick={() => setTab("modules")}
           className={cn(
             "px-3 py-1.5 font-sans text-xs font-semibold transition-colors",
-            tab === "modules" ? "bg-hg-green-100 text-primary" : "text-fg-muted hover:bg-bg-sunken",
+            tab === "modules" ? "bg-hg-green-100 text-hg-green-700" : "text-fg-muted hover:bg-bg-sunken",
           )}
         >
           Módulos
@@ -128,7 +128,7 @@ export function AssignPathDialog({
           onClick={() => setTab("custom")}
           className={cn(
             "border-l border-border px-3 py-1.5 font-sans text-xs font-semibold transition-colors",
-            tab === "custom" ? "bg-hg-green-100 text-primary" : "text-fg-muted hover:bg-bg-sunken",
+            tab === "custom" ? "bg-hg-green-100 text-hg-green-700" : "text-fg-muted hover:bg-bg-sunken",
           )}
         >
           Rutas personalizadas
@@ -140,7 +140,7 @@ export function AssignPathDialog({
           onClick={() => setTab("career")}
           className={cn(
             "border-l border-border px-3 py-1.5 font-sans text-xs font-semibold transition-colors",
-            tab === "career" ? "bg-hg-green-100 text-primary" : "text-fg-muted hover:bg-bg-sunken",
+            tab === "career" ? "bg-hg-green-100 text-hg-green-700" : "text-fg-muted hover:bg-bg-sunken",
           )}
         >
           Path de carrera

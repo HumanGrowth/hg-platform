@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 export function GrowthArchetypeCard({ archetype }: { archetype: GrowthArchetype }) {
   return (
     <Card className="mt-8 flex items-start gap-4 bg-bg-raised">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-hg-green-100 text-primary">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-hg-green-100 text-hg-green-700">
         <Sparkles size={22} strokeWidth={1.75} aria-hidden />
       </div>
       <div className="min-w-0">
@@ -46,7 +46,7 @@ export function WeeklyChallengeCard({ challenge }: { challenge: WeeklyChallenge 
   return (
     <Card className="mt-8 flex flex-col gap-3 bg-bg-raised">
       <div className="flex items-center gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-hg-green-100 text-primary">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-hg-green-100 text-hg-green-700">
           <Target size={22} strokeWidth={1.75} aria-hidden />
         </div>
         <div>
@@ -145,7 +145,7 @@ export function StoryTimeline({ events }: { events: TimelineEvent[] }) {
                 {e.subtitle && (
                   <p className="mt-0.5 line-clamp-3 text-sm text-fg-muted">{e.subtitle}</p>
                 )}
-                <p className="mt-1 text-xs text-fg-subtle">{formatDate(e.at)}</p>
+                <p className="mt-1 text-xs text-fg-muted">{formatDate(e.at)}</p>
               </div>
             </article>
           );

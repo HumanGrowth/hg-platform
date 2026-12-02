@@ -46,7 +46,7 @@ export function QuizTrueFalse({
                 state === "correct" && "border-success bg-success-bg text-success motion-safe:animate-star-glow",
                 // TASK polish-06: incorrecta en neutro, no rojo.
                 state === "wrong" && "border-border-strong bg-bg-sunken text-fg-muted",
-                state === "selected" && "border-primary bg-hg-green-100 text-primary",
+                state === "selected" && "border-primary bg-hg-green-100 text-hg-green-700",
                 state === "idle" && "border-border text-fg hover:bg-bg-sunken",
               )}
             >

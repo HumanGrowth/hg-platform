@@ -46,7 +46,7 @@ export default function Quote() {
                 {c.quote.author}{" "}
                 <span className="font-normal text-fg-muted">· {c.quote.authorTitle}</span>
               </div>
-              <div className="body-xs mt-1 italic text-fg-subtle">{c.quote.source}</div>
+              <div className="body-xs mt-1 italic text-fg-muted">{c.quote.source}</div>
             </div>
           </div>
         </div>
@@ -84,7 +84,7 @@ function QuotePortrait() {
               <span className="font-heading text-base font-semibold text-fg">
                 {c.quote.author} <span className="font-normal text-fg-muted">· {c.quote.authorTitle}</span>
               </span>
-              <span className="body-xs italic text-fg-subtle">{c.quote.source}</span>
+              <span className="body-xs italic text-fg-muted">{c.quote.source}</span>
             </figcaption>
           </div>
           <div className="absolute -left-2 -top-16 h-36 w-36 overflow-hidden rounded-full shadow-2xl ring-4 ring-hg-amber md:-left-10 md:-top-20 md:h-[200px] md:w-[200px]">

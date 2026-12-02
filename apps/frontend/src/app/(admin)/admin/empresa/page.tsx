@@ -82,7 +82,7 @@ function EmpresaContent() {
           <Stat value={available} label="Disponibles" />
           <Stat value={company.org_count} label="Organizaciones" />
         </div>
-        <p className="text-xs text-fg-subtle">
+        <p className="text-xs text-fg-muted">
           El pool de licencias pertenece a la Empresa y se cuenta por usuarios activos de todas sus
           organizaciones (CE-06).
         </p>

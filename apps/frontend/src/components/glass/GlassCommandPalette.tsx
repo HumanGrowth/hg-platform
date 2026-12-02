@@ -252,7 +252,7 @@ export function GlassCommandPalette() {
                 ) : (
                   groups.map((group) => (
                     <div key={group.label} className="px-2 pb-0.5 pt-1.5">
-                      <p className="px-2 pb-1 pt-1.5 font-sans text-micro uppercase tracking-meta text-fg-subtle">
+                      <p className="px-2 pb-1 pt-1.5 font-sans text-micro uppercase tracking-meta text-fg-muted">
                         {group.label}
                       </p>
                       {group.items.map(({ row, i }) => {
@@ -312,7 +312,7 @@ export function GlassCommandPalette() {
                   <b className="font-sans tabular-nums font-medium">esc</b> cerrar
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-hg-green-100 px-2.5 py-0.5 font-semibold text-primary">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-hg-green-100 px-2.5 py-0.5 font-semibold text-hg-green-700">
                 <Sparkles size={12} strokeWidth={2} aria-hidden />
                 IA activa
               </span>

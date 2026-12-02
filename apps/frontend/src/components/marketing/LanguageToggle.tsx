@@ -15,7 +15,7 @@ export function LanguageToggle() {
         onClick={() => setLang("es")}
         aria-pressed={lang === "es"}
         className={`px-2 py-1 rounded transition-colors ${
-          lang === "es" ? "text-fg" : "text-fg-subtle hover:text-fg"
+          lang === "es" ? "text-fg" : "text-fg-muted hover:text-fg"
         }`}
       >
         ES
@@ -28,7 +28,7 @@ export function LanguageToggle() {
         onClick={() => setLang("en")}
         aria-pressed={lang === "en"}
         className={`px-2 py-1 rounded transition-colors ${
-          lang === "en" ? "text-fg" : "text-fg-subtle hover:text-fg"
+          lang === "en" ? "text-fg" : "text-fg-muted hover:text-fg"
         }`}
       >
         EN

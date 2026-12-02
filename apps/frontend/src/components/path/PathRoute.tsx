@@ -164,7 +164,7 @@ function LevelSummary({
               value={pct}
               label={`${levelLabel}: ${done} de ${total} módulos completados`}
               className="h-2 rounded-full"
-              indicatorClassName="rounded-full bg-hg-orange"
+              indicatorClassName="rounded-full"
             />
             {markers.map(({ milestone: m, at }) => (
               <span
@@ -361,7 +361,7 @@ function FeedbackPanel({
 
       {current?.pillar_code && (
         <div className="mt-3">
-          <p className="text-xs text-fg-subtle">
+          <p className="text-xs text-fg-muted">
             {subPillarName(current.dimension_code, current.pillar_code)}
           </p>
           {currentFeedback ? (
@@ -387,7 +387,7 @@ function FeedbackPanel({
           <ul className="mt-2 flex flex-col gap-3">
             {others.map((f) => (
               <li key={feedbackKey(f.dimension_code, f.pillar_code)}>
-                <p className="text-xs text-fg-subtle">
+                <p className="text-xs text-fg-muted">
                   {subPillarName(f.dimension_code, f.pillar_code)}
                 </p>
                 <p className="mt-0.5 whitespace-pre-line text-sm text-fg">{f.text}</p>

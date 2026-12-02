@@ -329,7 +329,7 @@ const WIDGETS: DashboardWidgetDef<OrgCtx>[] = [
               const count = m.by_career_level[l] ?? 0;
               return (
                 <div key={l} className="flex items-center gap-3">
-                  <span className="w-6 font-sans tabular-nums text-xs text-fg-subtle">{l}</span>
+                  <span className="w-6 font-sans tabular-nums text-xs text-fg-muted">{l}</span>
                   <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-bg-sunken">
                     <div className="h-full rounded-full bg-primary" style={{ width: `${(count / max) * 100}%` }} />
                   </div>
@@ -354,7 +354,7 @@ const WIDGETS: DashboardWidgetDef<OrgCtx>[] = [
           <ol className="flex flex-col gap-2">
             {m.top_performers.map((tp, i) => (
               <li key={tp.user_id} className="flex items-center gap-3 text-sm">
-                <span className="font-sans tabular-nums text-xs text-fg-subtle">{i + 1}.</span>
+                <span className="font-sans tabular-nums text-xs text-fg-muted">{i + 1}.</span>
                 <span className="flex-1 text-fg">{tp.full_name}</span>
                 <span className="font-sans tabular-nums text-xs text-fg-muted">{tp.courses_completed}</span>
               </li>

@@ -76,7 +76,7 @@ export function QuizMatching({
                   "rounded-md border px-3 py-2.5 text-left font-sans text-sm transition-colors disabled:cursor-default",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
                   paired
-                    ? "border-primary bg-hg-green-100 text-primary"
+                    ? "border-primary bg-hg-green-100 text-hg-green-700"
                     : pending
                       ? "border-hg-amber bg-warning-bg text-fg"
                       : "border-border text-fg hover:bg-bg-sunken",
@@ -102,7 +102,7 @@ export function QuizMatching({
                   "rounded-md border px-3 py-2.5 text-left font-sans text-sm transition-colors disabled:cursor-default",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
                   paired
-                    ? "border-primary bg-hg-green-100 text-primary"
+                    ? "border-primary bg-hg-green-100 text-hg-green-700"
                     : "border-border text-fg hover:bg-bg-sunken",
                 )}
               >

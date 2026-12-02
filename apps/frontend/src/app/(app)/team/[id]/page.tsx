@@ -251,7 +251,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                     )}
                     <div className="min-w-0 flex-1">
                       <p className="font-sans text-sm font-semibold text-fg">{g.label}</p>
-                      <p className={`text-xs ${overdue ? "font-semibold text-danger" : "text-fg-subtle"}`}>
+                      <p className={`text-xs ${overdue ? "font-semibold text-danger" : "text-fg-muted"}`}>
                         {g.items.length} módulo(s)
                         {nextDue && (overdue ? ` · venció ${formatShortDate(nextDue)}` : ` · vence ${formatShortDate(nextDue)}`)}
                       </p>
@@ -260,7 +260,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                       type="button"
                       aria-label={`Quitar ${g.label}`}
                       onClick={() => setConfirmPillarGroup(g)}
-                      className="shrink-0 rounded-md p-1 text-fg-subtle hover:bg-bg-sunken hover:text-danger"
+                      className="shrink-0 rounded-md p-1 text-fg-muted hover:bg-bg-sunken hover:text-danger"
                     >
                       <X size={16} strokeWidth={2} />
                     </button>
@@ -274,7 +274,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                     <p className="font-sans text-sm font-semibold text-fg">
                       {e.career_path_code} · {e.career_path_name}
                     </p>
-                    <p className="text-xs text-fg-subtle">
+                    <p className="text-xs text-fg-muted">
                       {e.assigned_by_name ? `asignado por ${e.assigned_by_name}` : "asignación automática"}
                       {" · "}
                       {formatRelativeTime(e.enrolled_at)}
@@ -284,7 +284,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                     type="button"
                     aria-label={`Quitar ${e.career_path_code}`}
                     onClick={() => setConfirmCode(e.career_path_code)}
-                    className="shrink-0 rounded-md p-1 text-fg-subtle hover:bg-bg-sunken hover:text-danger"
+                    className="shrink-0 rounded-md p-1 text-fg-muted hover:bg-bg-sunken hover:text-danger"
                   >
                     <X size={16} strokeWidth={2} />
                   </button>
@@ -295,13 +295,13 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                   <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
                   <div className="min-w-0 flex-1">
                     <p className="font-sans text-sm font-semibold text-fg">Ruta personalizada · {cp.name}</p>
-                    {cp.description && <p className="text-xs text-fg-subtle">{cp.description}</p>}
+                    {cp.description && <p className="text-xs text-fg-muted">{cp.description}</p>}
                   </div>
                   <button
                     type="button"
                     aria-label={`Quitar ${cp.name}`}
                     onClick={() => setConfirmCustomPath(cp)}
-                    className="shrink-0 rounded-md p-1 text-fg-subtle hover:bg-bg-sunken hover:text-danger"
+                    className="shrink-0 rounded-md p-1 text-fg-muted hover:bg-bg-sunken hover:text-danger"
                   >
                     <X size={16} strokeWidth={2} />
                   </button>
@@ -366,12 +366,12 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
                 <li key={c.course_slug} className="flex items-center gap-3 text-sm text-fg">
                   <CheckCircle2 size={15} strokeWidth={1.75} className="text-success" />
                   <span className="flex-1">{c.course_title}</span>
-                  <span className="text-xs text-fg-subtle">{formatRelativeTime(c.last_played_at)}</span>
+                  <span className="text-xs text-fg-muted">{formatRelativeTime(c.last_played_at)}</span>
                 </li>
               ))}
             </ul>
             {data.courses_completed > data.courses_completed_list.length && (
-              <p className="mt-2 text-xs text-fg-subtle">
+              <p className="mt-2 text-xs text-fg-muted">
                 Mostrando los {data.courses_completed_list.length} más recientes.
               </p>
             )}

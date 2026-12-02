@@ -265,7 +265,7 @@ function ScoreRing({ score, color, size = 96 }: { score: number; color: string; 
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-sans tabular-nums text-2xl font-semibold text-fg">{score}</span>
-        <span className="text-micro text-fg-subtle">/ 100</span>
+        <span className="text-micro text-fg-muted">/ 100</span>
       </div>
     </div>
   );
@@ -304,7 +304,7 @@ function StateLadder({
           />
         ))}
       </div>
-      <span className="w-10 shrink-0 text-right font-sans tabular-nums text-xs text-fg-subtle">
+      <span className="w-10 shrink-0 text-right font-sans tabular-nums text-xs text-fg-muted">
         {index + 1}/{total}
       </span>
     </div>

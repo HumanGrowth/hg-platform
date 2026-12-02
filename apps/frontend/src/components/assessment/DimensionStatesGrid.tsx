@@ -85,7 +85,7 @@ export function DimensionStatesGrid({
               <button
                 type="button"
                 onClick={() => setConfirming(r)}
-                className="w-fit rounded-md bg-hg-green-100 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-hg-green-100"
+                className="w-fit rounded-md bg-hg-green-100 px-3 py-1.5 text-xs font-semibold text-hg-green-700 hover:bg-hg-green-100"
               >
                 ¿Te reconocés en este perfil? Confirmá tu nivel
               </button>

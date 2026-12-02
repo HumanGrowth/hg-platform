@@ -83,12 +83,12 @@ export function PillarTipsViewer() {
         {tip.source === "module" && tip.unit_slug ? (
           <Link
             href={`/modulos/${tip.unit_slug}` as Route}
-            className="text-xs text-fg-subtle hover:text-primary"
+            className="text-xs text-fg-muted hover:text-primary"
           >
             De: {tip.unit_title ?? "ver módulo"}
           </Link>
         ) : (
-          <span className="text-xs text-fg-subtle">Coaching de tu pilar</span>
+          <span className="text-xs text-fg-muted">Coaching de tu pilar</span>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">

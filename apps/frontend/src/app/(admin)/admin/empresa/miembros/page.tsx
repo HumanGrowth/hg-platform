@@ -63,7 +63,7 @@ const INVITE_TONE: Record<string, string> = {
 const ROLE_CHIP: Record<string, string> = {
   collaborator: "bg-bg-sunken text-fg-muted",
   manager: "bg-warning-bg text-warning",
-  admin: "bg-hg-green-100 text-primary",
+  admin: "bg-hg-green-100 text-hg-green-700",
 };
 
 /** Chip con la opción actual (rol/estado); la flecha aparece si es editable. */
@@ -128,7 +128,7 @@ function HeaderFilterLabel({ label, active }: { label: string; active: boolean }
   return (
     <span className={cn("inline-flex items-center gap-1", active ? "text-primary" : "text-fg-muted")}>
       {label}
-      <ListFilter size={12} strokeWidth={2} className={active ? "text-primary" : "text-fg-subtle"} />
+      <ListFilter size={12} strokeWidth={2} className={active ? "text-primary" : "text-fg-muted"} />
     </span>
   );
 }
@@ -486,7 +486,7 @@ function MembersContent() {
                           label={label}
                           open={open}
                           editable={editable}
-                          tone={m.is_active ? "bg-hg-green-100 text-primary" : "bg-bg-sunken text-fg-muted"}
+                          tone={m.is_active ? "bg-hg-green-100 text-hg-green-700" : "bg-bg-sunken text-fg-muted"}
                         />
                       )}
                     />

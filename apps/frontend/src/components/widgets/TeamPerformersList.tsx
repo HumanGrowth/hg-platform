@@ -22,7 +22,7 @@ export function TeamPerformersList({ rows }: { rows: TeamPerformer[] }) {
     <ol className="flex max-h-72 flex-col gap-3 overflow-y-auto pr-1">
       {rows.map((r, i) => (
         <li key={r.user_id} className="flex items-center gap-3">
-          <span className="w-5 shrink-0 text-center font-sans tabular-nums text-xs text-fg-subtle">{i + 1}</span>
+          <span className="w-5 shrink-0 text-center font-sans tabular-nums text-xs text-fg-muted">{i + 1}</span>
           <Avatar name={r.full_name} size="sm" />
           <div className="min-w-0 flex-1">
             <p className="truncate font-sans text-sm font-semibold text-fg">{r.full_name}</p>

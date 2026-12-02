@@ -62,7 +62,7 @@ export function ProgressionList({
   return (
     <>
       {learningOnly && (
-        <p className="mt-2 text-xs text-fg-subtle">
+        <p className="mt-2 text-xs text-fg-muted">
           Solo se muestra el avance de aprendizaje: esta persona no autorizó compartir su evaluación.
         </p>
       )}
@@ -98,7 +98,7 @@ export function ProgressionList({
                   style={{ width: `${ratio}%` }}
                 />
               </div>
-              <p className="text-xs text-fg-subtle">
+              <p className="text-xs text-fg-muted">
                 {allEarned
                   ? "Nivel máximo alcanzado 🎉"
                   : `Falta ${Math.round(remaining)}% para el badge ${r.current_level_name ?? ""}.`}

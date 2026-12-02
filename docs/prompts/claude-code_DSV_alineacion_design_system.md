@@ -132,12 +132,12 @@ Separá con cuidado **relleno** y **texto**: hoy `success`/`warning` se usan par
 - [x] Títulos que hoy usan `font-sans` con peso semibold/bold y tamaño ≥ 20 px → `font-heading`.
 - [x] `text-[10px]`/`text-[11px]` → `text-micro` (12 px). Excepción permitida: etiquetas de ejes de gráficos, si 12 px rompe el layout; documentá cada excepción en un comentario.
 
-### DSV-05 · Contraste y color — ⬜ TODO
-- [ ] `text-fg-subtle`/`text-hg-gray` usados como **texto de lectura** (metadatos, ayudas, fechas) → `text-fg-muted`. Quedan solo en placeholder, deshabilitado y decoración. Revisá uno por uno (≈ 70).
-- [ ] `text-warning`/`text-hg-amber` sobre fondo claro → token de texto corregido (`text-warning` ya corregido en DSV-01) o `text-hg-amber-800`. `QuizBlockView` línea ~181 (eyebrow del quiz): ícono y texto en `text-accent` o `text-fg-muted`, no ámbar.
-- [ ] `text-hg-orange` en texto < 24 px → `text-accent`. Se mantiene `text-hg-orange` solo en palabras de acento de titulares ≥ 24 px.
-- [ ] Naranja como progreso o selección: `DimensionCatalog` (~314, ~376) y `PathRoute` (~167) → verde.
-- [ ] `bg-dimension-p1` en `StreakHeatmap` y `widget-utils` es relleno de datos: **no tocar**.
+### DSV-05 · Contraste y color — ✅ DONE
+- [x] `text-fg-subtle`/`text-hg-gray` usados como **texto de lectura** (metadatos, ayudas, fechas) → `text-fg-muted`. Quedan solo en placeholder, deshabilitado y decoración. Revisá uno por uno (≈ 70).
+- [x] `text-warning`/`text-hg-amber` sobre fondo claro → token de texto corregido (`text-warning` ya corregido en DSV-01) o `text-hg-amber-800`. `QuizBlockView` línea ~181 (eyebrow del quiz): ícono y texto en `text-accent` o `text-fg-muted`, no ámbar.
+- [x] `text-hg-orange` en texto < 24 px → `text-accent`. Se mantiene `text-hg-orange` solo en palabras de acento de titulares ≥ 24 px.
+- [x] Naranja como progreso o selección: `DimensionCatalog` (~314, ~376) y `PathRoute` (~167) → verde.
+- [x] `bg-dimension-p1` en `StreakHeatmap` y `widget-utils` es relleno de datos: **no tocar**.
 
 ### DSV-06 · Valores sueltos — ⬜ TODO
 - [ ] Un solo origen para los colores de dimensión en JS: si un componente necesita el hex (SVG, canvas, gráficos de Recharts, badge kit), que lo lea de **un** módulo (`lib/brand-colors.ts`) que espeje los tokens. Eliminar `components/marketing/fx/dim-colors.ts` y los duplicados en `growth-paths.ts`, `radar-model.ts`, `Radar.tsx`, `ProgressRingsByPath.tsx`, `badge-kit/dimension-adapter.ts`, `Footer.tsx`, `not-found.tsx`.
@@ -197,7 +197,7 @@ Commits sugeridos: `refactor(DSV-01): tokens del design system v1` · `refactor(
 | DSV-02 Componentes base | ✅ |
 | DSV-03 Dimensión como texto | ✅ |
 | DSV-04 Tipografía | ✅ |
-| DSV-05 Contraste y color | ⬜ |
+| DSV-05 Contraste y color | ✅ |
 | DSV-06 Valores sueltos | ⬜ |
 | DSV-07 Vidrio, radios, copy y alias | ⬜ |
 | DSV-08 Barandas automáticas | ⬜ |

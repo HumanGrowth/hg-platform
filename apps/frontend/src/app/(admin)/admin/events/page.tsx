@@ -158,7 +158,7 @@ function AdminEventsContent() {
               <tr key={e.id} className="border-b border-border last:border-0 hover:bg-bg-sunken">
                 <td className="px-5 py-3 font-sans text-sm font-semibold text-fg">
                   {e.is_featured && (
-                    <Star size={13} className="mr-1 inline text-hg-amber" aria-label="Destacado" />
+                    <Star size={13} className="mr-1 inline text-warning" aria-label="Destacado" />
                   )}
                   {e.title}
                 </td>

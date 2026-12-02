@@ -171,12 +171,12 @@ export default function PlanAccionPage() {
                 {t.unit_slug ? (
                   <Link
                     href={`/modulos/${t.unit_slug}` as Route}
-                    className="line-clamp-1 text-xs text-fg-subtle hover:text-primary"
+                    className="line-clamp-1 text-xs text-fg-muted hover:text-primary"
                   >
                     {t.unit_title ?? "Ver módulo"}
                   </Link>
                 ) : (
-                  <span className="text-xs text-fg-subtle">Nota propia</span>
+                  <span className="text-xs text-fg-muted">Nota propia</span>
                 )}
                 <div className="flex shrink-0 items-center gap-1">
                   <button

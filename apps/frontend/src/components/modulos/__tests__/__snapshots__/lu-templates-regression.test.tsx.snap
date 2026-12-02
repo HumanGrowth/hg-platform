@@ -265,7 +265,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > BlockRende
       class="flex flex-col gap-3"
     >
       <div
-        class="flex items-center gap-1.5 text-hg-amber"
+        class="flex items-center gap-1.5 text-warning"
       >
         <svg
           aria-hidden="true"
@@ -419,7 +419,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > BlockRende
       class="flex flex-col gap-3"
     >
       <div
-        class="flex items-center gap-1.5 text-hg-amber"
+        class="flex items-center gap-1.5 text-warning"
       >
         <svg
           aria-hidden="true"
@@ -573,7 +573,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > BlockRende
       class="flex flex-col gap-3"
     >
       <div
-        class="flex items-center gap-1.5 text-hg-amber"
+        class="flex items-center gap-1.5 text-warning"
       >
         <svg
           aria-hidden="true"
@@ -1796,7 +1796,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > TextBlockV
       class="flex flex-col gap-3"
     >
       <div
-        class="flex items-center gap-1.5 text-hg-amber"
+        class="flex items-center gap-1.5 text-warning"
       >
         <svg
           aria-hidden="true"
@@ -1946,7 +1946,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > TextBlockV
       class="flex flex-col gap-3"
     >
       <div
-        class="flex items-center gap-1.5 text-hg-amber"
+        class="flex items-center gap-1.5 text-warning"
       >
         <svg
           aria-hidden="true"
@@ -2096,7 +2096,7 @@ exports[`regresión: bloques sin presentation renderizan como antes > TextBlockV
       class="flex flex-col gap-3"
     >
       <div
-        class="flex items-center gap-1.5 text-hg-amber"
+        class="flex items-center gap-1.5 text-warning"
       >
         <svg
           aria-hidden="true"

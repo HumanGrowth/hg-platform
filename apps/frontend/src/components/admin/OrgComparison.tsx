@@ -41,7 +41,7 @@ export function OrgComparison({ orgs }: { orgs: OrgBreakdown[] }) {
                   <div className="flex items-center gap-2">
                     <span className="font-sans text-sm font-semibold text-fg">{o.org_name}</span>
                     {isBest && (
-                      <span className="rounded-full bg-hg-green-100 px-1.5 py-0.5 text-micro font-semibold text-primary">
+                      <span className="rounded-full bg-hg-green-100 px-1.5 py-0.5 text-micro font-semibold text-hg-green-700">
                         líder
                       </span>
                     )}

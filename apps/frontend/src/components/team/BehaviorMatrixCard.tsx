@@ -132,7 +132,7 @@ export function BehaviorMatrixCard({ userId }: Props) {
   return (
     <section className="glass-surface-strong rounded-lg border border-border bg-bg-raised p-5">
       <Eyebrow className="mb-1">Comportamientos del pilar en curso</Eyebrow>
-      <p className="mb-4 text-xs text-fg-subtle">{matrix.dimension_name}</p>
+      <p className="mb-4 text-xs text-fg-muted">{matrix.dimension_name}</p>
 
       {current ? (
         <>
@@ -168,7 +168,7 @@ function ApprovalStatus({ matrix }: { matrix: BehaviorMatrix }) {
     );
   }
   return (
-    <p className="mt-4 flex items-center gap-1.5 text-xs text-fg-subtle">
+    <p className="mt-4 flex items-center gap-1.5 text-xs text-fg-muted">
       <Clock size={14} strokeWidth={2} className="shrink-0" />
       Pendiente de aprobación — calificá "Demostrando" todos los comportamientos activos para
       habilitar el badge de nivel de {matrix.dimension_name}.
@@ -221,10 +221,10 @@ function PillarTable({
                 })}
               </div>
               {savingIds.has(b.behavior_id) && (
-                <span className="text-xs text-fg-subtle">Guardando…</span>
+                <span className="text-xs text-fg-muted">Guardando…</span>
               )}
               {!savingIds.has(b.behavior_id) && b.rating !== null && b.evaluated_by_name && (
-                <span className="text-xs text-fg-subtle">
+                <span className="text-xs text-fg-muted">
                   {b.evaluated_by_name}
                   {b.updated_at ? ` · ${formatRelativeTime(b.updated_at)}` : ""}
                 </span>
@@ -275,7 +275,7 @@ function PillarFeedbackBox({
           Feedback que impulsa
         </label>
       )}
-      <p className="mb-2 text-xs text-fg-subtle">
+      <p className="mb-2 text-xs text-fg-muted">
         Lo verá el colaborador en Mi Ruta al terminar el pilar. No reemplaza las notas privadas por
         comportamiento.
       </p>
@@ -290,7 +290,7 @@ function PillarFeedbackBox({
         className="w-full resize-y rounded-md border border-border bg-bg-raised p-3 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
       />
       <div className="mt-2 flex items-center justify-between gap-3">
-        <span className="text-xs text-fg-subtle">
+        <span className="text-xs text-fg-muted">
           {saved && !dirty
             ? `Guardado${saved.updated_at ? ` · ${formatRelativeTime(saved.updated_at)}` : ""}`
             : `${text.length}/${FEEDBACK_MAX_CHARS}`}

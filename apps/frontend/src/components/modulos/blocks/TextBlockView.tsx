@@ -29,7 +29,7 @@ const CITATION_TIER_LABEL: Record<string, string> = {
  * evidencia ámbar, solución verde primary. */
 const EYEBROW_COLOR: Record<TextBlock["variant"], string> = {
   context: "text-fg-muted",
-  evidence: "text-hg-amber",
+  evidence: "text-warning",
   solution: "text-primary",
   reflection: "text-primary",
 };

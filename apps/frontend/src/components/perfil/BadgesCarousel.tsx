@@ -53,7 +53,7 @@ export function BadgesCarousel() {
       <Card className="mt-4 flex flex-col items-center gap-2 py-10 text-center">
         <Trophy size={28} strokeWidth={1.5} className="text-fg-subtle" aria-hidden />
         <p className="text-sm text-fg-muted">Todavía no desbloqueaste badges.</p>
-        <p className="max-w-xs text-xs text-fg-subtle">
+        <p className="max-w-xs text-xs text-fg-muted">
           A medida que completes unidades y reevalúes tus dimensiones, vas a ir sumando logros acá.
         </p>
       </Card>
@@ -177,7 +177,7 @@ function BadgeModal({ badge, onClose }: { badge: MyBadge; onClose: () => void })
               : ""}
           </p>
         ) : (
-          <p className="text-xs text-fg-subtle">{displayUnlockHint(badge)}</p>
+          <p className="text-xs text-fg-muted">{displayUnlockHint(badge)}</p>
         )}
       </Card>
     </div>

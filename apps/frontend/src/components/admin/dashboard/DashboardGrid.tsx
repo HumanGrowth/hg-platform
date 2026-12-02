@@ -220,7 +220,7 @@ export function DashboardGrid<Ctx>({
                     size={16}
                     strokeWidth={1.75}
                     aria-hidden
-                    className="cursor-grab text-fg-subtle"
+                    className="cursor-grab text-fg-muted"
                   />
                   <span className="mr-auto truncate text-xs font-semibold text-fg">{w.title}</span>
                   <button

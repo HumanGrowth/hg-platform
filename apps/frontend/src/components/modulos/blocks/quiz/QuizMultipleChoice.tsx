@@ -53,7 +53,7 @@ export function QuizMultipleChoice({
                         "border-border-strong bg-bg-sunken text-fg-muted"
                       : "border-border text-fg-muted"
                   : selected
-                    ? "border-primary bg-hg-green-100 text-primary"
+                    ? "border-primary bg-hg-green-100 text-hg-green-700"
                     : "border-border text-fg hover:bg-bg-sunken",
               )}
             >

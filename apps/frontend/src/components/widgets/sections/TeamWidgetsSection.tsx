@@ -61,7 +61,7 @@ function TeamComparison({ c }: { c: TeamOrgComparison }) {
         org={c.org_avg_completed}
         format={asNum}
       />
-      <p className="text-xs text-fg-subtle">
+      <p className="text-xs text-fg-muted">
         Tu equipo ({c.team_size}) comparado con el promedio de su organización ({c.org_size}).
       </p>
     </div>

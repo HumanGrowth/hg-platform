@@ -86,7 +86,7 @@ export function DimensionSummaryCard({
         <button
           type="button"
           onClick={() => onConfirm(result)}
-          className="w-fit rounded-md bg-hg-green-100 px-3 py-1.5 text-xs font-semibold text-primary"
+          className="w-fit rounded-md bg-hg-green-100 px-3 py-1.5 text-xs font-semibold text-hg-green-700"
         >
           ¿Te reconocés en este perfil? Confirmá tu nivel
         </button>
@@ -99,7 +99,7 @@ export function DimensionSummaryCard({
             {result == null ? "Evaluar" : result.source === "preliminary" ? "Evaluar en detalle" : "Re-evaluar"}
           </Link>
         ) : (
-          <span className="text-xs text-fg-subtle" title={`Disponible en ${wait} días`}>
+          <span className="text-xs text-fg-muted" title={`Disponible en ${wait} días`}>
             Reevaluable en {wait} d
           </span>
         )}

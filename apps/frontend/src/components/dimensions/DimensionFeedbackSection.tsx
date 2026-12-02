@@ -28,7 +28,7 @@ const RATING_LABEL: Record<number, string> = {
 };
 
 const RATING_TONE: Record<number, string> = {
-  1: "text-fg-subtle",
+  1: "text-fg-muted",
   2: "text-warning",
   3: "text-success",
 };
@@ -63,7 +63,7 @@ export function DimensionFeedbackSection({ dimensionCode }: { dimensionCode: Dim
             </span>
           </div>
         ))}
-        <p className="mt-1 text-xs text-fg-subtle">
+        <p className="mt-1 text-xs text-fg-muted">
           {allDemonstrating
             ? "Aprobado — actualizado " + formatRelativeTime(rows[0].updated_at) + "."
             : "Pendiente de aprobación."}
