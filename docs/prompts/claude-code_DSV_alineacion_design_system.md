@@ -121,10 +121,10 @@ Separá con cuidado **relleno** y **texto**: hoy `success`/`warning` se usan par
 - [x] **Switch, Tabs, Input, Select, Dialog close, info-tip:** mismo anillo de foco; reemplazar `ring-hg-amber` en todo `components/` y `app/`.
 - [x] Actualizar `app/%5Fkit/page.tsx` para mostrar cada variante en claro y oscuro.
 
-### DSV-03 · Dimensión como texto — ⬜ TODO
-- [ ] `lib/dimension-styles.ts`: `DimensionStyle.text` pasa a usar `dim-*-ink` (los rellenos `bg`/`border`/`glow` no cambian). Agregá `ink` si conviene separar.
-- [ ] Reemplazar `text-dimension-pN` usado como texto por la clase ink en todo el código (no tocar rellenos de gráficos, puntos ni radar).
-- [ ] Test unitario de `dimension-styles` que verifique que las 6 dimensiones exponen clase ink.
+### DSV-03 · Dimensión como texto — ✅ DONE
+- [x] `lib/dimension-styles.ts`: `DimensionStyle.text` pasa a usar `dim-*-ink` (los rellenos `bg`/`border`/`glow` no cambian). Agregá `ink` si conviene separar.
+- [x] Reemplazar `text-dimension-pN` usado como texto por la clase ink en todo el código (no tocar rellenos de gráficos, puntos ni radar).
+- [x] Test unitario de `dimension-styles` que verifique que las 6 dimensiones exponen clase ink.
 
 ### DSV-04 · Tipografía — ⬜ TODO
 - [ ] Sacar Roboto y JetBrains Mono de `app/layout.tsx` y de `tailwind.config.ts` (`fontFamily.data`, `fontFamily.mono`).
@@ -195,7 +195,7 @@ Commits sugeridos: `refactor(DSV-01): tokens del design system v1` · `refactor(
 |---|---|
 | DSV-01 Tokens | ✅ |
 | DSV-02 Componentes base | ✅ |
-| DSV-03 Dimensión como texto | ⬜ |
+| DSV-03 Dimensión como texto | ✅ |
 | DSV-04 Tipografía | ⬜ |
 | DSV-05 Contraste y color | ⬜ |
 | DSV-06 Valores sueltos | ⬜ |

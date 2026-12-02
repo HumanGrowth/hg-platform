@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { dimensionBadgeVariant, dimensionIconSrc, dimensionShortName } from "../dimension-styles";
+import { dimensionBadgeVariant, dimensionIconSrc, dimensionShortName, dimensionStyle } from "../dimension-styles";
 
 // Regresión del bug I (web-v3): P5 "claridad" ↔ bulb · P6 "estabilidad" ↔
 // scales. Estaban cruzados y se percibía el swap en toda la plataforma.
@@ -25,5 +25,14 @@ describe("pillar badge/label pairing", () => {
   it("P6 → dimension-p6 (amber) con label Estabilidad", () => {
     expect(dimensionBadgeVariant("P6")).toBe("dimension-p6");
     expect(dimensionShortName("P6")).toBe("Estabilidad");
+  });
+});
+
+describe("dimensión como texto (DSV-03)", () => {
+  it.each([1, 2, 3, 4, 5, 6])("P%i usa la clase ink para texto y el hue solo como relleno", (n) => {
+    const style = dimensionStyle(`P${n}`);
+    expect(style.text).toBe(`text-dimension-ink-p${n}`);
+    expect(style.bg).toBe(`bg-dimension-p${n}`);
+    expect(style.border).toBe(`border-dimension-p${n}`);
   });
 });
