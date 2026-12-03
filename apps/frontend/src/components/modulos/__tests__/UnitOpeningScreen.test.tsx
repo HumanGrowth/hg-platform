@@ -32,4 +32,13 @@ describe("UnitOpeningScreen", () => {
     expect(screen.getByText("Carrera e impacto · L1 · Unidad 3")).toBeTruthy();
     expect(container.querySelector("[data-accent]")).toBeNull();
   });
+
+  it("title_emphasis va en color de acento; si no está en el título, no hay acento", () => {
+    const a = render(<UnitOpeningScreen unit={{ ...unit, title_emphasis: "no existe" }} onStart={() => {}} />);
+    expect(a.container.querySelector("[data-accent]")?.textContent).toBe("no existe");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(unit.title);
+    a.unmount();
+    const b = render(<UnitOpeningScreen unit={{ ...unit, title_emphasis: "otra" }} onStart={() => {}} />);
+    expect(b.container.querySelector("[data-accent]")).toBeNull();
+  });
 });

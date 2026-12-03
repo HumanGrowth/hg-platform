@@ -233,12 +233,14 @@ Rediseño de `UnitCompletionCard` (escenario claro, registro `aire` + una superf
 
 > **Notas:** el acento del mensaje usa text-accent (token del escenario) y no hg-orange-700: a 17 px sobre los blobs no llegaba a AA. HugieOrb vive en components/shared; ningún resumen del quiz se usaba en otra pantalla. El preview del mentor no pide feedback.
 
-### TASK UR-07 · Admin: título con acento, mensaje de cierre y resumen de feedback — ⬜ TODO
+### TASK UR-07 · Admin: título con acento, mensaje de cierre y resumen de feedback — ✅ DONE
 
-- [ ] En la edición de units del admin (el que encontraste en el Paso 0), editar `closing_message` y `title_emphasis` desde el formulario, con validación y vista previa del reemplazo de `{nombre}`. (La entrada por `unit.json` es UR-08.)
-- [ ] Vista superadmin «Feedback de contenido» (en el content hub de admin): tabla por unit con respuestas, % se entendió, % útil, cantidad de comentarios; detalle con los comentarios. Gráficos, si hay, con `role="img"` + tabla sr-only, nunca solo color.
-- [ ] Sin datos de org ni de personas en ninguna parte de la vista.
-- [ ] Apertura de la unit: usar `title_emphasis` para el acento del título (cierra el pendiente de UR-04).
+- [x] En la edición de units del admin (el que encontraste en el Paso 0), editar `closing_message` y `title_emphasis` desde el formulario, con validación y vista previa del reemplazo de `{nombre}`. (La entrada por `unit.json` es UR-08.)
+- [x] Vista superadmin «Feedback de contenido» (en el content hub de admin): tabla por unit con respuestas, % se entendió, % útil, cantidad de comentarios; detalle con los comentarios. Gráficos, si hay, con `role="img"` + tabla sr-only, nunca solo color.
+- [x] Sin datos de org ni de personas en ninguna parte de la vista.
+- [x] Apertura de la unit: usar `title_emphasis` para el acento del título (cierra el pendiente de UR-04).
+
+> **Notas:** el admin no tenía formulario de edición de units: se creó /admin/contenido (solo superadmin, en el menú de escritorio y móvil) con el resumen de feedback y la edición de los dos textos.
 
 ### TASK UR-08 · Importador: campos nuevos y campos perdidos — ⬜ TODO
 
@@ -381,7 +383,7 @@ Si un test ya fallaba antes del cambio, decilo explícitamente; no lo arregles e
 | UR-04 Chrome del player y apertura | ✅ |
 | UR-05 Backend de cierre y feedback | ✅ |
 | UR-06 Cierre con Hugie y feedback | ✅ |
-| UR-07 Admin | ⬜ |
+| UR-07 Admin | ✅ |
 | UR-08 Importador | ⬜ |
 | UR-09 ADR-0019 | ⬜ |
 | ADR-0019 aprobado por Andy | ⬜ (fecha: ) |

@@ -1050,6 +1050,15 @@ export const apiAdminContentFeedbackSummary = async (params: {
   return res.data;
 };
 
+/** Solo superadmin: textos de la unit que se editan a mano (UR-07). */
+export const apiAdminUpdateUnitTexts = async (
+  unitId: string,
+  body: { closing_message: string | null; title_emphasis: string | null },
+): Promise<LearningUnitDetail> => {
+  const res = await backend.patch<LearningUnitDetail>(`/api/v1/admin/learning-units/${unitId}`, body);
+  return res.data;
+};
+
 // ─────────────────────────── Plan de Acción · tips (TASK 5) ───────────────────────────
 
 export const apiSaveTip = async (body: {

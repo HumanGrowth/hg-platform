@@ -11,6 +11,7 @@ import {
   Layers,
   LineChart,
   Map,
+  MessageSquareText,
   Newspaper,
   Users2,
 } from "lucide-react";
@@ -39,6 +40,7 @@ import { cn } from "@/lib/utils";
 // vez de sueltas en el nav general.
 const SUPERADMIN_ITEMS: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/admin/companies", label: "Empresas", icon: Building2 },
+  { href: "/admin/contenido", label: "Contenido", icon: MessageSquareText },
   { href: "/admin/areas", label: "Áreas de contenido", icon: Layers },
   { href: "/admin/events", label: "Eventos", icon: Calendar },
   { href: "/admin/perspectivas", label: "Perspectivas", icon: Newspaper },

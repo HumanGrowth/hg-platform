@@ -14,6 +14,7 @@ import { HexIcon } from "@/components/ui/hex-icon";
 import { tileFor } from "@/lib/brand-tiles";
 import { DIMENSIONS_META, driveToCareerPath } from "@/lib/dimension-styles";
 import { useShouldAnimate } from "@/lib/motion/useShouldAnimate";
+import { markTitle } from "@/lib/title-emphasis";
 import type { LearningUnitDetail } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -97,7 +98,7 @@ export function UnitOpeningScreen({
                 <Eyebrow className="text-link">{eyebrow}</Eyebrow>
               </div>
               <h1 className="font-display text-[clamp(2.25rem,11.5vw,2.875rem)] uppercase leading-[1.02] tracking-[-0.01em] text-fg">
-                <AccentText accentClassName="text-hg-orange">{unit.title}</AccentText>
+                <AccentText accentClassName="text-hg-orange">{markTitle(unit.title, unit.title_emphasis)}</AccentText>
               </h1>
               {note && <p className="font-sans text-lg leading-[1.55] text-fg-muted">{note}</p>}
 

@@ -8,6 +8,7 @@ import {
   Layers,
   LineChart,
   Map,
+  MessageSquareText,
   Newspaper,
   Upload,
   Users2,
@@ -51,7 +52,8 @@ function itemsForRole(role: UserRole | undefined, managingCompany: boolean): Adm
     return [
       { href: "/admin/companies", label: "Empresas", icon: Building2 },
       { href: "/admin/events", label: "Eventos", icon: Calendar },
-      { href: "/admin/perspectivas", label: "Contenido", icon: Newspaper },
+      { href: "/admin/contenido", label: "Contenido", icon: MessageSquareText },
+      { href: "/admin/perspectivas", label: "Perspectivas", icon: Newspaper },
       { href: "/admin/soporte", label: "Soporte", icon: LifeBuoy },
     ];
   }
