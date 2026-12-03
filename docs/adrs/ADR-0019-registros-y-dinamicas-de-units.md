@@ -1,6 +1,6 @@
 # ADR-0019 · Registros de pantalla y dinámicas de units
 
-- **Estado:** propuesto (la sección «Fase 3» espera decisión de Andrés)
+- **Estado:** aceptado (Andrés, 2026-12-03). Modelo de la Fase 3: opción A, tabla genérica
 - **Fecha:** 2026-12-02
 - **Autores:** Andrés (decisiones), Claude (redacción)
 
@@ -107,7 +107,7 @@ que los fusione según `insert_after_position`.
 
 ## Decisiones abiertas para Andrés
 
-1. Modelo de datos de la Fase 3: A (recomendada) o B.
+1. ~~Modelo de datos de la Fase 3~~: opción A, aprobada con el ADR (2026-12-03).
 2. Si las dinámicas cuentan para el requisito de publicación «al menos un quiz o reflexión obligatorios».
 3. Guardar el historial de `spectrum` y la mejor marca de juegos.
 4. Mantener `respondent_hash` o pasar a feedback sin ninguna identificación.

@@ -390,7 +390,7 @@ Si un test ya fallaba antes del cambio, decilo explícitamente; no lo arregles e
 | UR-07 Admin | ✅ |
 | UR-08 Importador | ✅ |
 | UR-09 ADR-0019 | ✅ |
-| ADR-0019 aprobado por Andy | ⬜ (fecha: ) |
+| ADR-0019 aprobado por Andy | ✅ (fecha: 2026-12-03) |
 | UR-10 Base de bloques interactivos | ⬜ |
 | UR-11 Respiro | ⬜ |
 | UR-12 Mini juegos `sort` | ⬜ |
