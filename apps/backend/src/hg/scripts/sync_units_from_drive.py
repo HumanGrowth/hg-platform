@@ -59,6 +59,7 @@ from hg.db import SessionLocal
 from hg.modules.learning_units.schemas import ChecklistItem, HeroStat
 from hg.modules.learning_units.services import (
     UnitDictError,
+    check_block_types,
     sanitize_presentation,
     try_publish,
     update_unit_in_place,
@@ -86,6 +87,9 @@ _DOC_MIME = "application/vnd.google-apps.document"
 _FOLDER_MIME = "application/vnd.google-apps.folder"
 # Nombre del archivo de contenido de cada unidad (fuente de verdad).
 _UNIT_JSON_NAME = "unit.json"
+# Dinámicas propuestas que la plataforma todavía no soporta. Vive junto al unit.json y el
+# sync la ignora siempre (nunca es contenido de la unit).
+_DRAFT_DYNAMICS_NAME = "borrador_dinamicas.json"
 # `hg-rc-004-slug`, `hg-pr-v0-001-slug`, `hg-sb-000-slug` → número de unidad.
 _SLUG_NUMBER_RE = re.compile(r"^hg-[a-z]{2,3}(?:-[a-z]\d+)?-(\d{1,4})(?:-|$)")
 
@@ -383,16 +387,21 @@ def build_video_blocks(video_urls: list[str]) -> list[dict[str, Any]]:
 def _fill_video_slot(slot: dict[str, Any], url: str) -> dict[str, Any]:
     """Convierte un slot de video del JSON de Jorge en un video_block válido:
     setea ``video_url`` con la URL real de R2, conserva ``duration_seconds`` /
-    ``eyebrow_label`` / ``required`` reales y descarta los campos placeholder de
+    ``eyebrow_label`` / ``required`` / ``subtitle_url`` / ``transcript_text`` y descarta los campos placeholder de
     referencia que traen los Docs (``video_id``, ``youtube_video_id``,
     ``video_url_or_id``, ``internal_video_id``, ...) — ninguno es una URL usable."""
-    return {
+    filled = {
         "type": slot["type"],
         "required": slot.get("required", True),
         "video_url": url,
         "duration_seconds": slot.get("duration_seconds") or PLACEHOLDER_VIDEO_DURATION,
         "eyebrow_label": slot.get("eyebrow_label"),
     }
+    # Accesibilidad: subtítulos y transcripción escritos por el equipo, si vienen.
+    for key in ("subtitle_url", "transcript_text"):
+        if slot.get(key):
+            filled[key] = slot[key]
+    return filled
 
 
 def assemble_unit_dict(unit_json: dict[str, Any], video_urls: list[str]) -> dict[str, Any]:
@@ -666,7 +675,8 @@ def _local_folders(root: Path, only: str | None) -> Iterator[FolderPayload]:
         docs = (
             [unit_json_path]
             if unit_json_path.is_file()
-            else sorted(sub.glob("*.txt")) + sorted(sub.glob("*.json"))
+            else sorted(sub.glob("*.txt"))
+            + sorted(p for p in sub.glob("*.json") if p.name.strip().lower() != _DRAFT_DYNAMICS_NAME)
         )
         mp4s = sorted(sub.glob("*.mp4"), key=lambda p: _vid_sort_key(p.name))
         if not docs:
@@ -883,6 +893,12 @@ def _process_folder(
         _warn_on_code_mismatch(folder.name, code, unit_json)
 
     unit_json = sanitize_unit_json(unit_json)
+    try:  # antes de subir videos o tocar la DB, y también en --dry-run
+        check_block_types(unit_json["blocks"])
+    except UnitDictError as exc:
+        log.error("  %s: %s — se saltea", folder.name, exc)
+        stats.failed += 1
+        return
     # Override autoritativo con el código derivado (la clave `pillar_code` del
     # contenido es dato externo y a veces mete el pilar dentro de lo que debería
     # ser la dimensión; se descarta y se re-deriva). `pillar_code` puede ser None

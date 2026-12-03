@@ -242,16 +242,18 @@ Rediseño de `UnitCompletionCard` (escenario claro, registro `aire` + una superf
 
 > **Notas:** el admin no tenía formulario de edición de units: se creó /admin/contenido (solo superadmin, en el menú de escritorio y móvil) con el resumen de feedback y la edición de los dos textos.
 
-### TASK UR-08 · Importador: campos nuevos y campos perdidos — ⬜ TODO
+### TASK UR-08 · Importador: campos nuevos y campos perdidos — ✅ DONE
 
 Sin migración nueva (las columnas de unit las crea UR-05; `narrative_tone` y `keywords` ya existen).
 
-- [ ] `upsert_unit_from_dict` y `update_unit_in_place` (`_UNIT_FIELDS`) pasan `title_emphasis`, `closing_message`, `narrative_tone` y `keywords` de unidad. Un `title_emphasis` que no es subcadena exacta del título se descarta con warning (no tira la unit); un `closing_message` > 400 se descarta con warning.
-- [ ] `_fill_video_slot` y `build_video_blocks` conservan `subtitle_url` y `transcript_text` si vienen en el slot.
-- [ ] Tipo de bloque desconocido: hoy `UnitDictError` hace fallar la unit. Cambiar a: **error claro** que nombre el `type`, la posición y diga «si es una dinámica propuesta, va en `borrador_dinamicas.json`». No se saltea en silencio (la unit quedaría distinta de lo que el equipo escribió). Si preferís saltear con warning, proponelo en el reporte; no lo hagas.
-- [ ] `sync_units_from_drive` ignora explícitamente `borrador_dinamicas.json` (no lo confunde con el `unit.json` ni con el Doc).
-- [ ] `docs/learning-units/unit-json-contract.md`: contrato completo de §2.1 con un ejemplo válido, la lista de campos que se ignoran y la convención de `borrador_dinamicas.json`. Enlazarlo desde `bulk-import-from-drive.md` y `create-unit-via-api.md`.
-- [ ] Tests en `tests/test_sync_units_from_drive.py` (o el archivo existente): campos nuevos llegan a la DB en alta y en actualización; `title_emphasis` inválido se descarta; subtítulos se conservan; tipo desconocido da el error con posición; `borrador_dinamicas.json` se ignora.
+- [x] `upsert_unit_from_dict` y `update_unit_in_place` (`_UNIT_FIELDS`) pasan `title_emphasis`, `closing_message`, `narrative_tone` y `keywords` de unidad. Un `title_emphasis` que no es subcadena exacta del título se descarta con warning (no tira la unit); un `closing_message` > 400 se descarta con warning.
+- [x] `_fill_video_slot` y `build_video_blocks` conservan `subtitle_url` y `transcript_text` si vienen en el slot.
+- [x] Tipo de bloque desconocido: hoy `UnitDictError` hace fallar la unit. Cambiar a: **error claro** que nombre el `type`, la posición y diga «si es una dinámica propuesta, va en `borrador_dinamicas.json`». No se saltea en silencio (la unit quedaría distinta de lo que el equipo escribió). Si preferís saltear con warning, proponelo en el reporte; no lo hagas.
+- [x] `sync_units_from_drive` ignora explícitamente `borrador_dinamicas.json` (no lo confunde con el `unit.json` ni con el Doc).
+- [x] `docs/learning-units/unit-json-contract.md`: contrato completo de §2.1 con un ejemplo válido, la lista de campos que se ignoran y la convención de `borrador_dinamicas.json`. Enlazarlo desde `bulk-import-from-drive.md` y `create-unit-via-api.md`.
+- [x] Tests en `tests/test_sync_units_from_drive.py` (o el archivo existente): campos nuevos llegan a la DB en alta y en actualización; `title_emphasis` inválido se descarta; subtítulos se conservan; tipo desconocido da el error con posición; `borrador_dinamicas.json` se ignora.
+
+> **Notas:** el tipo desconocido falla antes de subir videos o tocar la base, también en --dry-run. Se corrigieron dos pérdidas más: los subtítulos no llegaban al actualizar y, en carpetas locales legacy, borrador_dinamicas.json podía tomarse como la unit.
 
 ---
 
@@ -384,7 +386,7 @@ Si un test ya fallaba antes del cambio, decilo explícitamente; no lo arregles e
 | UR-05 Backend de cierre y feedback | ✅ |
 | UR-06 Cierre con Hugie y feedback | ✅ |
 | UR-07 Admin | ✅ |
-| UR-08 Importador | ⬜ |
+| UR-08 Importador | ✅ |
 | UR-09 ADR-0019 | ⬜ |
 | ADR-0019 aprobado por Andy | ⬜ (fecha: ) |
 | UR-10 Base de bloques interactivos | ⬜ |

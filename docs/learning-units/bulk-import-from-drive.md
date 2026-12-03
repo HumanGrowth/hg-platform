@@ -1,5 +1,7 @@
 # Bulk import de Learning Units desde Google Drive
 
+> Campos y reglas del contenido: [contrato de `unit.json`](unit-json-contract.md).
+
 Jorge Araya publica units en un folder de Google Drive. Cada sub-folder
 (`CP-L1-P{n}-{seq}`) trae 1-2 videos MP4 y un Google Doc con el **JSON de la
 unit embebido** (mismo formato que `HG-P1-L1-001.json`). El script

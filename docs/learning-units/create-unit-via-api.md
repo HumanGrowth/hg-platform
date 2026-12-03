@@ -1,5 +1,7 @@
 # Cómo crear una Learning Unit vía API
 
+> Campos y reglas del contenido: [contrato de `unit.json`](unit-json-contract.md).
+
 No hay CMS UI todavía (Fase 2) — hasta entonces, un superadmin crea y publica
 units directo contra la API. Esta guía sigue el mismo flujo que
 `docs/api/learning_units.bruno/` (que podés importar en Bruno y correr en

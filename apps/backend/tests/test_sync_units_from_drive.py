@@ -419,3 +419,50 @@ def test_run_skip_folder_excludes_named_folder(tmp_path: Path) -> None:
         update_existing=False, skip_folder=["hg-rc-772-b"],
     ))
     assert (stats.folders, stats.skipped) == (1, 1)
+
+
+# ─────────────────── UR-08 ───────────────────
+
+
+def test_fill_video_slot_keeps_subtitles_and_transcript() -> None:
+    slot = {"type": "video_intro", "subtitle_url": "https://x/a.vtt", "transcript_text": "Hola", "video_id": "zzz"}
+    filled = assemble_unit_dict({"slug": "s", "blocks": [slot]}, ["https://r2/VID1.mp4"])["blocks"][0]
+    assert (filled["subtitle_url"], filled["transcript_text"]) == ("https://x/a.vtt", "Hola")
+    assert "video_id" not in filled
+
+
+def _local_args(root: Path):
+    import argparse
+
+    return argparse.Namespace(
+        root_folder_id="x", only=None, dry_run=True, local_folder=str(root), skip_drive_download=True,
+        no_publish=False, skip_upload=False, skip_existing=False, update_existing=False,
+    )
+
+
+def test_draft_dynamics_file_is_ignored(tmp_path: Path) -> None:
+    import json
+
+    # Carpeta legacy sin unit.json: el borrador no puede tomarse como contenido…
+    legacy = tmp_path / "CP-L1-P2-002"
+    legacy.mkdir()
+    (legacy / "borrador_dinamicas.json").write_text(json.dumps({"slug": "no-es-una-unit", "blocks": []}))
+    assert run(_local_args(tmp_path)).folders == 0
+    # …y junto al unit.json, manda el unit.json.
+    (legacy / "unit.json").write_text(json.dumps({"slug": "hg-cp-002", "title": "T", "blocks": []}))
+    stats = run(_local_args(tmp_path))
+    assert (stats.folders, stats.failed) == (1, 0)
+
+
+def test_unknown_block_type_reports_position_and_skips_unit(tmp_path: Path, caplog) -> None:
+    import json
+
+    folder = tmp_path / "CP-L1-P2-003"
+    folder.mkdir()
+    (folder / "unit.json").write_text(json.dumps({
+        "slug": "hg-cp-003", "title": "T", "blocks": [{"type": "text_context", "body": "x"}, {"type": "respiro"}],
+    }))
+    stats = run(_local_args(tmp_path))
+    assert (stats.folders, stats.failed) == (0, 1)
+    assert "'respiro' en la posición 2" in caplog.text
+    assert "borrador_dinamicas.json" in caplog.text

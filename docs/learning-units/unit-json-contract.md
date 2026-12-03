@@ -1,0 +1,109 @@
+# Contrato de `unit.json`
+
+Archivo de contenido de cada unidad, en su carpeta de Drive. Es la fuente de verdad: el importador
+(`hg.scripts.sync_units_from_drive`) lo lee, lo normaliza y lo escribe en la base. No cambies nombres de campo sin
+avisar al equipo de contenido.
+
+Recorrido: `sync_units_from_drive` → `sanitize_unit_json` → `assemble_unit_dict` → `upsert_unit_from_dict` (alta) o
+`update_unit_in_place` (actualización que conserva el progreso).
+
+## Unidad
+
+| Campo | Regla |
+|---|---|
+| `slug` | Obligatorio. Minúsculas, números y guiones |
+| `title` | Obligatorio, hasta 200 caracteres |
+| `dimension_code` | `CP`, `PR`, `RE`, `SA`, `PI` o `ES`. Si la carpeta o el MP4 traen el código, mandan ellos |
+| `level_code`, `pillar_code`, `unit_number` | Igual: manda el nombre de la carpeta. `GENERAL` pasa a L1 |
+| `competency_code` | `C1` a `C5`. Otro valor queda en `null`, con aviso |
+| `estimated_duration_seconds` | Entero |
+| `narrative_tone` | `active`, `contemplative`, `analytical` o `warm` |
+| `keywords` | Lista de hasta 20 textos |
+| `title_emphasis` | Hasta 40 caracteres. Fragmento **exacto** del título que va en color de acento |
+| `closing_message` | Hasta 400 caracteres. Despedida de Hugie. Admite `{nombre}` y un acento `==así==` |
+| `blocks` | Lista ordenada. La cantidad y el orden varían por unidad |
+
+`narrative_tone`, `keywords`, `title_emphasis` y `closing_message` inválidos **se descartan con aviso**: no tiran la
+unidad. Al actualizar, si el campo no viene se conserva lo que ya tenía; si viene en `null`, se borra.
+
+## Bloques
+
+La clave del tipo es `type` (no `block_type`); `required` es `true` si no viene.
+
+| `type` | Campos |
+|---|---|
+| `video_intro`, `video_teaching`, `video_closing` | `duration_seconds`, `eyebrow_label`, `subtitle_url`, `transcript_text`. Es un espacio: la URL del video la pone el importador con los MP4 de la carpeta, en orden. Un espacio sin MP4 se descarta |
+| `text_context`, `text_evidence`, `text_solution`, `text_reflection` | `body` (obligatorio), `eyebrow`, `citation`, `hero_stat`, `checklist_items` (hasta 5), `applies_to`. `text_solution` admite `requires_evidence_position` |
+| `quiz_recall` | `questions`, cada una con su `type`: `single_choice`, `multiple_choice`, `true_false`, `ordering`, `matching` o `fill_blank` |
+| `reflection_write` | `prompt` (obligatorio), `min_chars`, `max_chars`, `example` |
+
+Los bloques de texto aceptan **tags de presentación planos**: `template`, `tone`, `format`, `accent`, `motif`,
+`emphasis_level`, `pull_quote` y `cta`. Un valor inválido se ignora con aviso.
+
+Las cifras y fuentes salen siempre del JSON. La plataforma no inventa datos: sin dato, no hay cifra.
+
+## Qué se ignora
+
+- En los videos: `video_id`, `youtube_video_id`, `video_url_or_id`, `internal_video_id` y cualquier otra referencia
+  que no sea una URL final.
+- `keywords` a nivel de bloque: no hay dónde guardarlo.
+- Cualquier clave que no esté en este documento.
+- El archivo `borrador_dinamicas.json`, completo.
+
+## Dinámicas que todavía no existen
+
+Van en `borrador_dinamicas.json`, en la carpeta de la unidad, nunca en `unit.json`. Un `type` desconocido en
+`unit.json` **hace fallar esa unidad** con un mensaje que dice cuál es y en qué posición está. Cuando la plataforma
+implemente el tipo, su contenido pasa a `unit.json`.
+
+## Ejemplo válido
+
+```json
+{
+  "slug": "hg-cp-l1-p1-014-elegi-tu-foco",
+  "title": "Elegí tu foco",
+  "title_emphasis": "tu foco",
+  "dimension_code": "CP",
+  "level_code": "L1",
+  "pillar_code": "P1",
+  "unit_number": 14,
+  "competency_code": "C1",
+  "estimated_duration_seconds": 300,
+  "narrative_tone": "warm",
+  "keywords": ["foco", "prioridades"],
+  "closing_message": "Bien, {nombre}. Esta semana elegí ==una sola prioridad== y protegela.",
+  "blocks": [
+    {
+      "type": "video_intro",
+      "duration_seconds": 62,
+      "eyebrow_label": "VIDEO 1",
+      "subtitle_url": "https://cdn.humangrowth.io/subtitulos/elegi-tu-foco.vtt",
+      "transcript_text": "Transcripción del video."
+    },
+    {
+      "type": "text_context",
+      "eyebrow": "LA SITUACIÓN",
+      "body": ">> Hacés mucho y ==avanzás poco==.\n\nNo es falta de esfuerzo: es falta de foco.",
+      "template": "editorial",
+      "tone": "cream"
+    },
+    {
+      "type": "text_solution",
+      "eyebrow": "PROBÁ ESTO",
+      "body": "Antes de empezar el día:",
+      "checklist_items": [
+        { "title": "Elegí una prioridad", "detail": "Una sola." },
+        { "title": "Bloqueá una hora" }
+      ],
+      "template": "steps",
+      "tone": "charcoal"
+    },
+    {
+      "type": "reflection_write",
+      "prompt": "¿Qué vas a dejar para mañana?",
+      "min_chars": 30,
+      "max_chars": 500
+    }
+  ]
+}
+```

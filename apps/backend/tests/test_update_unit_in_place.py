@@ -13,6 +13,7 @@ from __future__ import annotations
 import copy
 from typing import Any
 
+import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -26,8 +27,10 @@ from hg.modules.learning_units.models import (
     ReflectionText,
     TextBlock,
     UnitBlock,
+    VideoBlock,
 )
 from hg.modules.learning_units.services import (
+    UnitDictError,
     update_unit_in_place,
     upsert_unit_from_dict,
 )
@@ -199,3 +202,56 @@ def test_in_place_reports_validation_errors_without_touching_published_at(db: Se
 
     assert report.validation_errors  # el caller decide (rollback si estaba publicada)
     assert unit.published_at == published_at
+
+
+# ─────────────────── UR-08 · campos que se perdían ───────────────────
+
+
+def test_editorial_fields_and_subtitles_reach_db_on_create_and_update(db: Session) -> None:
+    data = _unit("hg-p2-l1-997-editorial")
+    data |= {
+        "title": "Elegí tu foco", "title_emphasis": "tu foco", "closing_message": "Bien, {nombre}.",
+        "narrative_tone": "warm", "keywords": ["foco"],
+    }
+    data["blocks"][0] |= {"subtitle_url": "https://cdn/x/VID1.vtt", "transcript_text": "Hola"}
+    unit = upsert_unit_from_dict(db, data)
+    assert (unit.title_emphasis, unit.closing_message) == ("tu foco", "Bien, {nombre}.")
+    assert (unit.narrative_tone, unit.keywords) == ("warm", ["foco"])
+
+    # Sin las claves, se conserva lo que había; con ellas, se actualiza.
+    update_unit_in_place(db, unit, _unit("hg-p2-l1-997-editorial") | {"title": "Elegí tu foco"})
+    assert (unit.closing_message, unit.narrative_tone) == ("Bien, {nombre}.", "warm")
+    video = db.get(VideoBlock, sorted(unit.blocks, key=lambda b: b.position)[0].block_id)
+    assert video is not None
+    assert (video.subtitle_url, video.transcript_text) == ("https://cdn/x/VID1.vtt", "Hola")
+
+    data |= {"closing_message": "Otra despedida", "keywords": None}
+    data["blocks"][0]["subtitle_url"] = "https://cdn/x/nuevo.vtt"
+    update_unit_in_place(db, unit, data)
+    db.refresh(video)
+    assert (unit.closing_message, unit.keywords) == ("Otra despedida", None)
+    assert video.subtitle_url == "https://cdn/x/nuevo.vtt"
+
+    # El título cambia y el acento guardado ya no está en él: se quita.
+    update_unit_in_place(db, unit, _unit("hg-p2-l1-997-editorial"))
+    assert unit.title_emphasis is None
+
+
+def test_invalid_editorial_fields_are_dropped_with_warning(db: Session, caplog) -> None:
+    data = _unit("hg-p2-l1-996-editorial") | {
+        "title_emphasis": "no está", "closing_message": "x" * 401, "narrative_tone": "épico",
+    }
+    unit = upsert_unit_from_dict(db, data)
+    assert (unit.title_emphasis, unit.closing_message, unit.narrative_tone) == (None, None, None)
+    for field in ("title_emphasis", "closing_message", "narrative_tone"):
+        assert field in caplog.text
+
+
+def test_unknown_block_type_fails_before_touching_the_unit(db: Session) -> None:
+    unit = upsert_unit_from_dict(db, _unit("hg-p2-l1-995-unknown"))
+    bad = _unit("hg-p2-l1-995-unknown")
+    bad["blocks"].insert(1, {"type": "scenario"})
+    for write in (lambda: upsert_unit_from_dict(db, bad), lambda: update_unit_in_place(db, unit, bad)):
+        with pytest.raises(UnitDictError, match=r"'scenario' en la posición 2.*borrador_dinamicas\.json"):
+            write()
+    assert db.get(LearningUnit, unit.id) is not None
