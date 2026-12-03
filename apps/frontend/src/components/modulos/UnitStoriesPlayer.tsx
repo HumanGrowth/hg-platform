@@ -43,7 +43,6 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
   const [showExitConfirm, setShowExitConfirm] = React.useState(false);
   const [showHint, setShowHint] = React.useState(true);
   const [action, setAction] = React.useState<BlockAction | null>(null);
-  const [quizStats, setQuizStats] = React.useState({ correct: 0, total: 0 });
 
   const currentBlock = unit.blocks[currentIndex];
   const currentProgress = blockProgress.find((bp) => bp.unit_block_id === currentBlock.id);
@@ -105,8 +104,6 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
       status: res.block_completed ? "completed" : "started",
       submitted_at: new Date().toISOString(),
     });
-    const correct = res.results.filter((r) => r.is_correct).length;
-    setQuizStats((prev) => ({ correct: prev.correct + correct, total: prev.total + res.results.length }));
     return res;
   }
 
@@ -141,14 +138,11 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
 
   if (showCompletion) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg p-4">
-        <div className="w-full max-w-md">
-          <UnitCompletionCard
-            unit={unit}
-            attempt={{ ...attempt, block_progress: blockProgress, completed_at: new Date().toISOString() }}
-            quizStats={quizStats.total > 0 ? quizStats : undefined}
-          />
-        </div>
+      <div className="fixed inset-0 z-50">
+        <UnitCompletionCard
+          unit={unit}
+          attempt={{ ...attempt, block_progress: blockProgress, completed_at: new Date().toISOString() }}
+        />
       </div>
     );
   }

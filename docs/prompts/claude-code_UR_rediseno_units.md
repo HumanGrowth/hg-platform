@@ -209,15 +209,15 @@ Hoy las units sin tags siguen por `TextBlockView` con DOM congelado por el test 
 
 > **Notas:** PUT en GRACE_DENY_REVIEWED (en gracia no se consume contenido) y GET propio en GRACE_ALLOW. Si la unit se reemplaza después de responder, la respuesta vieja se encuentra por el hash de la unit anterior y se muda a la vigente al editarla.
 
-### TASK UR-06 · Frontend: cierre con Hugie y feedback — ⬜ TODO
+### TASK UR-06 · Frontend: cierre con Hugie y feedback — ✅ DONE
 
 Rediseño de `UnitCompletionCard` (escenario claro, registro `aire` + una superficie de `vidrio` para el feedback):
 
-- [ ] Barra de progreso completa arriba, eyebrow «Listo».
-- [ ] **Hugie:** `HugieOrb` en estado `celebrando`, 72 px, con `label="Hugie, celebrando"`; a su lado «Hugie» (Poppins 16) y eyebrow «Unidad N completa · Dimensión» en `text-link`. Si el orbe se usa fuera de marketing, movelo a `components/shared/` (o `components/hugie/`) **sin romper** los imports de marketing; los estilos `.hugie*` ya están en `globals.css`.
-- [ ] **Mensaje de Hugie** = `unit.closing_message` con `{nombre}` reemplazado y acento `==…==` en `hg-orange-700`, Poppins 500 17 px, lh 1.45, sin tarjeta. Si la unit no trae mensaje, usar un fallback genérico de `lib/locales` (es/en, voseo, sin prometer nada personalizado). El texto **no se genera con AI**.
-- [ ] Mantener el `AISoonBadge` del punto de AI #3 como línea discreta («Síntesis personalizada · Próximamente») debajo del mensaje, sin competir con él.
-- [ ] **Feedback** en superficie de vidrio (padding 14×16, radio 22), con el título eyebrow «Ayudanos a mejorar esta unidad»:
+- [x] Barra de progreso completa arriba, eyebrow «Listo».
+- [x] **Hugie:** `HugieOrb` en estado `celebrando`, 72 px, con `label="Hugie, celebrando"`; a su lado «Hugie» (Poppins 16) y eyebrow «Unidad N completa · Dimensión» en `text-link`. Si el orbe se usa fuera de marketing, movelo a `components/shared/` (o `components/hugie/`) **sin romper** los imports de marketing; los estilos `.hugie*` ya están en `globals.css`.
+- [x] **Mensaje de Hugie** = `unit.closing_message` con `{nombre}` reemplazado y acento `==…==` en `hg-orange-700`, Poppins 500 17 px, lh 1.45, sin tarjeta. Si la unit no trae mensaje, usar un fallback genérico de `lib/locales` (es/en, voseo, sin prometer nada personalizado). El texto **no se genera con AI**.
+- [x] Mantener el `AISoonBadge` del punto de AI #3 como línea discreta («Síntesis personalizada · Próximamente») debajo del mensaje, sin competir con él.
+- [x] **Feedback** en superficie de vidrio (padding 14×16, radio 22), con el título eyebrow «Ayudanos a mejorar esta unidad»:
   - Dos filas, cada una `role="group"` con `aria-labelledby`: pregunta a la izquierda (Poppins 15 px) y dos botones circulares de 48 px a la derecha: pulgar arriba (`aria-label="Sí"`) y pulgar abajo (`aria-label="No"`) de Lucide (`ThumbsUp`, `ThumbsDown`, 20 px, trazo 1.8), con `aria-pressed`.
   - Estados: sin elegir = inset `glass-inset-fill` + borde `glass-inset-edge` + ícono `text-body`; **sí elegido** = `hg-green-100` + borde `hg-green` 1.5 px + ícono `hg-green-700`; **no elegido** = `hg-linen` + borde `hg-olive-gray` + ícono `text-strong`. **Nunca rojo ni naranja**: decir que algo no sirvió no es un error.
   - Filete de 1 px entre las dos preguntas.
@@ -225,11 +225,13 @@ Rediseño de `UnitCompletionCard` (escenario claro, registro `aire` + una superf
   - El campo **«¿Qué le faltó? (opcional)»** (input con `label`, placeholder «Un ejemplo más cercano a mi equipo…», máx. 500) aparece **solo** si alguna respuesta es `false`, con transición calmada (o sin transición con reduced motion).
   - Guardado: cada toque hace `PUT` con debounce (~600 ms) y el comentario al perder foco; estado optimista, error discreto con reintento, sin toasts por cada toque. Si falla, la pantalla sigue funcionando.
   - Debajo de la tarjeta: «Anónimo: se guarda solo por unidad para mejorar el contenido.» (12 px, `text-body`).
-- [ ] **Nada es obligatorio:** el primario «Siguiente unidad» (resuelto con `apiGetMyPath` como hoy) funciona sin responder. Si no hay siguiente, «Volver a mi ruta».
-- [ ] Se elimina del cierre el resumen del quiz y la lista de pasos completados (el mensaje de Hugie ocupa ese lugar). Si eso rompe algo que otra pantalla espera, reportalo.
-- [ ] Sin confetti. El único movimiento es el del orbe (respeta reduced motion).
-- [ ] Copy en `lib/locales/es.ts` y `en.ts` con la misma forma.
-- [ ] Tests (Vitest/RTL): render con y sin `closing_message`, reemplazo de `{nombre}`, toggle sí/no/deselección, el campo aparece solo con un «no», debounce + un solo `PUT`, error de red no bloquea «Siguiente unidad», accesibilidad (roles, labels, `aria-pressed`).
+- [x] **Nada es obligatorio:** el primario «Siguiente unidad» (resuelto con `apiGetMyPath` como hoy) funciona sin responder. Si no hay siguiente, «Volver a mi ruta».
+- [x] Se elimina del cierre el resumen del quiz y la lista de pasos completados (el mensaje de Hugie ocupa ese lugar). Si eso rompe algo que otra pantalla espera, reportalo.
+- [x] Sin confetti. El único movimiento es el del orbe (respeta reduced motion).
+- [x] Copy en `lib/locales/es.ts` y `en.ts` con la misma forma.
+- [x] Tests (Vitest/RTL): render con y sin `closing_message`, reemplazo de `{nombre}`, toggle sí/no/deselección, el campo aparece solo con un «no», debounce + un solo `PUT`, error de red no bloquea «Siguiente unidad», accesibilidad (roles, labels, `aria-pressed`).
+
+> **Notas:** el acento del mensaje usa text-accent (token del escenario) y no hg-orange-700: a 17 px sobre los blobs no llegaba a AA. HugieOrb vive en components/shared; ningún resumen del quiz se usaba en otra pantalla. El preview del mentor no pide feedback.
 
 ### TASK UR-07 · Admin: título con acento, mensaje de cierre y resumen de feedback — ⬜ TODO
 
@@ -378,7 +380,7 @@ Si un test ya fallaba antes del cambio, decilo explícitamente; no lo arregles e
 | UR-03 Flag para units sin presentation | ✅ |
 | UR-04 Chrome del player y apertura | ✅ |
 | UR-05 Backend de cierre y feedback | ✅ |
-| UR-06 Cierre con Hugie y feedback | ⬜ |
+| UR-06 Cierre con Hugie y feedback | ✅ |
 | UR-07 Admin | ⬜ |
 | UR-08 Importador | ⬜ |
 | UR-09 ADR-0019 | ⬜ |

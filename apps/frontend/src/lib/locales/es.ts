@@ -729,6 +729,28 @@ export const es = {
     solution: "La solución",
     downloadPdf: "Descargar PDF →",
   },
+  unitClosing: {
+    done: "Listo",
+    hugieLabel: "Hugie, celebrando",
+    unitDone: "Unidad {n} completa",
+    unitDoneNoNumber: "Unidad completa",
+    fallbackMessage: "Terminaste esta unidad, {nombre}. Elegí una sola idea y probala esta semana.",
+    aiSoon: "Síntesis personalizada · Próximamente",
+    next: "Siguiente unidad",
+    backToPath: "Volver a mi ruta",
+    feedback: {
+      title: "Ayudanos a mejorar esta unidad",
+      understood: "¿Se entendió?",
+      useful: "¿Te sirve para tu trabajo?",
+      yes: "Sí",
+      no: "No",
+      comment: "¿Qué le faltó? (opcional)",
+      commentPlaceholder: "Un ejemplo más cercano a mi equipo…",
+      anonymous: "Anónimo: se guarda solo por unidad para mejorar el contenido.",
+      error: "No se guardó.",
+      retry: "Reintentar",
+    },
+  },
   companyLifecycle: {
     statusLabels: {
       trial: "Prueba",

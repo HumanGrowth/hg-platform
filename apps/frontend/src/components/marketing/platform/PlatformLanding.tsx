@@ -10,7 +10,7 @@ import { WordReveal } from "@/components/marketing/fx/WordReveal";
 import { useMarketingCopy } from "@/components/marketing/LanguageProvider";
 import { HugieChatPreview } from "@/components/marketing/hugie/HugieChatPreview";
 import { HugieFunctions } from "@/components/marketing/hugie/HugieFunctions";
-import { HugieOrb } from "@/components/marketing/HugieOrb";
+import { HugieOrb } from "@/components/shared/HugieOrb";
 import { BrowserFrame, PhoneFrame } from "@/components/marketing/platform/DeviceFrames";
 import { ROLE_COLORS } from "@/lib/brand-colors";
 import { showHumanize } from "@/lib/flags";

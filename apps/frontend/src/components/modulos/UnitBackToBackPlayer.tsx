@@ -35,7 +35,6 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
   const [focusMode, setFocusMode] = React.useState(false);
   const [showCompletion, setShowCompletion] = React.useState(false);
   const [action, setAction] = React.useState<BlockAction | null>(null);
-  const [quizStats, setQuizStats] = React.useState({ correct: 0, total: 0 });
 
   const currentBlock = unit.blocks[currentIndex];
   const isVideoBlock = currentBlock.block_type.startsWith("video_");
@@ -90,8 +89,6 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
       status: res.block_completed ? "completed" : "started",
       submitted_at: new Date().toISOString(),
     });
-    const correct = res.results.filter((r) => r.is_correct).length;
-    setQuizStats((prev) => ({ correct: prev.correct + correct, total: prev.total + res.results.length }));
     return res;
   }
 
@@ -122,11 +119,10 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
 
   if (showCompletion) {
     return (
-      <div className="mx-auto w-full max-w-lg py-16">
+      <div className="mx-auto h-full w-full max-w-2xl overflow-hidden rounded-glass">
         <UnitCompletionCard
           unit={unit}
           attempt={{ ...attempt, block_progress: blockProgress, completed_at: new Date().toISOString() }}
-          quizStats={quizStats.total > 0 ? quizStats : undefined}
         />
       </div>
     );

@@ -476,8 +476,9 @@
 .hugie--celebrando .hugie-ring { border-color: rgba(232, 160, 48, 0.6); animation: hugie-ripple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 .hugie--celebrando .hugie-ring.r2 { border-color: rgba(74, 122, 84, 0.5); animation-delay: 1s; }
 
-/* Tema oscuro: cuenco carbón (variante "Oscuro" del artefacto). */
-[data-theme="dark"] .hugie:not(.hugie--bare) {
+/* Tema oscuro: cuenco carbón (variante "Oscuro" del artefacto). No aplica dentro de un
+   escenario claro de unit, aunque la app esté en oscuro. */
+[data-theme="dark"] .hugie:not(.hugie--bare):not(.unit-stage[data-theme="light"] .hugie) {
   --rim: 22, 20, 18;
   background: radial-gradient(circle at 50% 35%, #1f1d1b 0%, #121110 100%);
   box-shadow:
@@ -485,12 +486,12 @@
     inset 0 calc(var(--s) * -0.012) calc(var(--s) * 0.02) rgba(255, 255, 255, 0.08),
     0 1px 0 rgba(255, 255, 255, 0.06);
 }
-[data-theme="dark"] .hugie:not(.hugie--bare):not(.hugie--celebrando) .hugie-orb {
+[data-theme="dark"] .hugie:not(.hugie--bare):not(.unit-stage[data-theme="light"] .hugie):not(.hugie--celebrando) .hugie-orb {
   box-shadow:
     0 0 calc(var(--s) * 0.16) calc(var(--s) * -0.03) rgba(156, 192, 220, 0.35),
     0 0 calc(var(--s) * 0.1) calc(var(--s) * -0.04) rgba(74, 122, 84, 0.4);
 }
-[data-theme="dark"] .hugie:not(.hugie--bare) .hugie-rim {
+[data-theme="dark"] .hugie:not(.hugie--bare):not(.unit-stage[data-theme="light"] .hugie) .hugie-rim {
   background: radial-gradient(circle, rgba(var(--rim), 0) 60%, rgba(var(--rim), 0.25) 82%, rgba(var(--rim), 0.65) 100%);
 }
 

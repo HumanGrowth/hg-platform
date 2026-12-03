@@ -4,7 +4,7 @@ import { Reveal } from "@/components/marketing/fx/Reveal";
 import { WordReveal } from "@/components/marketing/fx/WordReveal";
 import { HugieChatPreview } from "@/components/marketing/hugie/HugieChatPreview";
 import { HugieFunctions } from "@/components/marketing/hugie/HugieFunctions";
-import { HugieOrb } from "@/components/marketing/HugieOrb";
+import { HugieOrb } from "@/components/shared/HugieOrb";
 import { useMarketingCopy } from "@/components/marketing/LanguageProvider";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { showHumanize } from "@/lib/flags";
