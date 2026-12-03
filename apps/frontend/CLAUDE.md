@@ -60,8 +60,16 @@ axios · TanStack Query · Recharts · framer-motion · hls.js · lucide-react �
   `prefers-reduced-motion` (`lib/motion/useShouldAnimate.ts`).
 - Las metáforas SVG por pilar se usan en cards, headers de dimensión y completion card, **no en el
   radar** (decisión firme).
-- Player de units: 9:16 full-bleed, autoplay con fallback muted + hint, tap zones izquierda/centro/
-  derecha, sin overlays pesados.
+- Pantallas de units (`components/modulos/stage/`): todo va sobre `UnitStage`, con un registro por pantalla: `aire`,
+  `dato`, `vidrio` o `pausa` (`registerFor`). El texto corrido va sin tarjeta; `GLASS_SURFACE` es solo para lo que se
+  toca. Dentro del escenario se usan tokens, no `dark:` (el tema se fija por subárbol). Texto chico sobre los blobs:
+  `text-fg`, `text-fg-muted`, `text-link` y `text-accent` (medidos en `stage-contrast.test.ts`); el ink de dimensión,
+  solo en la cifra.
+- Player de units: `PlayerChrome` compartido (progreso segmentado, cerrar, «Volver», primario). Un bloque con envío lo
+  publica con `useBlockAction` y el player lo dibuja abajo; nunca avanza solo. En video, 9:16 full-bleed, autoplay con
+  fallback muted + hint y zonas laterales; en el resto el toque lateral es solo un acelerador.
+- Cierre de unit (`UnitCompletionCard`): texto del equipo (`closing_message`), feedback anónimo opcional
+  (`ContentFeedback`) y siguiente unidad por `apiGetMyPath`. `HugieOrb` vive en `components/shared/`.
 - Gráficos (Recharts) con `role="img"`, `aria-labelledby` y tabla sr-only (`WidgetSrTable`); nunca
   depender solo del color. Objetivo WCAG 2.1 AA.
 

@@ -259,7 +259,7 @@ Sin migración nueva (las columnas de unit las crea UR-05; `narrative_tone` y `k
 
 ## 6. Fase 3 — Dinámicas, Respiro y mini juegos
 
-### TASK UR-09 · ADR-0019 registros y dinámicas de units — ⬜ TODO
+### TASK UR-09 · ADR-0019 registros y dinámicas de units — ✅ DONE
 
 Escribí `docs/adrs/ADR-0019-registros-y-dinamicas-de-units.md` (plantilla `docs/ADR-template.md`; 0017 está reservado). Documenta lo hecho en Fase 1–2 (registros, feedback de contenido sin `user_id`, importador) y **propone** el modelo de la Fase 3.
 
@@ -286,8 +286,10 @@ El ADR también fija:
 - Privacidad: `spectrum`, `reframe` y `teach_back` son privados de la persona (igual que la reflexión); nada de esto llega a líderes, RRHH ni a Hugie sin una decisión aparte. Respiro no guarda respuestas. Mejor marca de juegos: solo la ve la persona.
 - Fuera de alcance, con decisiones abiertas: revisión del compromiso a los 7 días (cruza con el tope semanal de ADR-0018), «cómo respondieron otros» en escenarios (agregado anónimo, mínimo 30 respuestas, criterio legal), colección del mosaico en el perfil (excepción del DS), registro de ánimo en Respiro (dato sensible: no se implementa).
 
-- [ ] ADR escrito con contexto, opciones, decisión propuesta y consecuencias.
-- [ ] Sin código de Fase 3 en esta TASK.
+- [x] ADR escrito con contexto, opciones, decisión propuesta y consecuencias.
+- [x] Sin código de Fase 3 en esta TASK.
+
+> **Notas:** ADR-0019 en estado propuesto. La compuerta sigue cerrada: UR-10 a UR-14 no se empiezan hasta que Andy lo apruebe.
 
 ### ⛔ Compuerta
 
@@ -387,7 +389,7 @@ Si un test ya fallaba antes del cambio, decilo explícitamente; no lo arregles e
 | UR-06 Cierre con Hugie y feedback | ✅ |
 | UR-07 Admin | ✅ |
 | UR-08 Importador | ✅ |
-| UR-09 ADR-0019 | ⬜ |
+| UR-09 ADR-0019 | ✅ |
 | ADR-0019 aprobado por Andy | ⬜ (fecha: ) |
 | UR-10 Base de bloques interactivos | ⬜ |
 | UR-11 Respiro | ⬜ |
