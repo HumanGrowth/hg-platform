@@ -182,7 +182,7 @@ export default function MentorPreviewPage({ params }: { params: { slug: string }
               ))}
 
               {/* Card de completado (T14) */}
-              <UnitCompletionCard unit={previewUnit} attempt={fakeCompletedAttempt(previewUnit)} />
+              <UnitCompletionCard unit={previewUnit} attempt={fakeCompletedAttempt(previewUnit)} preview />
             </div>
           </main>
         </div>

@@ -5,6 +5,9 @@ import type { DashboardLayout } from "@/lib/dashboard-layout";
 import { getCopy } from "@/lib/i18n";
 import { toast } from "@/lib/toast-store";
 import type {
+  ContentFeedbackIn,
+  ContentFeedbackOut,
+  ContentFeedbackSummaryItem,
   OrgModule,
   Perspective,
   PerspectiveContentType,
@@ -1016,6 +1019,43 @@ export const apiMyAssignments = async (): Promise<ModuleAssignment[]> => {
 /** Mi Ruta — motor de recomendación (TASK 1). */
 export const apiGetMyPath = async (): Promise<MyPath> => {
   const res = await backend.get<MyPath>("/api/v1/me/path");
+  return res.data;
+};
+
+// ─────────────────────────── Feedback de contenido (UR-05) ───────────────────────────
+
+export const apiGetContentFeedback = async (unitId: string): Promise<ContentFeedbackOut | null> => {
+  const res = await backend.get<ContentFeedbackOut | null>(`/api/v1/me/units/${unitId}/content-feedback`);
+  return res.data;
+};
+
+export const apiPutContentFeedback = async (
+  unitId: string,
+  body: ContentFeedbackIn,
+): Promise<ContentFeedbackOut> => {
+  const res = await backend.put<ContentFeedbackOut>(`/api/v1/me/units/${unitId}/content-feedback`, body);
+  return res.data;
+};
+
+/** Solo superadmin: agregado por unit, peor % útil primero. */
+export const apiAdminContentFeedbackSummary = async (params: {
+  dimension_code?: string;
+  level_code?: string;
+  date_from?: string;
+  date_to?: string;
+}): Promise<ContentFeedbackSummaryItem[]> => {
+  const res = await backend.get<ContentFeedbackSummaryItem[]>("/api/v1/admin/learning-units/content-feedback", {
+    params,
+  });
+  return res.data;
+};
+
+/** Solo superadmin: textos de la unit que se editan a mano (UR-07). */
+export const apiAdminUpdateUnitTexts = async (
+  unitId: string,
+  body: { closing_message: string | null; title_emphasis: string | null },
+): Promise<LearningUnitDetail> => {
+  const res = await backend.patch<LearningUnitDetail>(`/api/v1/admin/learning-units/${unitId}`, body);
   return res.data;
 };
 

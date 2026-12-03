@@ -33,8 +33,8 @@ export function SaveTipButton({
   source?: "solution" | "reflection" | "custom";
   label?: string;
   className?: string;
-  /** "onDark": para plantillas sobre fondo oscuro/color (glass blanco translúcido). */
-  tone?: "default" | "onDark";
+  /** "text": botón de texto discreto, para el pie de las plantillas de units. */
+  tone?: "default" | "text";
 }) {
   const [open, setOpen] = React.useState(false);
   const [text, setText] = React.useState(prefillText);
@@ -64,7 +64,7 @@ export function SaveTipButton({
       <span
         className={cn(
           "inline-flex items-center gap-1.5 text-sm font-medium",
-          tone === "onDark" ? "text-hg-cream" : "text-success",
+          tone === "text" ? "text-link" : "text-success",
           className,
         )}
       >
@@ -85,8 +85,8 @@ export function SaveTipButton({
           setOpen(true);
         }}
         className={cn(
-          tone === "onDark"
-            ? "inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/15 px-3 py-1.5 font-sans text-sm font-medium text-hg-cream hover:bg-white/25"
+          tone === "text"
+            ? "inline-flex min-h-11 items-center gap-1.5 rounded-md font-sans text-sm font-semibold text-link hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
             : "inline-flex items-center gap-1.5 rounded-full border border-border bg-bg-raised px-3 py-1.5 font-sans text-sm font-medium text-fg hover:border-primary hover:text-link",
           className,
         )}

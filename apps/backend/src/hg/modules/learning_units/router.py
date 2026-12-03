@@ -257,6 +257,7 @@ def _load_unit_detail(db: Session, unit: LearningUnit) -> LearningUnitDetail:
         level_code=unit.level_code, mentor_id=unit.mentor_id, published_at=unit.published_at,
         estimated_duration_seconds=unit.estimated_duration_seconds,
         narrative_tone=unit.narrative_tone, keywords=unit.keywords,
+        closing_message=unit.closing_message, title_emphasis=unit.title_emphasis,
         blocks=[_build_block_union(db, b) for b in blocks],
     )
 

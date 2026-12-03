@@ -88,9 +88,9 @@ describe("MarkdownBody · marcadores sociales (parseo)", () => {
     expect(cap.className).toContain("text-xs");
   });
 
-  it("variant onDark re-colorea (no usa tokens theme-aware)", () => {
+  it("variant onDark usa los tokens del tema del escenario y acento ámbar", () => {
     render(<MarkdownBody variant="onDark">{"Un **fuerte** y ==marca=="}</MarkdownBody>);
-    expect(screen.getByText("fuerte").className).toContain("text-hg-cream");
+    expect(screen.getByText("fuerte").className).toContain("text-fg");
     expect(screen.getByText("marca").className).toContain("bg-hg-amber");
   });
 

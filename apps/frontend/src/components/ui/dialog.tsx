@@ -2,6 +2,7 @@
 
 import { X } from "lucide-react";
 import * as React from "react";
+import { createPortal } from "react-dom";
 
 import { cn } from "@/lib/utils";
 
@@ -30,9 +31,11 @@ export function Dialog({ open, onClose, title, description, children, className 
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
+  // Portal a <body>: dentro de un contenedor con transform o `container-type` (player de
+  // units) un `fixed` quedaría encerrado en él.
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-overlay-scrim p-4"
       onMouseDown={onClose}
@@ -64,6 +67,7 @@ export function Dialog({ open, onClose, title, description, children, className 
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

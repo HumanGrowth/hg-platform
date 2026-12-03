@@ -1,3 +1,4 @@
+import { unitsV3Look } from "@/lib/flags";
 import type { Block, NarrativeTone, QuizSubmitPayload, QuizSubmitResponse } from "@/lib/types";
 
 import { QuizBlockView } from "./blocks/QuizBlockView";
@@ -36,7 +37,8 @@ export interface BlockRendererProps extends BlockRendererHandlers {
  *
  * Los bloques de texto CON `presentation` (tags de plantilla social) delegan el
  * layout a `templateFor(block)` vía `TemplatedTextBlock`; los que no la traen —
- * todas las units ya creadas — siguen en `TextBlockView`, sin cambios.
+ * todas las units ya creadas — siguen en `TextBlockView`, sin cambios, salvo con
+ * el flag `unitsV3Look` encendido (UR-03).
  */
 export function BlockRenderer({
   showPillarMark = true,
@@ -72,7 +74,7 @@ function BlockRendererInner({
     case "text_evidence":
     case "text_solution":
     case "text_reflection":
-      if (hasPresentation(block)) {
+      if (hasPresentation(block) || unitsV3Look()) {
         return (
           <TemplatedTextBlock
             block={block}

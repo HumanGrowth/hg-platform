@@ -505,6 +505,18 @@ respuestas). Helpers en `lib/assessment-utils.ts`.
 Colaborador + coach + manager directo ven estados; nadie expone
 `assessment_responses` al manager. RLS por org en todas las tablas por-user.
 
+## Units: escenario, cierre y feedback (UR)
+
+Ver [ADR-0019](adrs/ADR-0019-registros-y-dinamicas-de-units.md) y el
+[contrato de `unit.json`](learning-units/unit-json-contract.md).
+
+- **Pantallas:** `components/modulos/stage/` (`UnitStage` + registros `aire`, `dato`, `vidrio`, `pausa`). Los dos
+  players, `UnitStoriesPlayer` (móvil) y `UnitBackToBackPlayer` (escritorio), comparten `PlayerChrome`.
+- **Cierre:** `learning_units.closing_message` y `title_emphasis` vienen del `unit.json` o de `/admin/contenido`.
+- **Feedback de contenido:** tabla `unit_content_feedback` (RLS, sin `user_id`). `GET/PUT
+  /me/units/{unit_id}/content-feedback` y `GET /admin/learning-units/content-feedback` (solo superadmin). Necesita
+  `CONTENT_FEEDBACK_SECRET` en el backend; sin él responde 503 y el cierre de la unit sigue funcionando.
+
 ## Decisiones bloqueantes activas
 
 | ID | Decisión | Bloquea |

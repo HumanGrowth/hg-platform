@@ -726,6 +726,28 @@ export const en = {
     solution: "The solution",
     downloadPdf: "Download PDF →",
   },
+  unitClosing: {
+    done: "Done",
+    hugieLabel: "Hugie, celebrating",
+    unitDone: "Unit {n} complete",
+    unitDoneNoNumber: "Unit complete",
+    fallbackMessage: "You finished this unit, {nombre}. Pick one idea and try it this week.",
+    aiSoon: "Personalized summary · Coming soon",
+    next: "Next unit",
+    backToPath: "Back to my path",
+    feedback: {
+      title: "Help us improve this unit",
+      understood: "Was it clear?",
+      useful: "Is it useful for your work?",
+      yes: "Yes",
+      no: "No",
+      comment: "What was missing? (optional)",
+      commentPlaceholder: "An example closer to my team…",
+      anonymous: "Anonymous: saved only by unit to improve the content.",
+      error: "Not saved.",
+      retry: "Retry",
+    },
+  },
   companyLifecycle: {
     statusLabels: {
       trial: "Trial",

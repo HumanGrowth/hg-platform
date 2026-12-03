@@ -15,6 +15,8 @@ vi.mock("@/lib/api", () => ({
   apiSubmitReflection: vi.fn(),
   // UnitCompletionCard resuelve "Siguiente módulo" con GET /me/path.
   apiGetMyPath: getMyPath,
+  apiGetContentFeedback: vi.fn(async () => null),
+  apiPutContentFeedback: vi.fn(),
 }));
 
 // duration_seconds >= 30 para que el auto-advance quede OFF por default y no
@@ -94,8 +96,8 @@ describe("UnitStoriesPlayer navigation", () => {
     await waitFor(() => expect(completeBlock).toHaveBeenCalledWith("test-unit", "block-b"));
     fireEvent.click(screen.getByLabelText("Siguiente bloque"));
 
-    await screen.findByText("Módulo completado");
-    expect(screen.getByText("2/2 pasos · ~1 min")).toBeTruthy();
+    await screen.findByText("Unidad completa · Carrera e impacto");
+    expect(screen.getByRole("link", { name: "Volver a mi ruta" })).toBeTruthy();
   });
 
   it("goPrev navigates back to the previous block", async () => {

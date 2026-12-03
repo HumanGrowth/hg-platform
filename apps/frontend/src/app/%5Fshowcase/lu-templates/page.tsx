@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import * as React from "react";
 
+import { BlockRenderer } from "@/components/modulos/BlockRenderer";
+import { UnitCompletionCard } from "@/components/modulos/UnitCompletionCard";
 import { UnitOpeningScreen } from "@/components/modulos/UnitOpeningScreen";
 import { UnitBackToBackPlayer } from "@/components/modulos/UnitBackToBackPlayer";
 import { UnitStoriesPlayer } from "@/components/modulos/UnitStoriesPlayer";
@@ -15,12 +17,14 @@ import type { Block, LearningUnitAttempt, LearningUnitDetail, TextBlock } from "
  * Monta el `UnitStoriesPlayer` REAL (9:16) con fixtures: una unit "vieja" sin
  * tags (se ve como siempre) y una "taggeada" (stat verde, quote, steps, tip).
  *
- *   /_showcase/lu-templates?unit=old|tagged|long&block=0..N&player=stories|btb|auto|opening
+ *   /_showcase/lu-templates?unit=old|tagged|long&block=0..N&player=stories|btb|auto|opening|completion
  *
  * `player=auto` replica el switch de `ModuloDetailView` (breakpoint 769px) y, en
  * desktop, la cadena de alturas del shell glass (`SpatialCanvas`: main con
  * `pt-4 pb-[6.5rem] md:px-8`) para medir el layout real; `stories`/`btb` fuerzan
  * uno. Sirve para verificar la adaptación por tamaño de pantalla.
+ *
+ *   /_showcase/lu-templates?gallery=light|dark → las 5 plantillas × las 6 dimensiones.
  *
  * No está linkeado en la app (carpeta `%5Fshowcase`: Next ignora las carpetas
  * con `_` literal, igual que `%5Fkit`). Todos los bloques vienen como completados
@@ -91,7 +95,7 @@ const TAGGED: Block[] = [
     presentation: {
       template: "quote",
       tone: "cream",
-      pull_quote: { text: "Lo que se mide, se mejora. Lo que se comparte, se multiplica.", attribution: "Peter Drucker" },
+      pull_quote: { text: "Lo que se mide, se mejora. Lo que se comparte, ==se multiplica==.", attribution: "Peter Drucker" },
     },
   }),
   text("t3", "text_solution", {
@@ -174,6 +178,9 @@ function Player() {
     return makeUnit(picked, dimension);
   }, [blocks, idx, dimension, params]);
 
+  const gallery = params.get("gallery");
+  if (gallery) return <Gallery dark={gallery === "dark"} />;
+
   if (!unit) {
     return (
       <main className="mx-auto flex max-w-md flex-col gap-3 p-8 font-sans">
@@ -190,9 +197,59 @@ function Player() {
   }
   const attempt = makeAttempt(unit.blocks);
   const mode = params.get("player") ?? "stories";
+  if (mode === "completion") {
+    return (
+      <div className="fixed inset-0">
+        <UnitCompletionCard
+          unit={{ ...unit, closing_message: "Bien, {nombre}. Esta semana elegí ==una sola prioridad== y protegela." }}
+          attempt={attempt}
+        />
+      </div>
+    );
+  }
   if (mode === "opening") return <UnitOpeningScreen unit={unit} onStart={() => {}} />;
   if (mode === "btb" || mode === "auto") return <DesktopOrStories unit={unit} attempt={attempt} force={mode === "btb"} />;
   return <UnitStoriesPlayer unit={unit} attempt={attempt} onClose={() => {}} />;
+}
+
+const DIMENSION_CODES = ["CP", "PR", "RE", "SA", "PI", "ES"];
+const asyncNoop = async () => {};
+
+/** Las cinco plantillas en las seis dimensiones (405×720, el marco de referencia). La
+ * cita es siempre oscura: es el registro pausa. */
+function Gallery({ dark }: { dark: boolean }) {
+  const tone = dark ? "charcoal" : "cream";
+  const blocks = [
+    text("g0", "text_context", {
+      eyebrow: "La situación",
+      body: ">> Hacés mucho y ==avanzás poco==.\n\nNo es falta de esfuerzo: es falta de *foco*. Cuando todo parece urgente, lo importante se diluye.",
+      presentation: { template: "editorial", tone },
+    }),
+    ...[TAGGED[0], TAGGED[1], TAGGED[2], TAGGED[3]].map((b) => {
+      const t = b as TextBlock;
+      return { ...t, id: `g-${t.id}`, citation: CITATION, presentation: { ...t.presentation, tone } } as TextBlock;
+    }),
+  ];
+  return (
+    <main className="flex flex-col gap-6 p-6">
+      {DIMENSION_CODES.map((dim) => (
+        <section key={dim} className="flex gap-6">
+          {blocks.map((b) => (
+            <div key={b.id} className="h-[720px] w-[405px] shrink-0">
+              <BlockRenderer
+                block={b}
+                dimensionCode={dim}
+                isCompleted
+                onCompleteBlock={asyncNoop}
+                onSubmitQuiz={async () => ({ results: [], block_completed: true })}
+                onSubmitReflection={asyncNoop}
+              />
+            </div>
+          ))}
+        </section>
+      ))}
+    </main>
+  );
 }
 
 /** Mismo switch que `ModuloDetailView` + cadena de alturas del shell glass. */

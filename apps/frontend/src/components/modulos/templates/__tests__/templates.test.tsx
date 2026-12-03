@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { BlockRenderer } from "../../BlockRenderer";
 import type { BlockPresentation, TextBlock } from "@/lib/types";
 
-import { resolvePresentation } from "../style";
+import { resolvePresentation, statSizeClass } from "../style";
 
 vi.mock("@/lib/motion/useShouldAnimate", () => ({ useShouldAnimate: () => false }));
 
@@ -41,10 +41,14 @@ function frame(container: HTMLElement) {
   return container.querySelector("[data-template]") as HTMLElement;
 }
 
+function stage(container: HTMLElement) {
+  return container.querySelector("[data-stage]") as HTMLElement;
+}
+
 afterEach(() => vi.clearAllMocks());
 
 describe("BlockRenderer · bloques CON presentation → plantilla social", () => {
-  it("stat verde: fondo green, marco fluido, número gigante, eyebrow y fuente", () => {
+  it("stat verde: escenario oscuro (sin fondo plano), marco fluido, número gigante, eyebrow y fuente", () => {
     const block = text(
       {
         block_type: "text_evidence",
@@ -58,7 +62,9 @@ describe("BlockRenderer · bloques CON presentation → plantilla social", () =>
     const f = frame(container);
     expect(f.dataset.template).toBe("stat");
     expect(f.dataset.tone).toBe("green");
-    expect(f.className).toContain("bg-hg-green");
+    expect(f.dataset.register).toBe("dato");
+    expect(f.className).not.toMatch(/\bbg-/);
+    expect(stage(container).dataset.theme).toBe("dark");
     // el display decide: el marco NO fija aspect-ratio, es un contenedor de tamaño
     expect(f.className).toContain("[container-type:size]");
     expect(f.className).not.toMatch(/aspect-/);
@@ -69,20 +75,23 @@ describe("BlockRenderer · bloques CON presentation → plantilla social", () =>
     expect(headline?.textContent).toBe("No se van por el sueldo. Era evitable.");
     expect(screen.getByText("Era evitable").tagName).toBe("MARK");
     expect(screen.getByText(/Fuente: WEF, 2025/)).toBeTruthy();
-    // sobre verde el accent auto es ámbar (no el verde del pilar, que no se vería)
-    expect(screen.getByLabelText("79% — de las renuncias evitables").className).toContain("text-hg-amber");
+    // la cifra va en el ink de la dimensión (el tema del escenario elige el valor)
+    expect(screen.getByLabelText("79% — de las renuncias evitables").className).toContain("text-dimension-ink-p1");
   });
 
-  it("quote: QuoteMark + pull_quote en display + atribución", () => {
+  it("quote: pausa oscura, QuoteMark, una palabra en ámbar y atribución con filete", () => {
     const block = text(
       { block_type: "text_evidence", variant: "evidence", body: "Contexto de la cita." },
-      { template: "quote", pull_quote: { text: "Lo que se mide, se mejora.", attribution: "Peter Drucker" } },
+      { template: "quote", pull_quote: { text: "Lo que se mide, ==se mejora==.", attribution: "Peter Drucker" } },
     );
     const { container } = render(<BlockRenderer block={block} dimensionCode="PR" {...handlers} />);
     expect(frame(container).dataset.template).toBe("quote");
     expect(container.querySelector("svg[viewBox='0 0 100 64']")).not.toBeNull(); // QuoteMark
-    expect(screen.getByText("Lo que se mide, se mejora.").className).toContain("font-display");
-    expect(screen.getByText("— Peter Drucker")).toBeTruthy();
+    expect(frame(container).dataset.register).toBe("pausa");
+    expect(stage(container).dataset.theme).toBe("dark"); // aunque el tone sea cream
+    expect(screen.getByText("se mejora").className).toContain("text-hg-amber");
+    expect(screen.getByText("se mejora").closest("p")?.className).toContain("font-heading");
+    expect(screen.getByText("Peter Drucker").previousElementSibling?.className).toContain("bg-hg-gold");
     expect(screen.getByText("Contexto de la cita.")).toBeTruthy();
   });
 
@@ -93,8 +102,9 @@ describe("BlockRenderer · bloques CON presentation → plantilla social", () =>
     );
     const { container } = render(<BlockRenderer block={block} dimensionCode="CP" {...handlers} />);
     expect(frame(container).dataset.template).toBe("quote");
-    expect(frame(container).className).toContain("bg-hg-charcoal");
-    expect(screen.getByText("Frase textual del usuario.").className).toContain("font-display");
+    expect(stage(container).dataset.theme).toBe("dark");
+    expect(screen.getByText("Frase textual del usuario.").className).toContain("font-heading");
+    expect(container.querySelector("[data-accent]")).toBeNull(); // sin `==` no hay acento
   });
 
   it("steps: numera checklist_items y auto-detecta la lista del cuerpo", () => {
@@ -130,21 +140,26 @@ describe("BlockRenderer · bloques CON presentation → plantilla social", () =>
     expect(img.getAttribute("src")).toContain("hex-bulb-128");
   });
 
-  it("editorial: eyebrow + cuerpo y MosaicBand por defecto; `format` no fija el marco en la app", () => {
+  it("editorial: al aire, en claro y sin MosaicBand; `format` no fija el marco en la app", () => {
     const block = text({}, { format: "feed" });
     const { container } = render(<BlockRenderer block={block} dimensionCode="CP" {...handlers} />);
     const f = frame(container);
     expect(f.dataset.template).toBe("editorial");
     expect(f.dataset.format).toBe("feed");
     expect(f.className).not.toMatch(/aspect-/);
-    expect(f.className).toContain("bg-hg-cream"); // tone default
-    expect(container.querySelector("[aria-hidden].flex.w-full.overflow-hidden")).not.toBeNull(); // MosaicBand
+    expect(f.dataset.register).toBe("aire");
+    expect(stage(container).dataset.theme).toBe("light"); // tone default
+    expect(container.querySelector("[class*=glass-fill]")).toBeNull();
+    expect(container.querySelector("[aria-hidden].flex.w-full.overflow-hidden")).toBeNull(); // MosaicBand
   });
 
-  it("motif none apaga el MosaicBand; tone dimension usa el hue del pilar", () => {
-    const block = text({}, { motif: "none", tone: "dimension" });
+  it("motif mosaic ya no dibuja banda; tone dimension refuerza el blob del pilar", () => {
+    const block = text({}, { motif: "mosaic", tone: "dimension" });
     const { container } = render(<BlockRenderer block={block} dimensionCode="CP" {...handlers} />);
-    expect(frame(container).className).toContain("bg-dimension-p1");
+    const ambient = container.querySelector(".fx-stage") as HTMLElement;
+    expect(ambient.style.getPropertyValue("--fx-hue")).toBe("var(--dimension-p1)");
+    expect(ambient.dataset.strong).toBe("true");
+    expect(stage(container).dataset.theme).toBe("light");
     expect(container.querySelector("[aria-hidden].flex.w-full.overflow-hidden")).toBeNull();
   });
 
@@ -220,7 +235,7 @@ describe("BlockRenderer · bloques SIN tags siguen por la vista clásica", () =>
     const block = text({ block_type: "text_evidence", variant: "evidence", body: ">> Titular", hero_stat: { value: "9%", label: "x", source: null } }, { template: "stat" });
     render(<BlockRenderer block={block} dimensionCode="CP" narrativeTone="active" {...handlers} />);
     expect(screen.getByText("Titular").className).toContain("11.5cqmin");
-    expect(screen.getByLabelText("9% — x").className).toContain("23cqmin");
+    expect(screen.getByLabelText("9% — x").className).toContain("37cqmin");
   });
 });
 
@@ -233,11 +248,13 @@ describe("tipografía fluida: escala con el marco (cqmin), no con el viewport", 
     render(<BlockRenderer block={block} dimensionCode="CP" {...handlers} />);
     const headline = screen.getByText("Titular");
     expect(headline.className).toMatch(/text-\[length:clamp\(.*cqmin.*\)\]/);
-    expect(headline.className).toContain("text-hg-cream"); // el color sobrevive junto al tamaño
+    expect(headline.className).toContain("text-fg"); // el color sobrevive junto al tamaño
+    expect(headline.className).toContain("leading-[1.02]"); // y el interlineado también
     expect(headline.className).not.toMatch(/\bsm:text-/);
     const stat = screen.getByLabelText("9% — x");
     expect(stat.className).toMatch(/cqmin/);
-    expect(stat.className).toContain("text-hg-amber");
+    expect(stat.className).toContain("text-dimension-ink-p1");
+    expect(stat.className).toContain("leading-none");
     expect(stat.className).not.toMatch(/\bsm:text-/);
   });
 });
@@ -314,5 +331,18 @@ describe("orientación del marco (el display decide el layout)", () => {
     const tip = text({ block_type: "text_solution", variant: "solution", body: "Una acción corta." }, { template: "tip" });
     render(<BlockRenderer block={tip} dimensionCode="CP" {...handlers} />);
     expect(screen.getByText("Guardar en mi cuaderno")).toBeTruthy();
+  });
+});
+
+describe("cifra y vidrio", () => {
+  it("un valor largo baja de escala para entrar en una línea", () => {
+    expect(statSizeClass("79%")).toContain("37cqmin");
+    expect(statSizeClass("3 de cada 4")).toContain("14cqmin");
+  });
+  it("text_reflection: el checklist de práctica va sobre vidrio", () => {
+    const b = text({ block_type: "text_reflection", variant: "reflection", body: "1. Una\n2. Dos" }, { tone: "cream" });
+    const { container } = render(<BlockRenderer block={b} dimensionCode="CP" {...handlers} />);
+    expect(frame(container).dataset.register).toBe("vidrio");
+    expect(container.querySelector(".glass-fill-strong.shadow-glass")).not.toBeNull();
   });
 });

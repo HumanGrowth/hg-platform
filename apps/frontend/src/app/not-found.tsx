@@ -1,7 +1,7 @@
 import { CtaLink } from "@/components/marketing/fx/CtaLink";
 import { Reveal } from "@/components/marketing/fx/Reveal";
 import { WordReveal } from "@/components/marketing/fx/WordReveal";
-import { HugieOrb } from "@/components/marketing/HugieOrb";
+import { HugieOrb } from "@/components/shared/HugieOrb";
 import { StandaloneShell } from "@/components/marketing/StandaloneShell";
 import { DIM_GRADIENT } from "@/lib/brand-colors";
 

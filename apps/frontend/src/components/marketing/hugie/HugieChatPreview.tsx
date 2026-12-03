@@ -3,7 +3,7 @@
 import { Mic, SendHorizontal } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { HugieOrb, type HugieState } from "@/components/marketing/HugieOrb";
+import { HugieOrb, type HugieState } from "@/components/shared/HugieOrb";
 import { useMarketingCopy } from "@/components/marketing/LanguageProvider";
 
 /**

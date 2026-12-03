@@ -46,7 +46,7 @@ export function HeroDataPoint({ value, label, dimensionCode, valueClassName, lab
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
+      const t = Math.min(1, Math.max(0, now - start) / duration); // el primer frame puede traer now < start
       const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
       setDisplay(target * eased);
       if (t < 1) raf = requestAnimationFrame(tick);

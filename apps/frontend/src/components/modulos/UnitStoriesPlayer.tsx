@@ -1,13 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { X } from "lucide-react";
 import * as React from "react";
 
 import { BlockRenderer } from "@/components/modulos/BlockRenderer";
 import { isPillarMarkBlock } from "@/components/modulos/blocks/pillar-mark-context";
 import { BlockTransition } from "@/components/modulos/BlockTransition";
-import { SegmentedProgress } from "@/components/modulos/SegmentedProgress";
+import { PlayerFooter, PlayerHeader } from "@/components/modulos/PlayerChrome";
+import { BlockActionProvider, type BlockAction } from "@/components/modulos/stage/block-action";
+import { blockStage } from "@/components/modulos/stage/block-stage";
+import { UnitStage } from "@/components/modulos/stage/UnitStage";
 import { UnitCompletionCard } from "@/components/modulos/UnitCompletionCard";
 import { Dialog } from "@/components/ui/dialog";
 import { apiCompleteBlock, apiSubmitQuiz, apiSubmitReflection } from "@/lib/api";
@@ -29,8 +31,8 @@ export interface UnitStoriesPlayerProps {
 }
 
 /**
- * Player mobile fullscreen "stories" (TASK B-04) — navegación por tap
- * izq/der, progreso segmentado, swipe-down para cerrar (con confirmación si
+ * Player mobile fullscreen "stories" (TASK B-04) — botones «Volver» y
+ * «Continuar» siempre visibles, toque lateral como acelerador, progreso segmentado, swipe-down para cerrar (con confirmación si
  * hay progreso).
  */
 export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerProps) {
@@ -40,7 +42,7 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
   const [showCompletion, setShowCompletion] = React.useState(false);
   const [showExitConfirm, setShowExitConfirm] = React.useState(false);
   const [showHint, setShowHint] = React.useState(true);
-  const [quizStats, setQuizStats] = React.useState({ correct: 0, total: 0 });
+  const [action, setAction] = React.useState<BlockAction | null>(null);
 
   const currentBlock = unit.blocks[currentIndex];
   const currentProgress = blockProgress.find((bp) => bp.unit_block_id === currentBlock.id);
@@ -69,6 +71,17 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
     setCurrentIndex((i) => i - 1);
   }
 
+  function onEdgeTap(e: React.MouseEvent<HTMLDivElement>) {
+    // El diálogo de «Guardar» va por portal pero burbujea por React: se ignora.
+    const target = e.target as HTMLElement;
+    if (!e.currentTarget.contains(target)) return;
+    if (target.closest("button, a, input, textarea, select, label, summary, [role]")) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - box.left) / box.width;
+    if (x <= 0.15) goPrev();
+    else if (x >= 0.85) goNext();
+  }
+
   function requestClose() {
     if (hasProgress) {
       setShowExitConfirm(true);
@@ -91,8 +104,6 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
       status: res.block_completed ? "completed" : "started",
       submitted_at: new Date().toISOString(),
     });
-    const correct = res.results.filter((r) => r.is_correct).length;
-    setQuizStats((prev) => ({ correct: prev.correct + correct, total: prev.total + res.results.length }));
     return res;
   }
 
@@ -127,62 +138,50 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
 
   if (showCompletion) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg p-4">
-        <div className="w-full max-w-md">
-          <UnitCompletionCard
-            unit={unit}
-            attempt={{ ...attempt, block_progress: blockProgress, completed_at: new Date().toISOString() }}
-            quizStats={quizStats.total > 0 ? quizStats : undefined}
-          />
-        </div>
+      <div className="fixed inset-0 z-50">
+        <UnitCompletionCard
+          unit={unit}
+          attempt={{ ...attempt, block_progress: blockProgress, completed_at: new Date().toISOString() }}
+        />
       </div>
     );
   }
 
-  const content = (
+  const screen = (
     <div className="flex h-full flex-col pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]">
-      {/* Header: progress marker + X — en flujo, arriba de todo. El video 9:16
-          se ubica DEBAJO de este marcador (no lo tapa). */}
-      <div className="flex items-center gap-3 px-4 pt-4">
-        <SegmentedProgress
-          className="flex-1"
-          blocks={unit.blocks}
-          blockProgress={blockProgress}
-          currentIndex={currentIndex}
-        />
-        <button
-          type="button"
-          onClick={requestClose}
-          aria-label="Cerrar"
-          className="glass-fill glass-edge flex h-9 w-9 items-center justify-center rounded-full border text-fg"
-        >
-          <X size={22} strokeWidth={1.75} />
-        </button>
-      </div>
+      <PlayerHeader
+        unit={unit}
+        blockProgress={blockProgress}
+        currentIndex={currentIndex}
+        onJumpBack={setCurrentIndex}
+        onClose={requestClose}
+        className="px-4"
+      />
 
-      {/* Body: tap zones a los costados + bloque. El video 9:16 llena la altura
-          disponible debajo del marcador (aspect-[9/16] centrado). */}
-      <div className="relative flex min-h-0 flex-1 items-center">
-        <button
-          type="button"
-          aria-label="Bloque anterior"
-          onClick={goPrev}
-          // TASK 2: en video, zonas IG-style más anchas (30%) para navegar;
-          // el centro (40%) queda para el play/pause del propio video.
-          className={cn(
-            "absolute inset-y-0 left-0 z-10 focus-visible:outline-none",
-            isVideoBlock ? "w-[30%]" : "w-[15%]",
-          )}
-        />
-        <button
-          type="button"
-          aria-label="Siguiente bloque"
-          onClick={goNext}
-          className={cn(
-            "absolute inset-y-0 right-0 z-10 focus-visible:outline-none",
-            isVideoBlock ? "w-[30%]" : "w-[15%]",
-          )}
-        />
+      {/* Body. Los gestos son aceleradores de los botones de abajo: en video hay zonas
+          IG-style de 30 % por lado (el centro es el play/pause); en el resto el toque
+          en el 15 % lateral navega, salvo que caiga sobre algo interactivo. */}
+      <div className="relative flex min-h-0 flex-1 items-center" onClick={isVideoBlock ? undefined : onEdgeTap}>
+        {isVideoBlock && (
+          <>
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-hidden
+              aria-label="Bloque anterior"
+              onClick={goPrev}
+              className="absolute inset-y-0 left-0 z-10 w-[30%] focus-visible:outline-none"
+            />
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-hidden
+              aria-label="Siguiente bloque"
+              onClick={goNext}
+              className="absolute inset-y-0 right-0 z-10 w-[30%] focus-visible:outline-none"
+            />
+          </>
+        )}
         <div
           // Video 9:16 se centra; text/quiz/reflection LLENAN el alto (TASK 3:
           // el BlockScreenLayout provee su propio gradient + padding + scroll).
@@ -197,6 +196,7 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
             tone={unit.narrative_tone}
             className="h-full w-full"
           >
+            <BlockActionProvider value={setAction}>
             <BlockRenderer
               block={currentBlock}
               dimensionCode={unit.dimension_code}
@@ -208,17 +208,34 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
               onSubmitReflection={onSubmitReflection}
               onAdvance={goNext}
             />
+            </BlockActionProvider>
           </BlockTransition>
         </div>
       </div>
 
-      {/* Footer: hint la primera vez (tap zones). */}
-      <div className="flex h-10 items-center justify-center gap-3">
-        {showHint && !isVideoBlock && (
-          <p className="font-sans text-xs text-fg-muted">Tocá los costados para avanzar</p>
-        )}
-      </div>
+      {showHint && !isVideoBlock && (
+        <p className="px-4 pb-1 text-center font-sans text-xs text-fg-muted">
+          También podés tocar los costados para avanzar
+        </p>
+      )}
+      <PlayerFooter
+        action={action}
+        required={currentBlock.required}
+        canAdvance={canAdvance}
+        isFirst={currentIndex === 0}
+        onPrev={goPrev}
+        onNext={goNext}
+        className="px-4 pb-4 pt-2"
+      />
     </div>
+  );
+  const stage = blockStage(unit, currentBlock);
+  const content = stage ? (
+    <UnitStage theme={stage.theme} boost={stage.boost} dimensionCode={unit.dimension_code}>
+      {screen}
+    </UnitStage>
+  ) : (
+    screen
   );
 
   return (

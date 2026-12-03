@@ -5,10 +5,10 @@ import { HexIcon } from "@/components/ui/hex-icon";
 import { cn } from "@/lib/utils";
 
 import { useTemplateFrame } from "./frame-context";
-import { SourceLine, STACK, TemplateDots, TemplateEyebrow, TemplateSaveTip, type TemplateProps } from "./parts";
+import { GLASS_SURFACE, STACK, TemplateEyebrow, TemplateFooter, type TemplateProps } from "./parts";
 import { EMPHASIS } from "./style";
 
-/** Tip: HexIcon de la dimensión + acción corta. Apaisado: ícono a la izquierda. */
+/** Tip (registro `aire`): HexIcon de la dimensión + acción corta. Apaisado: ícono a la izquierda. */
 export function TipTemplate({ block, body, dimensionCode, p }: TemplateProps) {
   const { landscape } = useTemplateFrame();
   const size = EMPHASIS[p.emphasis];
@@ -25,23 +25,26 @@ export function TipTemplate({ block, body, dimensionCode, p }: TemplateProps) {
     <>
       {block.variant === "reflection" ? (
         // "Tu práctica": checklist interactivo; ya trae su propio "guardar en mi cuaderno".
-        <PracticeChecklist body={body} blockId={block.id} dimensionCode={dimensionCode} />
+        <div className={cn(GLASS_SURFACE, "p-5")}>
+          <PracticeChecklist body={body} blockId={block.id} dimensionCode={dimensionCode} />
+        </div>
       ) : (
-        <>
-          <MarkdownBody variant={p.t.md} emphasis={p.emphasis} fluid className={size.body}>
-            {body}
-          </MarkdownBody>
-          <TemplateSaveTip block={block} dimensionCode={dimensionCode} prefillText={body} p={p} />
-        </>
+        <MarkdownBody variant={p.t.md} emphasis={p.emphasis} fluid className={size.body}>
+          {body}
+        </MarkdownBody>
       )}
-      <SourceLine block={block} p={p} />
-      <TemplateDots p={p} />
+      <TemplateFooter
+        block={block}
+        fullCitation={p.untagged}
+        dimensionCode={dimensionCode}
+        saveText={block.variant === "reflection" ? undefined : body}
+      />
     </>
   );
 
   return (
     <div className={STACK}>
-      <TemplateEyebrow label={block.eyebrow} p={p} />
+      <TemplateEyebrow label={block.eyebrow} />
       {landscape ? (
         <div className="flex items-center gap-[clamp(1.5rem,6cqmin,3rem)]">
           {iconEl}

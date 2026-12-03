@@ -476,8 +476,9 @@
 .hugie--celebrando .hugie-ring { border-color: rgba(232, 160, 48, 0.6); animation: hugie-ripple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 .hugie--celebrando .hugie-ring.r2 { border-color: rgba(74, 122, 84, 0.5); animation-delay: 1s; }
 
-/* Tema oscuro: cuenco carbón (variante "Oscuro" del artefacto). */
-[data-theme="dark"] .hugie:not(.hugie--bare) {
+/* Tema oscuro: cuenco carbón (variante "Oscuro" del artefacto). No aplica dentro de un
+   escenario claro de unit, aunque la app esté en oscuro. */
+[data-theme="dark"] .hugie:not(.hugie--bare):not(.unit-stage[data-theme="light"] .hugie) {
   --rim: 22, 20, 18;
   background: radial-gradient(circle at 50% 35%, #1f1d1b 0%, #121110 100%);
   box-shadow:
@@ -485,12 +486,12 @@
     inset 0 calc(var(--s) * -0.012) calc(var(--s) * 0.02) rgba(255, 255, 255, 0.08),
     0 1px 0 rgba(255, 255, 255, 0.06);
 }
-[data-theme="dark"] .hugie:not(.hugie--bare):not(.hugie--celebrando) .hugie-orb {
+[data-theme="dark"] .hugie:not(.hugie--bare):not(.unit-stage[data-theme="light"] .hugie):not(.hugie--celebrando) .hugie-orb {
   box-shadow:
     0 0 calc(var(--s) * 0.16) calc(var(--s) * -0.03) rgba(156, 192, 220, 0.35),
     0 0 calc(var(--s) * 0.1) calc(var(--s) * -0.04) rgba(74, 122, 84, 0.4);
 }
-[data-theme="dark"] .hugie:not(.hugie--bare) .hugie-rim {
+[data-theme="dark"] .hugie:not(.hugie--bare):not(.unit-stage[data-theme="light"] .hugie) .hugie-rim {
   background: radial-gradient(circle, rgba(var(--rim), 0) 60%, rgba(var(--rim), 0.25) 82%, rgba(var(--rim), 0.65) 100%);
 }
 
@@ -604,6 +605,41 @@
 }
 @media (hover: none) { .fx-cursor-glow { display: none; } }
 [data-theme="dark"] .fx-blob { opacity: 0.28; }
+
+/* Fondo vivo dentro de una unit (UnitStage): mismo efecto, a escala del escenario
+   (el marco es el contenedor de tamaño) y con deriva lenta en vez de parallax. */
+.fx-stage { container-type: size; }
+.fx-stage .fx-blob {
+  filter: blur(48px);
+  opacity: 0.35;
+  transform: none;
+  animation: fx-drift 22s ease-in-out infinite;
+}
+[data-theme="dark"] > .fx-stage .fx-blob { opacity: 0.24; }
+.fx-stage .fx-blob-a {
+  width: clamp(240px, 74cqmin, 520px); height: clamp(240px, 74cqmin, 520px); left: -18%; top: 2%;
+  background: color-mix(in srgb, var(--fx-hue, var(--hg-green)) 40%, transparent);
+}
+.fx-stage[data-strong] .fx-blob-a { background: color-mix(in srgb, var(--fx-hue, var(--hg-green)) 55%, transparent); }
+.fx-stage .fx-blob-b {
+  width: clamp(240px, 66cqmin, 480px); height: clamp(240px, 66cqmin, 480px); right: -16%; top: 34%;
+  animation-duration: 26s; animation-delay: -9s;
+}
+.fx-stage .fx-blob-c {
+  width: clamp(240px, 60cqmin, 440px); height: clamp(240px, 60cqmin, 440px); left: 24%; top: 74%;
+  animation-duration: 18s; animation-delay: -5s;
+}
+.fx-stage[data-paused="true"] .fx-blob { animation-play-state: paused; }
+@keyframes fx-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(15px, -10px, 0); }
+  66% { transform: translate3d(-10px, 15px, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .fx-stage .fx-blob { animation: none; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .fx-stage { display: none; } }
+
+/* Línea punteada que une los pasos numerados (StepsTemplate): guiones 4/4. */
+.step-line { background: repeating-linear-gradient(180deg, var(--hg-sage) 0 4px, transparent 4px 8px); }
 
 /* Flotación suave (mockups, orbes) */
 @keyframes fx-float {

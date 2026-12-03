@@ -46,9 +46,9 @@ from __future__ import annotations
 import logging
 import uuid
 from dataclasses import dataclass, field
-from typing import Any, cast
+from typing import Annotated, Any, cast
 
-from pydantic import TypeAdapter, ValidationError
+from pydantic import Field, TypeAdapter, ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -75,9 +75,11 @@ from hg.modules.learning_units.models import (
 from hg.modules.learning_units.schemas import (
     BlockPresentation,
     CitationOut,
+    ClosingMessage,
     FillBlankAnswerCreate,
     LearningUnitCreate,
     MatchingPairCreate,
+    NarrativeTone,
     OrderingItemCreate,
     QuizBlockCreate,
     QuizOptionCreate,
@@ -90,6 +92,7 @@ from hg.modules.learning_units.schemas import (
     QuizQuestionTrueFalseCreate,
     ReflectionBlockCreate,
     TextBlockCreate,
+    TitleEmphasis,
     VideoBlockCreate,
 )
 
@@ -115,6 +118,8 @@ _TEXT_VARIANT_AND_EYEBROW: dict[str, tuple[str, str]] = {
     "text_reflection": ("reflection", "TU PRÁCTICA"),
 }
 
+
+_KNOWN_BLOCK_TYPES = frozenset(t.value for t in UnitBlockType)
 
 # Tags de presentación que el JSON de la unit trae PLANOS a nivel bloque (spec
 # §4.A/C) y que se agrupan en ``text_blocks.presentation``. eyebrow / hero_stat /
@@ -157,9 +162,52 @@ def sanitize_presentation(block: dict[str, Any], slug: str = "?") -> dict[str, A
     return out or None
 
 
+# Campos de unidad que son capa editorial: un valor inválido se descarta con warning
+# en vez de tirar la unit.
+_EDITORIAL_ADAPTERS: dict[str, TypeAdapter[Any]] = {
+    "title_emphasis": TypeAdapter(TitleEmphasis),
+    "closing_message": TypeAdapter(ClosingMessage),
+    "narrative_tone": TypeAdapter(NarrativeTone | None),
+    "keywords": TypeAdapter(Annotated[list[str], Field(max_length=20)] | None),
+}
+
+
+def editorial_fields(unit_dict: dict[str, Any]) -> dict[str, Any]:
+    """``title_emphasis`` / ``closing_message`` / ``narrative_tone`` / ``keywords`` del
+    dict, validados. Solo devuelve los que vienen y son válidos: al actualizar, una clave
+    ausente o inválida conserva lo que ya tenía la unit."""
+    slug = unit_dict.get("slug", "?")
+    out: dict[str, Any] = {}
+    for name, adapter in _EDITORIAL_ADAPTERS.items():
+        if name not in unit_dict:
+            continue
+        try:
+            value = adapter.validate_python(unit_dict[name])
+        except ValidationError as exc:
+            log.warning("  %s: %s inválido — se ignora (%s)", slug, name, exc.errors()[0]["msg"])
+            continue
+        if name == "title_emphasis" and value and value not in unit_dict.get("title", ""):
+            log.warning("  %s: title_emphasis %r no es un fragmento exacto del título — se ignora", slug, value)
+            continue
+        out[name] = value
+    return out
+
+
 class UnitDictError(ValueError):
     """El dict de la unit no cumple el contrato esperado (bloque/pregunta
     desconocido, campo faltante)."""
+
+
+def check_block_types(blocks: list[dict[str, Any]]) -> None:
+    """Falla con un error claro si algún bloque trae un ``type`` que no existe. No se
+    saltea en silencio: la unit quedaría distinta de lo que el equipo escribió."""
+    for position, block in enumerate(blocks, start=1):
+        btype = block.get("type")
+        if btype not in _KNOWN_BLOCK_TYPES:
+            raise UnitDictError(
+                f"tipo de bloque no soportado: {btype!r} en la posición {position}; "
+                "si es una dinámica propuesta, va en borrador_dinamicas.json"
+            )
 
 
 def _translate_question(q: dict[str, Any]) -> QuizQuestionCreateUnion:
@@ -354,6 +402,7 @@ def upsert_unit_from_dict(
     borrador (ver ``sync_units_from_drive``).
     """
     slug = unit_dict["slug"]
+    check_block_types(unit_dict.get("blocks", []))  # antes de borrar nada
     delete_unit_if_exists(db, slug)
 
     unit_detail = create_unit(
@@ -367,6 +416,7 @@ def upsert_unit_from_dict(
             competency_code=unit_dict.get("competency_code"),
             level_code=unit_dict["level_code"],
             estimated_duration_seconds=unit_dict.get("estimated_duration_seconds"),
+            **editorial_fields(unit_dict),
         ),
         db=db,
         _=_SEED_ACTOR,
@@ -422,8 +472,8 @@ def update_unit_in_place(db: Session, unit: LearningUnit, unit_dict: dict[str, A
     emparejados se reescribe completo desde ``unit_dict``; los bloques nuevos se
     crean y los que sobran se eliminan (perdiendo su ``block_progress``).
 
-    Por bloque: video conserva poster/subtítulos/capítulos (sólo se actualizan
-    ``video_url`` y ``eyebrow_label``); reflexión se edita in situ (sus textos
+    Por bloque: video conserva poster/capítulos (se actualizan ``video_url``,
+    ``eyebrow_label`` y, si vienen, ``subtitle_url`` / ``transcript_text``); reflexión se edita in situ (sus textos
     de usuarios sobreviven); quiz conserva la fila del bloque y **recrea sus
     preguntas** (las respuestas de quiz de esas preguntas se pierden y se
     cuentan en el reporte).
@@ -432,10 +482,16 @@ def update_unit_in_place(db: Session, unit: LearningUnit, unit_dict: dict[str, A
     lo que impediría publicarla — si la unit estaba publicada y hay errores, el
     caller decide (típicamente rollback para no degradar una unit en uso).
     """
+    check_block_types(unit_dict.get("blocks", []))
     report = InPlaceReport()
     for f in _UNIT_FIELDS:
         if f in unit_dict:
             setattr(unit, f, unit_dict[f])
+    for name, value in editorial_fields({"title": unit.title, **unit_dict}).items():
+        setattr(unit, name, value)
+    if unit.title_emphasis and unit.title_emphasis not in unit.title:
+        log.warning("  %s: el título cambió y title_emphasis ya no está en él — se quita", unit.slug)
+        unit.title_emphasis = None
     unit.updated_at = func.now()
     db.flush()
 
@@ -523,6 +579,11 @@ def _rewrite_block_content(
     if isinstance(row, VideoBlock):
         row.video_url = payload.video_url
         row.eyebrow_label = payload.eyebrow_label
+        # Si el JSON no los trae, se conservan los que ya tenga el bloque.
+        if payload.subtitle_url is not None:
+            row.subtitle_url = payload.subtitle_url
+        if payload.transcript_text is not None:
+            row.transcript_text = payload.transcript_text
     elif isinstance(row, TextBlock):
         # Se crea el contenido nuevo (resuelve evidence, valida presentation) y se
         # copia campo a campo a la fila existente, así conserva su id.

@@ -24,6 +24,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import (
+    CHAR,
     Boolean,
     CheckConstraint,
     DateTime,
@@ -106,6 +107,8 @@ class LearningUnit(Base):
             "('active', 'contemplative', 'analytical', 'warm')",
             name="ck_learning_units_narrative_tone",
         ),
+        CheckConstraint("char_length(closing_message) <= 400", name="ck_learning_units_closing_message_len"),
+        CheckConstraint("char_length(title_emphasis) <= 40", name="ck_learning_units_title_emphasis_len"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -145,6 +148,10 @@ class LearningUnit(Base):
     narrative_tone: Mapped[str | None] = mapped_column(String(20))
     # keywords: tags unit-level (search / AI futuro).
     keywords: Mapped[list[str] | None] = mapped_column(JSONB)
+    # UR-05 · vienen del unit.json. closing_message: despedida de Hugie (admite
+    # `{nombre}` y un acento `==…==`). title_emphasis: fragmento literal del título.
+    closing_message: Mapped[str | None] = mapped_column(Text)
+    title_emphasis: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
@@ -592,6 +599,35 @@ class SavedTip(Base):
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     order_index: Mapped[int] = mapped_column(Integer, server_default="0", nullable=False)
     saved_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+
+class UnitContentFeedback(Base):
+    """¿La unit se entendió y sirvió? (UR-05). Sin ``user_id`` a propósito: ver
+    ``content_feedback``. RLS por org; ``org_id`` nunca se reporta."""
+
+    __tablename__ = "unit_content_feedback"
+    __table_args__ = (
+        UniqueConstraint("unit_id", "respondent_hash", name="uq_unit_content_feedback_respondent"),
+        CheckConstraint("char_length(comment) <= 500", name="ck_unit_content_feedback_comment_len"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    org_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    unit_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("learning_units.id", ondelete="CASCADE"), nullable=False
+    )
+    respondent_hash: Mapped[str] = mapped_column(CHAR(64), nullable=False)
+    understood: Mapped[bool | None] = mapped_column(Boolean)
+    useful: Mapped[bool | None] = mapped_column(Boolean)
+    comment: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
 

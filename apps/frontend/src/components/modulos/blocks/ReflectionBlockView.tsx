@@ -5,6 +5,7 @@ import * as React from "react";
 
 import { BlockScreenLayout } from "@/components/modulos/blocks/BlockScreenLayout";
 import { CircularCounter } from "@/components/modulos/blocks/CircularCounter";
+import { useBlockAction } from "@/components/modulos/stage/block-action";
 import { AISoonBadge } from "@/components/shared/AISoonBadge";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -62,6 +63,13 @@ export function ReflectionBlockView({
     }
   }
 
+  // En el player, enviar y avanzar son el botón primario de abajo.
+  const hosted = useBlockAction(
+    isCompleted
+      ? null
+      : { label: submitting ? "Enviando…" : "Enviar", disabled: !canSubmit || submitting, run: () => void submit() },
+  );
+
   if (isCompleted) {
     return (
       <BlockScreenLayout dimensionCode={dimensionCode}>
@@ -69,6 +77,11 @@ export function ReflectionBlockView({
         <Eyebrow accent>{block.eyebrow}</Eyebrow>
         <p className="font-heading text-base text-fg">{prompt}</p>
         {/* Botón "Finalizar": cierra/avanza la unit con un glow verde positivo al click. */}
+        {hosted ? (
+          <p className="flex items-center gap-2 font-sans text-sm font-semibold text-success">
+            <Check size={18} strokeWidth={2} aria-hidden /> Reflexión guardada
+          </p>
+        ) : (
         <button
           type="button"
           onClick={finish}
@@ -80,6 +93,7 @@ export function ReflectionBlockView({
         >
           <Check size={16} strokeWidth={3} /> Finalizar
         </button>
+        )}
       </div>
       </BlockScreenLayout>
     );
@@ -113,9 +127,11 @@ export function ReflectionBlockView({
             {reachedMin ? "Listo para enviar" : `mínimo ${block.min_chars}`} · máx {block.max_chars}
           </span>
         </div>
-        <Button size="sm" onClick={() => void submit()} disabled={!canSubmit || submitting}>
-          {submitting ? "Enviando…" : "Enviar"}
-        </Button>
+        {!hosted && (
+          <Button size="sm" onClick={() => void submit()} disabled={!canSubmit || submitting}>
+            {submitting ? "Enviando…" : "Enviar"}
+          </Button>
+        )}
       </div>
     </div>
     </BlockScreenLayout>
