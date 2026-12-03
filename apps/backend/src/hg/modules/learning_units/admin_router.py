@@ -129,7 +129,15 @@ def update_unit(
     _: User = Depends(require_role("superadmin")),
 ) -> LearningUnitDetail:
     unit = _unit_or_404(db, unit_id)
-    for field, value in body.model_dump(exclude_unset=True).items():
+    changes = body.model_dump(exclude_unset=True)
+    title = changes.get("title") or unit.title
+    emphasis = changes.get("title_emphasis", unit.title_emphasis)
+    if emphasis and emphasis not in title:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="title_emphasis debe ser un fragmento exacto del título",
+        )
+    for field, value in changes.items():
         setattr(unit, field, value)
     unit.updated_at = datetime.now(UTC)
     db.flush()

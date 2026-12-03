@@ -10,11 +10,12 @@ Dos familias de discriminated unions (``Field(discriminator=...)``):
 """
 from __future__ import annotations
 
+from datetime import date as date_type
 from datetime import datetime
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
 
 # ─── Capa visual opcional (Sprint UI Identidad · TASK 12) — backward compat ───
 
@@ -243,6 +244,8 @@ class LearningUnitDetail(BaseModel):
     estimated_duration_seconds: int | None
     narrative_tone: NarrativeTone | None = None
     keywords: list[str] | None = None
+    closing_message: str | None = None
+    title_emphasis: str | None = None
     blocks: list[BlockUnion]
 
 
@@ -395,6 +398,21 @@ class ReflectionSubmitOut(BaseModel):
 _LEVEL_CODE_RE = r"^L[1-6]$"
 
 
+def _blank_to_none(value: object) -> object:
+    """Recorta strings; vacío → ``None``."""
+    return (value.strip() or None) if isinstance(value, str) else value
+
+
+CLOSING_MESSAGE_MAX = 400
+TITLE_EMPHASIS_MAX = 40
+ClosingMessage = Annotated[
+    Annotated[str, Field(max_length=CLOSING_MESSAGE_MAX)] | None, BeforeValidator(_blank_to_none)
+]
+TitleEmphasis = Annotated[
+    Annotated[str, Field(max_length=TITLE_EMPHASIS_MAX)] | None, BeforeValidator(_blank_to_none)
+]
+
+
 class LearningUnitCreate(BaseModel):
     slug: str = Field(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$", min_length=3, max_length=120)
     title: str = Field(min_length=1, max_length=200)
@@ -409,6 +427,14 @@ class LearningUnitCreate(BaseModel):
     estimated_duration_seconds: int | None = Field(default=None, ge=0)
     narrative_tone: NarrativeTone | None = None
     keywords: list[str] | None = Field(default=None, max_length=20)
+    closing_message: ClosingMessage = None
+    title_emphasis: TitleEmphasis = None
+
+    @model_validator(mode="after")
+    def _emphasis_in_title(self) -> LearningUnitCreate:
+        if self.title_emphasis and self.title_emphasis not in self.title:
+            raise ValueError("title_emphasis debe ser un fragmento exacto del título")
+        return self
 
 
 class LearningUnitUpdate(BaseModel):
@@ -422,6 +448,9 @@ class LearningUnitUpdate(BaseModel):
     estimated_duration_seconds: int | None = Field(default=None, ge=0)
     narrative_tone: NarrativeTone | None = None
     keywords: list[str] | None = Field(default=None, max_length=20)
+    closing_message: ClosingMessage = None
+    # Que sea subcadena del título se valida en el handler: el PATCH es parcial.
+    title_emphasis: TitleEmphasis = None
 
 
 class QuizOptionCreate(BaseModel):
@@ -560,3 +589,46 @@ class BlockReorderRequest(BaseModel):
 
 class PublishValidationError(BaseModel):
     errors: list[str]
+
+
+# ─────────────────────────── Feedback de contenido (UR-05) ───────────────────────────
+
+
+class ContentFeedbackIn(BaseModel):
+    """Estado completo de la respuesta (PUT): ``null`` = sin elegir."""
+
+    understood: bool | None = None
+    useful: bool | None = None
+    comment: Annotated[Annotated[str, Field(max_length=500)] | None, BeforeValidator(_blank_to_none)] = None
+
+
+class ContentFeedbackOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    understood: bool | None
+    useful: bool | None
+    comment: str | None
+    updated_at: datetime
+
+
+class ContentFeedbackComment(BaseModel):
+    text: str
+    date: date_type
+
+
+class ContentFeedbackSummaryItem(BaseModel):
+    """Agregado por unit. Nunca incluye org, persona ni hash."""
+
+    unit_id: UUID
+    slug: str
+    title: str
+    dimension_code: str
+    level_code: str
+    pillar_code: str | None
+    unit_number: int | None
+    responses: int
+    understood_yes: int
+    understood_no: int
+    useful_yes: int
+    useful_no: int
+    comments: list[ContentFeedbackComment]

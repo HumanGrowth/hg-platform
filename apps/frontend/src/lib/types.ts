@@ -729,7 +729,40 @@ export interface LearningUnitDetail {
   estimated_duration_seconds: number | null;
   narrative_tone: NarrativeTone | null;
   keywords: string[] | null;
+  /** Despedida de Hugie (UR-05): admite `{nombre}` y un acento `==…==`. */
+  closing_message?: string | null;
+  /** Fragmento literal de `title` que va en color de acento. */
+  title_emphasis?: string | null;
   blocks: Block[];
+}
+
+// ─── Feedback de contenido (UR-05). Anónimo: sin org ni persona. ───
+
+/** Estado completo de la respuesta: `null` = sin elegir. */
+export interface ContentFeedbackIn {
+  understood: boolean | null;
+  useful: boolean | null;
+  comment: string | null;
+}
+
+export interface ContentFeedbackOut extends ContentFeedbackIn {
+  updated_at: string;
+}
+
+export interface ContentFeedbackSummaryItem {
+  unit_id: string;
+  slug: string;
+  title: string;
+  dimension_code: string;
+  level_code: string;
+  pillar_code: string | null;
+  unit_number: number | null;
+  responses: number;
+  understood_yes: number;
+  understood_no: number;
+  useful_yes: number;
+  useful_no: number;
+  comments: { text: string; date: string }[];
 }
 
 export type LearningUnitAttemptStatus = "not_started" | "in_progress" | "completed";

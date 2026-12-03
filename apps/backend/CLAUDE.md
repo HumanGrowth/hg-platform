@@ -65,6 +65,10 @@ Features de AI: `ai_<feature>_enabled` y el cliente de LLM único en `modules/ai
   Pendiente: email "Cambiaste tu contraseña" (no hay plantilla aún).
 - Agregaciones de manager/RRHH: on-demand en `modules/people/service.py` (ADR-0009). Si una consulta
   escala mal, proponer snapshot materializado, no cache en memoria.
+- Feedback de contenido (UR-05): `learning_units/content_feedback.py`. Tabla `unit_content_feedback` **sin
+  `user_id`**: `respondent_hash` = HMAC(`content_feedback_secret`, persona + unit canónica). `org_id` es solo para
+  RLS y nunca se reporta. Sin secreto, 503. `PUT/GET /me/units/{id}/content-feedback` (el PUT exige la unit
+  completada) y `GET /admin/learning-units/content-feedback` (solo superadmin). Nunca lo ven líderes ni RRHH.
 - Scoring de assessment: `modules/assessment/scorers/` con registry por pilar (ADR-0012). Umbrales
   vienen del documento firmado por coaches: no se ajustan sin aprobación.
 - Logging: `structlog` con eventos nombrados (`email.sent`, `email.failed`); sin PII en logs.

@@ -21,6 +21,12 @@ from hg.modules.learning.router import router as learning_router
 from hg.modules.learning_units.admin_router import router as learning_units_admin_router
 from hg.modules.learning_units.assignments_router import admin_router as assignments_admin_router
 from hg.modules.learning_units.assignments_router import me_router as assignments_me_router
+from hg.modules.learning_units.content_feedback_router import (
+    admin_router as content_feedback_admin_router,
+)
+from hg.modules.learning_units.content_feedback_router import (
+    me_router as content_feedback_me_router,
+)
 from hg.modules.learning_units.path_router import router as path_me_router
 from hg.modules.learning_units.router import router as learning_units_router
 from hg.modules.learning_units.tips_router import router as tips_me_router
@@ -68,6 +74,9 @@ router.include_router(community_events_admin_router, prefix="/admin", tags=["adm
 router.include_router(learning_units_router, tags=["learning-units"])
 # Learning Units CMS: /admin/learning-units, /admin/blocks/* (superadmin)
 router.include_router(learning_units_admin_router, prefix="/admin", tags=["admin", "learning-units"])
+# Feedback de contenido (UR-05): anónimo, por unit · resumen solo superadmin
+router.include_router(content_feedback_me_router, prefix="/me", tags=["learning-units"])
+router.include_router(content_feedback_admin_router, prefix="/admin", tags=["admin", "learning-units"])
 # Asignaciones de módulos (cierre-beta TASK 3): /admin/users/{id}/assignments +
 # /admin/assignments/{id} (manager/admin) · /me/assignments (colaborador)
 router.include_router(assignments_admin_router, prefix="/admin", tags=["admin", "assignments"])

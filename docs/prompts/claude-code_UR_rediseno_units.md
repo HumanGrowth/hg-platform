@@ -196,16 +196,18 @@ Hoy las units sin tags siguen por `TextBlockView` con DOM congelado por el test 
    - `ENABLE` + `FORCE ROW LEVEL SECURITY` + `tenant_isolation`; grants a `hg_app` / `hg_superadmin`; `downgrade` completo.
    - `content_feedback_secret` en `hg/config.py`, documentado en `.env.example`. Sin secreto configurado, el endpoint responde 503 controlado (nunca usar un default fijo en producción).
 
-### TASK UR-05 · Backend: migración, contrato y endpoints — ⬜ TODO
+### TASK UR-05 · Backend: migración, contrato y endpoints — ✅ DONE
 
-- [ ] Migración `UR-05` según el modelo de arriba.
-- [ ] Schemas: `closing_message` y `title_emphasis` en el `Create` y en `LearningUnitDetail` (lectura); `ContentFeedbackIn { understood: bool | None, useful: bool | None, comment: str | None }` y `ContentFeedbackOut` (lo mismo + `updated_at`).
-- [ ] `PUT /api/v1/me/units/{unit_id}/content-feedback`: upsert por `(unit_id, respondent_hash)`. Requiere que el usuario tenga un intento **completado** de esa unit (si no, 409). `comment` se recorta y vacío → `null`. `db.flush()`, nunca `commit`.
-- [ ] `GET /api/v1/me/units/{unit_id}/content-feedback`: la respuesta propia (vía hash) para precargar los botones si vuelve a la pantalla; 204/`null` si no hay.
-- [ ] `GET /api/v1/admin/learning-units/content-feedback` (solo superadmin, `get_db_as_superadmin` + `require_role`): por unit → `unit_id`, título, código, `responses`, `understood_yes`, `understood_no`, `useful_yes`, `useful_no`, y los comentarios (texto + fecha, **sin org ni hash**). Filtros: dimensión, nivel, rango de fechas. Orden por defecto: peor `% useful` primero.
-- [ ] Clasificar las rutas en `company/grace_policy.py` (`PUT` probablemente en `GRACE_DENY_REVIEWED`, ya que en gracia no se consume contenido; `GET` propio en `GRACE_ALLOW`; justificá en comentario) y que `test_grace_policy_covers_all_routes` pase.
-- [ ] Tests (`tests/test_unit_content_feedback.py`): upsert idempotente, cambiar la respuesta, sin intento completado → 409, aislamiento RLS entre orgs, el agregado no expone org ni hash, comentario > 500 → 422, legacy y reemplazo cuentan como la misma unit, test de integración con el rol restringido (landmine del `commit()`).
-- [ ] `lib/types.ts` + `lib/api.ts` (`apiGetContentFeedback`, `apiPutContentFeedback`, `apiAdminContentFeedbackSummary`) sincronizados en el mismo commit.
+- [x] Migración `UR-05` según el modelo de arriba.
+- [x] Schemas: `closing_message` y `title_emphasis` en el `Create` y en `LearningUnitDetail` (lectura); `ContentFeedbackIn { understood: bool | None, useful: bool | None, comment: str | None }` y `ContentFeedbackOut` (lo mismo + `updated_at`).
+- [x] `PUT /api/v1/me/units/{unit_id}/content-feedback`: upsert por `(unit_id, respondent_hash)`. Requiere que el usuario tenga un intento **completado** de esa unit (si no, 409). `comment` se recorta y vacío → `null`. `db.flush()`, nunca `commit`.
+- [x] `GET /api/v1/me/units/{unit_id}/content-feedback`: la respuesta propia (vía hash) para precargar los botones si vuelve a la pantalla; 204/`null` si no hay.
+- [x] `GET /api/v1/admin/learning-units/content-feedback` (solo superadmin, `get_db_as_superadmin` + `require_role`): por unit → `unit_id`, título, código, `responses`, `understood_yes`, `understood_no`, `useful_yes`, `useful_no`, y los comentarios (texto + fecha, **sin org ni hash**). Filtros: dimensión, nivel, rango de fechas. Orden por defecto: peor `% useful` primero.
+- [x] Clasificar las rutas en `company/grace_policy.py` (`PUT` probablemente en `GRACE_DENY_REVIEWED`, ya que en gracia no se consume contenido; `GET` propio en `GRACE_ALLOW`; justificá en comentario) y que `test_grace_policy_covers_all_routes` pase.
+- [x] Tests (`tests/test_unit_content_feedback.py`): upsert idempotente, cambiar la respuesta, sin intento completado → 409, aislamiento RLS entre orgs, el agregado no expone org ni hash, comentario > 500 → 422, legacy y reemplazo cuentan como la misma unit, test de integración con el rol restringido (landmine del `commit()`).
+- [x] `lib/types.ts` + `lib/api.ts` (`apiGetContentFeedback`, `apiPutContentFeedback`, `apiAdminContentFeedbackSummary`) sincronizados en el mismo commit.
+
+> **Notas:** PUT en GRACE_DENY_REVIEWED (en gracia no se consume contenido) y GET propio en GRACE_ALLOW. Si la unit se reemplaza después de responder, la respuesta vieja se encuentra por el hash de la unit anterior y se muda a la vigente al editarla.
 
 ### TASK UR-06 · Frontend: cierre con Hugie y feedback — ⬜ TODO
 
@@ -375,7 +377,7 @@ Si un test ya fallaba antes del cambio, decilo explícitamente; no lo arregles e
 | UR-02 Plantillas de texto | ✅ |
 | UR-03 Flag para units sin presentation | ✅ |
 | UR-04 Chrome del player y apertura | ✅ |
-| UR-05 Backend de cierre y feedback | ⬜ |
+| UR-05 Backend de cierre y feedback | ✅ |
 | UR-06 Cierre con Hugie y feedback | ⬜ |
 | UR-07 Admin | ⬜ |
 | UR-08 Importador | ⬜ |

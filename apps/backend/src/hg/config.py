@@ -56,6 +56,10 @@ class Settings(BaseSettings):
     leads_inbox: str = "admin@humangrowth.io"  # notificaciones internas (contact form)
     ai_recommendations_enabled: bool = False  # Plan de Acción · sugerencias AI (TASK 5.4)
 
+    # Feedback de contenido (UR-05): clave del HMAC que reemplaza al user_id. Sin default:
+    # vacío = los endpoints responden 503. Rotarla rompe el vínculo con respuestas previas.
+    content_feedback_secret: str = ""
+
     # Soporte (ADR-0015)
     support_inbox: str = "admin@humangrowth.io"  # notificación interna de tickets nuevos
     support_public_rate_per_ip_hour: int = 5  # tickets públicos por IP y hora

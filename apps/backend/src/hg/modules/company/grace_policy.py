@@ -47,6 +47,7 @@ GRACE_ALLOW: Final[frozenset[Route]] = frozenset(
         ("GET", "/me/badges"),
         ("GET", "/me/consent"),
         ("GET", "/me/notification-preferences"),
+        ("GET", "/me/units/{unit_id}/content-feedback"),  # UR-05: solo lee la respuesta propia
         ("GET", "/me/behavior-feedback"),
         ("GET", "/me/pillar-feedback"),
         ("GET", "/assessment/me/radar"),
@@ -111,6 +112,7 @@ GRACE_DENY_REVIEWED: Final[frozenset[Route]] = frozenset(
         ("PUT", "/admin/custom-paths/{custom_path_id}/items"),
         ("DELETE", "/admin/invitations/{invitation_id}"),
         ("POST", "/admin/learning-units"),
+        ("GET", "/admin/learning-units/content-feedback"),  # superadmin (exento de gracia)
         ("DELETE", "/admin/learning-units/{unit_id}"),
         ("PATCH", "/admin/learning-units/{unit_id}"),
         ("POST", "/admin/learning-units/{unit_id}/blocks"),
@@ -194,6 +196,8 @@ GRACE_DENY_REVIEWED: Final[frozenset[Route]] = frozenset(
         ("POST", "/me/tips/reorder"),
         ("DELETE", "/me/tips/{tip_id}"),
         ("PATCH", "/me/tips/{tip_id}"),
+        # UR-05: en gracia no se consume contenido, así que tampoco se opina sobre él.
+        ("PUT", "/me/units/{unit_id}/content-feedback"),
         ("GET", "/modulos/by-dimension"),
         ("GET", "/modulos/feed"),
         ("GET", "/modulos/{slug}"),
