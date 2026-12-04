@@ -188,7 +188,8 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
           focusMode
             ? "grid-cols-1 place-items-center"
             : isVideoBlock
-              ? "grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(220px,1fr)_auto_280px]"
+              ? // Laterales iguales: el video queda en el centro real de la pantalla.
+                "grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[240px_minmax(0,1fr)_240px] xl:grid-cols-[260px_minmax(0,1fr)_260px]"
               : "grid-cols-[1fr_280px]",
         )}
       >

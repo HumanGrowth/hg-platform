@@ -36,12 +36,12 @@ export function VideoContextPanel({
   const chapters: Chapter[] = block.chapters ?? [];
   const active = chapters.reduce<Chapter | null>((acc, c) => (currentTime >= c.start_sec ? c : acc), null);
   return (
-    <aside aria-label="Sobre este video" className={cn(GLASS_SURFACE, "flex min-h-0 flex-col gap-4 overflow-y-auto p-5", className)}>
+    <aside aria-label="Sobre este video" className={cn(GLASS_SURFACE, "flex min-h-0 flex-col gap-4 overflow-y-auto p-4", className)}>
       <div className="flex flex-col gap-1.5">
         <Eyebrow className="text-link">
           {block.eyebrow_label || "Video"} · Paso {index + 1} de {unit.blocks.length}
         </Eyebrow>
-        <h2 className="font-heading text-lg font-semibold leading-snug text-fg">{unit.title}</h2>
+        <h2 className="font-heading text-base font-semibold leading-snug text-fg">{unit.title}</h2>
         {block.duration_seconds > 0 && (
           <p className="font-sans text-sm text-fg-muted">Duración {fmt(block.duration_seconds)}</p>
         )}
