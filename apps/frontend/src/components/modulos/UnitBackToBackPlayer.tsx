@@ -9,6 +9,8 @@ import { BlockTransition } from "@/components/modulos/BlockTransition";
 import { CHIP, PlayerFooter, PlayerHeader } from "@/components/modulos/PlayerChrome";
 import { BlockActionProvider, type BlockAction } from "@/components/modulos/stage/block-action";
 import { blockLabel } from "@/components/modulos/stage/block-labels";
+import { VideoBridgeContext, type VideoBridge } from "@/components/modulos/stage/video-bridge";
+import { VideoContextPanel } from "@/components/modulos/VideoContextPanel";
 import { blockStage } from "@/components/modulos/stage/block-stage";
 import { UnitStage } from "@/components/modulos/stage/UnitStage";
 import { UnitCompletionCard } from "@/components/modulos/UnitCompletionCard";
@@ -35,6 +37,20 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
   const [focusMode, setFocusMode] = React.useState(false);
   const [showCompletion, setShowCompletion] = React.useState(false);
   const [action, setAction] = React.useState<BlockAction | null>(null);
+  // Columna de contexto del video: tiempo actual y salto a capítulos.
+  const [videoTime, setVideoTime] = React.useState(0);
+  const seekRef = React.useRef<((seconds: number) => void) | null>(null);
+  const [canSeek, setCanSeek] = React.useState(false);
+  const bridge = React.useMemo<VideoBridge>(
+    () => ({
+      onTime: (t) => setVideoTime(Math.floor(t)),
+      registerSeek: (seek) => {
+        seekRef.current = seek;
+        setCanSeek(seek !== null);
+      },
+    }),
+    [],
+  );
 
   const currentBlock = unit.blocks[currentIndex];
   const isVideoBlock = currentBlock.block_type.startsWith("video_");
@@ -57,6 +73,8 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
   function upsertProgress(bp: BlockProgressOut) {
     setBlockProgress((prev) => [...prev.filter((p) => p.unit_block_id !== bp.unit_block_id), bp]);
   }
+
+  React.useEffect(() => setVideoTime(0), [currentIndex]);
 
   function goNext() {
     if (!canAdvance) return;
@@ -163,31 +181,48 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
         />
       )}
 
-      <div className={cn("grid min-h-0 gap-6", focusMode ? "flex-1 grid-cols-1 place-items-center" : "flex-1 grid-cols-[1fr_280px]")}>
+      <div
+        className={cn(
+          // Una fila con alto definido: el video se mide contra ella y nunca pisa los botones.
+          "grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] gap-6",
+          focusMode
+            ? "grid-cols-1 place-items-center"
+            : isVideoBlock
+              ? // Laterales iguales: el video queda en el centro real de la pantalla.
+                "grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[240px_minmax(0,1fr)_240px] xl:grid-cols-[260px_minmax(0,1fr)_260px]"
+              : "grid-cols-[1fr_280px]",
+        )}
+      >
+        {"video_url" in currentBlock && !focusMode && (
+          <VideoContextPanel
+            unit={unit}
+            block={currentBlock}
+            index={currentIndex}
+            currentTime={videoTime}
+            onSeek={canSeek ? (sec) => seekRef.current?.(sec) : null}
+            className="hidden max-h-full self-start lg:flex"
+          />
+        )}
         <div
           className={cn(
-            "min-w-0 min-h-0",
-            // Video 9:16 vertical (TASK 2 · full-bleed): panel portrait alto
-            // (85vh, más inmersivo) y ancho derivado por el aspect; el
-            // VideoBlockView (h-full) lo llena con object-cover. Sin borde ni
-            // redondeo → edge-to-edge estilo Reels.
+            "min-h-0 min-w-0",
             isVideoBlock
-              ? // TASK 2 · full-bleed 9:16 edge-to-edge. `max-h-full` lo capa a la
-                // altura disponible (100vh − nav) para que quepa sin scroll.
-                "mx-auto aspect-[9/16] h-[85vh] max-h-full self-start overflow-hidden bg-black"
-              : // TASK 3: sin card/borde — el BlockScreenLayout (h-full + overflow-y-auto)
-                // scrollea el texto largo adentro; el botón "Siguiente" no se mueve.
+              ? // 9:16 a la altura disponible; el ancho sale de la proporción.
+                "aspect-[9/16] h-full max-w-full justify-self-center overflow-hidden rounded-glass bg-black"
+              : // El BlockScreenLayout (h-full + overflow-y-auto) scrollea el texto largo adentro.
                 "h-full overflow-hidden rounded-glass",
             !isVideoBlock && focusMode && "w-full max-w-2xl",
           )}
         >
-          {stage && !isVideoBlock ? (
-            <UnitStage theme={stage.theme} boost={stage.boost} dimensionCode={unit.dimension_code}>
-              {blockEl}
-            </UnitStage>
-          ) : (
-            blockEl
-          )}
+          <VideoBridgeContext.Provider value={isVideoBlock ? bridge : null}>
+            {stage && !isVideoBlock ? (
+              <UnitStage theme={stage.theme} boost={stage.boost} dimensionCode={unit.dimension_code}>
+                {blockEl}
+              </UnitStage>
+            ) : (
+              blockEl
+            )}
+          </VideoBridgeContext.Provider>
         </div>
 
         {!focusMode && (

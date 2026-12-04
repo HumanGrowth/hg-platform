@@ -100,3 +100,26 @@ describe("toque lateral en mobile", () => {
     vi.restoreAllMocks();
   });
 });
+
+describe("video en escritorio", () => {
+  const video = {
+    id: "v", position: 1, required: false, block_type: "video_intro", video_url: "https://x/v.mp4", poster_url: null,
+    duration_seconds: 72, subtitle_url: null, transcript_text: "Hola equipo.", eyebrow_label: "VIDEO 1",
+    chapters: [{ start_sec: 0, label: "Inicio" }, { start_sec: 30, label: "Cómo pedirlo" }],
+  } as Block;
+
+  it("columna de contexto con capítulos y transcripción; el video sigue la altura de la fila", () => {
+    const { container } = render(
+      <UnitBackToBackPlayer unit={unitOf([video, textBlock("t")])} attempt={done(["v"])} onClose={() => {}} />,
+    );
+    const panel = screen.getByRole("complementary", { name: "Sobre este video" });
+    expect(panel.textContent).toContain("VIDEO 1 · Paso 1 de 2");
+    expect(screen.getByRole("button", { name: /Cómo pedirlo/ })).toBeTruthy();
+    expect(screen.getByText("Transcripción")).toBeTruthy();
+    const frame = container.querySelector("video")!.closest(".aspect-\\[9\\/16\\]")!;
+    expect(frame.className).toContain("h-full");
+    expect(frame.className).not.toContain("85vh");
+    fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
+    expect(screen.queryByRole("complementary", { name: "Sobre este video" })).toBeNull();
+  });
+});

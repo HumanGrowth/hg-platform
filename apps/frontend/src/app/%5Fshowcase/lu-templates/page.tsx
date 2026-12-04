@@ -9,6 +9,8 @@ import { UnitCompletionCard } from "@/components/modulos/UnitCompletionCard";
 import { UnitOpeningScreen } from "@/components/modulos/UnitOpeningScreen";
 import { UnitBackToBackPlayer } from "@/components/modulos/UnitBackToBackPlayer";
 import { UnitStoriesPlayer } from "@/components/modulos/UnitStoriesPlayer";
+import { SpatialCanvas } from "@/components/glass/SpatialCanvas";
+import { useImmersive } from "@/lib/immersive-store";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import type { Block, LearningUnitAttempt, LearningUnitDetail, TextBlock } from "@/lib/types";
 
@@ -17,7 +19,7 @@ import type { Block, LearningUnitAttempt, LearningUnitDetail, TextBlock } from "
  * Monta el `UnitStoriesPlayer` REAL (9:16) con fixtures: una unit "vieja" sin
  * tags (se ve como siempre) y una "taggeada" (stat verde, quote, steps, tip).
  *
- *   /_showcase/lu-templates?unit=old|tagged|long&block=0..N&player=stories|btb|auto|opening|completion
+ *   /_showcase/lu-templates?unit=old|tagged|long&block=0..N&player=stories|btb|auto|shell|opening|completion
  *
  * `player=auto` replica el switch de `ModuloDetailView` (breakpoint 769px) y, en
  * desktop, la cadena de alturas del shell glass (`SpatialCanvas`: main con
@@ -133,7 +135,29 @@ const LONG: Block[] = [
   }),
 ];
 
-const UNITS: Record<string, Block[]> = { old: OLD, tagged: TAGGED, long: LONG };
+// ── Unit con VIDEO: capítulos y transcripción para la columna de contexto (escritorio) ──
+const VIDEO: Block[] = [
+  {
+    id: "v1",
+    position: 1,
+    required: false,
+    block_type: "video_intro",
+    video_url: "/showcase/video-sin-archivo.mp4",
+    poster_url: null,
+    duration_seconds: 72,
+    subtitle_url: null,
+    transcript_text: "Hoy vamos a hablar de cómo pedir feedback.\nNo se trata de esperar a la evaluación anual.",
+    eyebrow_label: "VIDEO 1",
+    chapters: [
+      { start_sec: 0, label: "Por qué importa" },
+      { start_sec: 24, label: "Cómo pedirlo" },
+      { start_sec: 51, label: "Qué hacer después" },
+    ],
+  },
+  ...TAGGED,
+];
+
+const UNITS: Record<string, Block[]> = { old: OLD, tagged: TAGGED, long: LONG, video: VIDEO };
 
 function makeUnit(blocks: Block[], dimension_code: string): LearningUnitDetail {
   return {
@@ -208,6 +232,7 @@ function Player() {
     );
   }
   if (mode === "opening") return <UnitOpeningScreen unit={unit} onStart={() => {}} />;
+  if (mode === "shell") return <InShell unit={unit} attempt={attempt} />;
   if (mode === "btb" || mode === "auto") return <DesktopOrStories unit={unit} attempt={attempt} force={mode === "btb"} />;
   return <UnitStoriesPlayer unit={unit} attempt={attempt} onClose={() => {}} />;
 }
@@ -249,6 +274,25 @@ function Gallery({ dark }: { dark: boolean }) {
         </section>
       ))}
     </main>
+  );
+}
+
+/** El shell real de la app (`SpatialCanvas`) con la unit abierta en modo inmersivo. */
+function InShell({ unit, attempt }: { unit: LearningUnitDetail; attempt: LearningUnitAttempt }) {
+  const isDesktop = useMediaQuery("(min-width: 769px)");
+  useImmersive();
+  return (
+    <div className="flex h-dvh flex-col overflow-hidden">
+      <SpatialCanvas>
+        {isDesktop ? (
+          <main className="mx-auto flex h-full w-full max-w-app flex-col px-6 py-6">
+            <UnitBackToBackPlayer unit={unit} attempt={attempt} onClose={() => {}} />
+          </main>
+        ) : (
+          <UnitStoriesPlayer unit={unit} attempt={attempt} onClose={() => {}} />
+        )}
+      </SpatialCanvas>
+    </div>
   );
 }
 

@@ -11,6 +11,7 @@ import { UserMenu } from "@/components/nav/UserMenu";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { useAuthStore } from "@/lib/auth-store";
 import { getPageHeader, isModulePlayback } from "@/lib/glass/page-headers";
+import { useIsImmersive } from "@/lib/immersive-store";
 import { cn } from "@/lib/utils";
 
 // Perfil, equipo y modo admin se agrupan en UN botón del dock que despliega
@@ -81,7 +82,10 @@ export function SpatialCanvas({ children }: { children: React.ReactNode }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [groupOpen]);
   const header = getPageHeader(pathname);
-  const playing = isModulePlayback(pathname);
+  // Unit abierta: por la ruta o porque la vista lo pide (el launcher de /modulos abre
+  // la unit sin cambiar la URL). Sin barra ni dock, la unit ocupa toda la pantalla.
+  const immersive = useIsImmersive();
+  const playing = isModulePlayback(pathname) || immersive;
 
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
@@ -118,13 +122,19 @@ export function SpatialCanvas({ children }: { children: React.ReactNode }) {
       {/* Canvas — el contenido REAL de cada page (mismo children que antes). */}
       <main
         className={cn(
-          "relative z-0 flex-1 overflow-y-auto px-3 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:px-8",
-          playing ? "pt-3 md:pt-4" : "pt-24 md:pt-28",
+          "relative z-0 flex-1 overflow-y-auto",
+          // Fuera de una unit, el padding deja lugar a la barra flotante de arriba (~48 px +
+          // su margen) y al dock de abajo.
+          playing
+            ? "px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 md:px-8 md:pt-4"
+            : "px-3 pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-[4.5rem] md:px-8 md:pt-20",
         )}
       >
         {children}
       </main>
 
+      {!playing && (
+      <>
       {/* Floating dock — reemplaza SideNav + BottomNav, misma navegación real.
           Los ítems de gestión personal (perfil / equipo / modo admin) viven en
           un solo botón que despliega una lista. */}
@@ -212,6 +222,8 @@ export function SpatialCanvas({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 }
