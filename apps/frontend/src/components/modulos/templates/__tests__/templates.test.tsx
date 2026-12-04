@@ -338,6 +338,7 @@ describe("cifra y vidrio", () => {
   it("un valor largo baja de escala para entrar en una línea", () => {
     expect(statSizeClass("79%")).toContain("37cqmin");
     expect(statSizeClass("3 de cada 4")).toContain("14cqmin");
+    expect(statSizeClass("58%", true)).toContain("22cqw"); // apaisado: limitado por el ancho
   });
   it("text_reflection: el checklist de práctica va sobre vidrio", () => {
     const b = text({ block_type: "text_reflection", variant: "reflection", body: "1. Una\n2. Dos" }, { tone: "cream" });

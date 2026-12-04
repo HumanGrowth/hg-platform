@@ -27,7 +27,7 @@ export function StatTemplate({ block, body, dimensionCode, p }: TemplateProps) {
       value={hero.value}
       label={hero.label}
       dimensionCode={dimensionCode}
-      valueClassName={cn("font-display", statSizeClass(hero.value), "leading-none", p.accent.text)}
+      valueClassName={cn("font-display", statSizeClass(hero.value, landscape), "leading-none", p.accent.text)}
       labelClassName={cn("font-heading text-[length:clamp(1rem,5.4cqmin,1.75rem)] font-medium", p.t.fg)}
     />
   );

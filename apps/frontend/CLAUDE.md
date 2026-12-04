@@ -65,6 +65,10 @@ axios · TanStack Query · Recharts · framer-motion · hls.js · lucide-react �
   toca. Dentro del escenario se usan tokens, no `dark:` (el tema se fija por subárbol). Texto chico sobre los blobs:
   `text-fg`, `text-fg-muted`, `text-link` y `text-accent` (medidos en `stage-contrast.test.ts`); el ink de dimensión,
   solo en la cifra.
+- Modo inmersivo: mientras una unit está abierta, `ModuloDetailView` llama a `useImmersive()` (`lib/immersive-store.ts`) y
+  `SpatialCanvas` esconde la barra de arriba y el dock. No depender de la URL: el launcher de `/modulos` abre units sin
+  cambiarla. En escritorio, el video 9:16 toma la altura de la fila y la columna `VideoContextPanel` muestra capítulos
+  (con salto, vía `VideoBridgeContext`) y transcripción.
 - Player de units: `PlayerChrome` compartido (progreso segmentado, cerrar, «Volver», primario). Un bloque con envío lo
   publica con `useBlockAction` y el player lo dibuja abajo; nunca avanza solo. En video, 9:16 full-bleed, autoplay con
   fallback muted + hint y zonas laterales; en el resto el toque lateral es solo un acelerador.

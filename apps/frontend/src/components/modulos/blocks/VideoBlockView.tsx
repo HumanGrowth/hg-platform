@@ -16,6 +16,7 @@ import {
 import * as React from "react";
 
 import { ChapterList } from "@/components/modulos/blocks/ChapterList";
+import { useVideoBridge } from "@/components/modulos/stage/video-bridge";
 import { useShouldAnimate } from "@/lib/motion/useShouldAnimate";
 import { dimensionStyle } from "@/lib/dimension-styles";
 import { cn } from "@/lib/utils";
@@ -87,6 +88,18 @@ export function VideoBlockView({ block, isCompleted, onCompleteBlock, dimensionC
   const [scrubbing, setScrubbing] = React.useState(false); // engrosa barra + thumb al arrastrar
   const [showChapters, setShowChapters] = React.useState(false);
   const [seekFeedback, setSeekFeedback] = React.useState<{ dir: number; id: number } | null>(null);
+
+  // Player de escritorio: la columna de contexto sigue el tiempo y salta a capítulos.
+  const bridge = useVideoBridge();
+  React.useEffect(() => {
+    if (!bridge) return;
+    bridge.registerSeek((sec) => {
+      if (!videoRef.current) return;
+      videoRef.current.currentTime = sec;
+      setCurrentTime(sec);
+    });
+    return () => bridge.registerSeek(null);
+  }, [bridge]);
 
   const stateRef = React.useRef<PlayerState>(state);
   stateRef.current = state;
@@ -348,6 +361,7 @@ export function VideoBlockView({ block, isCompleted, onCompleteBlock, dimensionC
         onTimeUpdate={(e) => {
           const t = e.currentTarget.currentTime;
           setCurrentTime(t);
+          bridge?.onTime(t);
           // A los 10s el bloque se marca completo → habilita "Siguiente" sin
           // exigir ver todo el video. (Videos <10s completan en onEnded.)
           if (!completedFiredRef.current && !isCompleted && t >= NEXT_ENABLE_SECONDS) {

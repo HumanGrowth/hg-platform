@@ -135,8 +135,14 @@ export const EMPHASIS = {
 
 /** Cifra del registro `dato`: ≈ 150 px en un marco de 405 px; baja si el valor es largo
  * ("3 de cada 4") para que entre en una línea. */
-export function statSizeClass(value: string): string {
+export function statSizeClass(value: string, landscape = false): string {
   const n = value.trim().length;
+  // Apaisado: la cifra comparte el ancho con el texto (columna 5/12), escala menor.
+  if (landscape) {
+    if (n <= 4) return "text-[length:clamp(3.5rem,min(20cqmin,22cqw),9rem)]";
+    if (n <= 7) return "text-[length:clamp(2.75rem,min(13cqmin,13cqw),6rem)]";
+    return "text-[length:clamp(2rem,min(9cqmin,9cqw),4.5rem)]";
+  }
   if (n <= 4) return "text-[length:clamp(5rem,min(37cqmin,28cqh),12rem)]";
   if (n <= 7) return "text-[length:clamp(3.75rem,min(22cqmin,18cqh),8rem)]";
   return "text-[length:clamp(2.5rem,min(14cqmin,12cqh),5.5rem)]";

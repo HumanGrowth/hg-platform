@@ -13,6 +13,7 @@ import { Card } from "@/components/ui/card";
 import { EmptyRing } from "@/components/EmptyRing";
 import { apiGetAttempt, apiGetModulo, apiStartAttempt } from "@/lib/api";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
+import { useImmersive } from "@/lib/immersive-store";
 import { toast } from "@/lib/toast-store";
 import type { LearningUnitAttempt, LearningUnitDetail } from "@/lib/types";
 
@@ -50,6 +51,8 @@ export function ModuloDetailView({
   const [started, setStarted] = React.useState(false);
   const [starting, setStarting] = React.useState(false);
   const isDesktop = useMediaQuery("(min-width: 769px)");
+  // Apertura, player y cierre: el shell esconde su barra y su dock.
+  useImmersive(status === "ok");
 
   const load = React.useCallback(async () => {
     setStatus("loading");
