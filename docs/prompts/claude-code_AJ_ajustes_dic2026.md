@@ -187,11 +187,11 @@ Al terminar el último bloque: `docs/screenshots/AJ/RESUMEN.md` con el resumen d
 - [x] El texto sigue siendo fijo (sin AI). Respeta `prefers-reduced-motion` (el orbe queda quieto por CSS en `globals.css`).
 - [x] No mostrar `AISoonBadge` acá (no es un punto de AI).
 
-**AJ-A04 — Mi Ruta: solo los próximos 5 hitos** `⬜`
-- [ ] En `PathRoute`, mostrar solo los 5 milestones siguientes no alcanzados, tanto en las marcas de la barra como en la línea de pasos. Constante `NEXT_MILESTONES_VISIBLE = 5`.
-- [ ] Botón «Ver todos los hitos» que expande la lista completa (estado local, sin persistir).
-- [ ] Los hitos alcanzados siguen contando en el % de progreso.
-- [ ] Test: con 12 milestones pendientes se ven 5; al expandir, 12.
+**AJ-A04 — Mi Ruta: solo los próximos 5 hitos** `✅ DONE`
+- [x] En `PathRoute`, mostrar solo los 5 milestones siguientes no alcanzados, tanto en las marcas de la barra como en la línea de pasos. Constante `NEXT_MILESTONES_VISIBLE = 5`.
+- [x] Botón «Ver todos los hitos (N)» que expande la lista completa (estado local, sin persistir); expandido dice «Ver solo los próximos 5». Solo aparece con más de 5 hitos.
+- [x] Los hitos alcanzados siguen contando en el % de progreso (el % sale de `completed_this_level`, que no cambia al recortar).
+- [x] Test: con 12 milestones pendientes se ven 5; al expandir, 12.
 
 **AJ-A05 — Reporte del bloque y PR** `⬜`
 - [ ] §5 completo. PR contra `main`.
