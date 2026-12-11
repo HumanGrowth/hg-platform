@@ -26,6 +26,8 @@ from sqlalchemy.orm import Session
 
 from hg.core.security import hash_password
 from hg.db import SessionLocal
+from hg.modules.assessment.enums import DimensionCode, ResultSource
+from hg.modules.assessment.models import DimensionResult
 from hg.modules.identity.invitations import Invitation
 from hg.modules.identity.models import Company, Organization, OrgTier, User, UserRole
 from hg.modules.learning_units.models import (
@@ -33,6 +35,7 @@ from hg.modules.learning_units.models import (
     BlockProgressStatus,
     LearningUnit,
     LearningUnitAttempt,
+    ModuleAssignment,
 )
 from hg.scripts.seed_data.realistic_names import (
     ACME_PROSPECTS,
@@ -293,6 +296,60 @@ def _seed_activity(db: Session, users: list[User]) -> int:
     return seeded
 
 
+def _seed_onboarding_results(db: Session, users: list[User]) -> int:
+    """Evaluación inicial completada (un ``DimensionResult`` preliminar de
+    Carrera) y una unit asignada por su superior para managers y colaboradores
+    con actividad: sin el resultado el SessionGate los manda al onboarding, y sin
+    asignación quedan restringidos a los módulos de onboarding, así que Inicio /
+    Mi Ruta / la matriz del manager no se podían ver en la demo (AJ-A).
+    Idempotente por (usuario, dimensión) y (usuario, unit)."""
+    now = datetime.now(UTC)
+    first_unit = db.scalar(
+        select(LearningUnit)
+        .where(LearningUnit.published_at.is_not(None), LearningUnit.dimension_code == "CP")
+        .order_by(LearningUnit.level_code, LearningUnit.unit_number)
+        .limit(1)
+    )
+    seeded = 0
+    for idx, user in enumerate(users):
+        days_ago, _ = _ACTIVITY_PROFILES[idx % len(_ACTIVITY_PROFILES)]
+        is_manager = user.role == UserRole.manager
+        if not is_manager and (days_ago is None or user.role != UserRole.collaborator):
+            continue
+        if first_unit is not None and not db.scalar(
+            select(ModuleAssignment.id).where(
+                ModuleAssignment.user_id == user.id,
+                ModuleAssignment.learning_unit_id == first_unit.id,
+            )
+        ):
+            db.add(
+                ModuleAssignment(
+                    org_id=user.org_id, user_id=user.id, learning_unit_id=first_unit.id,
+                    assigned_by_user_id=user.manager_id,
+                )
+            )
+        exists = db.scalar(
+            select(DimensionResult.id).where(
+                DimensionResult.user_id == user.id,
+                DimensionResult.dimension_code == DimensionCode.P1,
+            )
+        )
+        if exists:
+            continue
+        derived_at = now - timedelta(days=(days_ago or 0) + 30)
+        db.add(
+            DimensionResult(
+                org_id=user.org_id, user_id=user.id, dimension_code=DimensionCode.P1,
+                source=ResultSource.preliminary, state_code="L2", state_label="L2",
+                sub_scores={}, derived_at=derived_at,
+                next_retake_eligible_at=derived_at + timedelta(days=90),
+            )
+        )
+        seeded += 1
+    db.flush()
+    return seeded
+
+
 def _seed_invitations(db: Session, org: Organization, invited_by: User, domain: str) -> None:
     """Invitaciones demo (mix de estados) en la org dada. Idempotente por (org,email)."""
     now = datetime.now(UTC)
@@ -358,6 +415,7 @@ def run() -> None:
             _seed_invitations(db, org, admin, domain)
 
         seeded = _seed_activity(db, all_activity_users)
+        onboarded = _seed_onboarding_results(db, all_activity_users)
 
         db.commit()
     except Exception:
@@ -375,6 +433,7 @@ def run() -> None:
         print(f"  - {spec['name']:11} admin={admin_email}  orgs=[{orgs}]")
     print("  - HG superadmin : superadmin@humangrowth.io")
     print(f"  - actividad     : {seeded} usuarios con attempts/bloques completados")
+    print(f"  - onboarding    : {onboarded} personas con evaluación inicial (nuevas)")
     print("  Credenciales: src/hg/scripts/seed_data/README.md")
 
 
