@@ -101,6 +101,12 @@ try {
     await settle(mpage);
     await scrollTo(mpage, mpage.getByText("Comportamientos del pilar en curso"));
     await shot(mpage, "05-team-tips", vp);
+    // Bloque de tips (después de AJ-A02 es «Para apoyar a …»; antes, el <details> cerrado).
+    const tips = mpage.getByText(/^(Para apoyar a|Tips para acompañar este pilar)/);
+    if (await tips.count()) {
+      await scrollTo(mpage, tips);
+      await shot(mpage, "06-team-tips-bloque", vp);
+    }
     await mctx.close();
   }
 } finally {

@@ -193,8 +193,8 @@ Al terminar el último bloque: `docs/screenshots/AJ/RESUMEN.md` con el resumen d
 - [x] Los hitos alcanzados siguen contando en el % de progreso (el % sale de `completed_this_level`, que no cambia al recortar).
 - [x] Test: con 12 milestones pendientes se ven 5; al expandir, 12.
 
-**AJ-A05 — Reporte del bloque y PR** `⬜`
-- [ ] §5 completo. PR contra `main`.
+**AJ-A05 — Reporte del bloque y PR** `✅ DONE`
+- [x] §5 completo (`docs/screenshots/AJ-A/README.md`). PR contra `main`.
 
 ### Bloque AJ-B · Seguimiento de managers: "equipo activo 0/#" (rama `feat/AJ-B-seguimiento-manager`)
 
@@ -354,7 +354,7 @@ Un commit por área, en este orden: shell y nav → Inicio → Mi Ruta → Módu
 
 | Bloque | Estado | Rama | PR | Notas |
 |---|---|---|---|---|
-| AJ-A | 🟧 | `feat/AJ-A-visual` | — | A00 hecha |
+| AJ-A | ✅ | `feat/AJ-A-visual` | PR_A | A00–A05; ver reporte |
 | AJ-B | ⬜ | `feat/AJ-B-seguimiento-manager` | — | |
 | AJ-C | ⬜ | `feat/AJ-C-periodos-dashboards` | — | |
 | AJ-D | ⬜ | `feat/AJ-D-material-de-apoyo` | — | |
@@ -378,4 +378,7 @@ Un commit por área, en este orden: shell y nav → Inicio → Mi Ruta → Módu
 
 ### Decisiones tomadas por defecto en el run
 
-_(completar; una línea por decisión, con bloque y cómo revertirla)_
+- AJ-A · Soporte sale también de la paleta ⌘K (comparte lista con el dock). Revertir: agregarlo como comando en `GlassCommandPalette.tsx`.
+- AJ-A · `MoreDrawer` (código muerto) también pierde Soporte, por consistencia.
+- AJ-A · Botón de hitos: «Ver todos los hitos (N)» / «Ver solo los próximos 5» (`MilestonesToggle` en `PathRoute.tsx`).
+- AJ-A · Sin nombre de pila, «Para apoyar a esta persona» (`CoachingTips` en `BehaviorMatrixCard.tsx`).
