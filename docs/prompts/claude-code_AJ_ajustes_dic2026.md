@@ -171,11 +171,11 @@ Al terminar el último bloque: `docs/screenshots/AJ/RESUMEN.md` con el resumen d
 - [x] Capturas antes de: Inicio (fact del día), Mi Ruta, `/team/[id]` (matriz con tips), nav desktop y menú de perfil.
 - [x] (agregado) Seed de demo con evaluación inicial y una unit asignada para managers y colaboradores con actividad: sin eso ningún usuario demo pasaba el onboarding y no había pantallas que capturar.
 
-**AJ-A01 — Soporte fuera de la barra de navegación** `⬜`
-- [ ] Quitar `/soporte` de `SIDE_NAV_ITEMS`. Verificar que siga en `UserMenu` (ícono `LifeBuoy` + «Soporte»).
-- [ ] Mobile: si el `UserMenu` es accesible en mobile, quitar también de `MoreDrawer`; si no, dejarlo y anotarlo.
-- [ ] El nav del modo admin (`AdminBottomNav`, `/admin/soporte`) no se toca.
-- [ ] Tests de nav actualizados.
+**AJ-A01 — Soporte fuera de la barra de navegación** `✅ DONE`
+- [x] Quitar `/soporte` de `SIDE_NAV_ITEMS`. Verificar que siga en `UserMenu` (ícono `LifeBuoy` + «Soporte»). Sale también del dock de `SpatialCanvas` y de la paleta ⌘K, que usan la misma lista.
+- [x] Mobile: el `UserMenu` es accesible en mobile (barra superior de `SpatialCanvas`) → quitado también de `MoreDrawer` (código muerto hoy, por consistencia).
+- [x] El nav del modo admin (`AdminBottomNav`, `/admin/soporte`) no se toca.
+- [x] Tests de nav actualizados.
 
 **AJ-A02 — Tips del manager visibles** `⬜`
 - [ ] Reemplazar el `<details>` de `CoachingTips` por un bloque siempre visible: título «Para apoyar a {nombre}» (nombre de pila del colaborador) y subtítulo con el pilar; tips como lista de tarjetas cortas (superficie glass del DS, ícono Lucide `HandHeart` o similar).
