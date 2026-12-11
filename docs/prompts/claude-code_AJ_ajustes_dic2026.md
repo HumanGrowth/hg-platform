@@ -177,10 +177,10 @@ Al terminar el último bloque: `docs/screenshots/AJ/RESUMEN.md` con el resumen d
 - [x] El nav del modo admin (`AdminBottomNav`, `/admin/soporte`) no se toca.
 - [x] Tests de nav actualizados.
 
-**AJ-A02 — Tips del manager visibles** `⬜`
-- [ ] Reemplazar el `<details>` de `CoachingTips` por un bloque siempre visible: título «Para apoyar a {nombre}» (nombre de pila del colaborador) y subtítulo con el pilar; tips como lista de tarjetas cortas (superficie glass del DS, ícono Lucide `HandHeart` o similar).
-- [ ] Hasta 4 tips (como hoy). Sin tips, no se renderiza nada.
-- [ ] Legible en mobile 390 px sin scroll horizontal. Contraste AA.
+**AJ-A02 — Tips del manager visibles** `✅ DONE`
+- [x] Reemplazar el `<details>` de `CoachingTips` por un bloque siempre visible: título «Para apoyar a {nombre}» (nombre de pila del colaborador) y subtítulo con el pilar; tips como lista de tarjetas cortas (superficie glass del DS, ícono Lucide `HandHeart` o similar).
+- [x] Hasta 4 tips (como hoy). Sin tips, no se renderiza nada.
+- [x] Legible en mobile 390 px sin scroll horizontal (una columna en mobile, dos desde `sm`). Contraste AA: texto `text-fg` sobre `glass-inset`, ícono `text-link`.
 
 **AJ-A03 — Hugie en el fact del día** `⬜`
 - [ ] `FactOfTheDay` muestra el `HugieOrb` (estado en reposo, tamaño chico) y la firma «Hugie te cuenta» o equivalente en voseo, visualmente como un mensaje "de parte de Hugie".

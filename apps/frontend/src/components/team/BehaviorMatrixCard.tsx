@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Clock } from "lucide-react";
+import { CheckCircle2, Clock, HandHeart } from "lucide-react";
 import * as React from "react";
 
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -25,6 +25,8 @@ const RATING_OPTIONS: { value: 1 | 2 | 3; label: string }[] = [
 
 interface Props {
   userId: string;
+  /** Nombre de pila del colaborador, para el título de los tips («Para apoyar a …»). */
+  firstName?: string;
 }
 
 /** Matriz de comportamientos del pilar en curso (solo ese pilar: cuando el
@@ -34,7 +36,7 @@ interface Props {
  * elegido de inmediato y confirma/revierte según la respuesta del PUT
  * (`apiUpsertBehaviorEvaluations`), que trae la matriz recalculada
  * (`manager_approved`) para el estado de aprobación del badge de nivel. */
-export function BehaviorMatrixCard({ userId }: Props) {
+export function BehaviorMatrixCard({ userId, firstName }: Props) {
   const [matrix, setMatrix] = React.useState<BehaviorMatrix | null>(null);
   const [status, setStatus] = React.useState<"loading" | "error" | "ok" | "empty">("loading");
   const [savingIds, setSavingIds] = React.useState<Set<string>>(new Set());
@@ -137,7 +139,7 @@ export function BehaviorMatrixCard({ userId }: Props) {
       {current ? (
         <>
           <PillarTable pillar={current} savingIds={savingIds} onRate={rate} />
-          <CoachingTips tips={current.coaching_tips} />
+          <CoachingTips tips={current.coaching_tips} firstName={firstName} pillarName={current.pillar_name} />
           <PillarFeedbackBox
             key={`${current.pillar_code}:${feedback.get(`${matrix.dimension_code}:${current.pillar_code}`)?.updated_at ?? ""}`}
             saved={feedback.get(`${matrix.dimension_code}:${current.pillar_code}`)}
@@ -311,18 +313,39 @@ function PillarFeedbackBox({
 /** "Tips para acompañar este pilar": contenido curado por el equipo (no
  * generado). Panel colapsable en vez de columna de tabla — la fila ya tiene
  * texto + 3 botones y una columna extra se aprieta en mobile. */
-function CoachingTips({ tips }: { tips: string[] | undefined }) {
+/** Máximo de tips a la vista (los que trae el pilar suelen ser 2–4). */
+const MAX_COACHING_TIPS = 4;
+
+/**
+ * Tips para que el manager acompañe el pilar en curso (AJ-A02). Siempre
+ * visibles — antes vivían en un `<details>` cerrado y casi nadie los abría.
+ * Sin tips no se renderiza nada.
+ */
+function CoachingTips({
+  tips,
+  firstName,
+  pillarName,
+}: {
+  tips: string[] | undefined;
+  firstName?: string;
+  pillarName: string;
+}) {
   if (!tips || tips.length === 0) return null;
+  const who = firstName?.trim() || "esta persona";
   return (
-    <details className="mt-4 rounded-md border border-border">
-      <summary className="cursor-pointer select-none px-4 py-2.5 font-sans text-sm font-semibold text-fg">
-        Tips para acompañar este pilar
-      </summary>
-      <ul className="flex list-disc flex-col gap-2 border-t border-border py-3 pl-8 pr-4 text-sm text-fg-muted">
-        {tips.slice(0, 4).map((tip, i) => (
-          <li key={i}>{tip}</li>
+    <section aria-labelledby="coaching-tips-title" className="mt-5">
+      <h3 id="coaching-tips-title" className="font-heading text-sm font-semibold text-fg">
+        Para apoyar a {who}
+      </h3>
+      <p className="mt-0.5 text-xs text-fg-muted">{pillarName}</p>
+      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        {tips.slice(0, MAX_COACHING_TIPS).map((tip, i) => (
+          <li key={i} className="glass-inset flex items-start gap-2.5 rounded-md p-3">
+            <HandHeart size={16} strokeWidth={1.8} className="mt-0.5 shrink-0 text-link" aria-hidden />
+            <span className="min-w-0 break-words text-sm text-fg">{tip}</span>
+          </li>
         ))}
       </ul>
-    </details>
+    </section>
   );
 }
