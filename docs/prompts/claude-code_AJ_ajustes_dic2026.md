@@ -354,7 +354,7 @@ Un commit por área, en este orden: shell y nav → Inicio → Mi Ruta → Módu
 
 | Bloque | Estado | Rama | PR | Notas |
 |---|---|---|---|---|
-| AJ-A | ✅ | `feat/AJ-A-visual` | PR_A | A00–A05; ver reporte |
+| AJ-A | ✅ | `feat/AJ-A-visual` | #184 | A00–A05; ver reporte |
 | AJ-B | ⬜ | `feat/AJ-B-seguimiento-manager` | — | |
 | AJ-C | ⬜ | `feat/AJ-C-periodos-dashboards` | — | |
 | AJ-D | ⬜ | `feat/AJ-D-material-de-apoyo` | — | |
