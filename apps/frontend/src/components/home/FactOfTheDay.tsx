@@ -1,7 +1,8 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
 import * as React from "react";
+
+import { HugieOrb } from "@/components/shared/HugieOrb";
 
 interface Fact {
   text: string;
@@ -19,6 +20,9 @@ function dayOfYear(d: Date): number {
  * (hoy dummy; se reemplaza por los facts generados por HG). Elige uno por día de
  * forma determinista. Gradiente de marca + orbes flotando + barrido de brillo
  * (respeta `prefers-reduced-motion`).
+ *
+ * Se presenta como un mensaje de Hugie (AJ-A03): orbe en reposo + firma. El
+ * texto es fijo (no es un punto de AI), así que no lleva `AISoonBadge`.
  */
 export function FactOfTheDay() {
   const [fact, setFact] = React.useState<Fact | null>(null);
@@ -65,9 +69,14 @@ export function FactOfTheDay() {
       />
 
       <div className="relative">
-        <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-sans text-micro font-semibold uppercase tracking-meta">
-          <Sparkles size={14} strokeWidth={2} className="text-hg-amber" />
-          Fact del día
+        <div className="flex items-center gap-3">
+          <HugieOrb state="reposo" size={44} bare className="shrink-0" />
+          <div className="min-w-0">
+            <p className="font-heading text-sm font-semibold leading-tight">Hugie te cuenta</p>
+            <p className="mt-0.5 font-sans text-micro font-semibold uppercase tracking-meta text-hg-cream/75">
+              Fact del día
+            </p>
+          </div>
         </div>
         <p className="mt-4 text-balance font-display text-xl leading-snug sm:text-2xl">
           {fact.text}

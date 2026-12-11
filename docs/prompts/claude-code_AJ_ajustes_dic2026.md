@@ -182,10 +182,10 @@ Al terminar el último bloque: `docs/screenshots/AJ/RESUMEN.md` con el resumen d
 - [x] Hasta 4 tips (como hoy). Sin tips, no se renderiza nada.
 - [x] Legible en mobile 390 px sin scroll horizontal (una columna en mobile, dos desde `sm`). Contraste AA: texto `text-fg` sobre `glass-inset`, ícono `text-link`.
 
-**AJ-A03 — Hugie en el fact del día** `⬜`
-- [ ] `FactOfTheDay` muestra el `HugieOrb` (estado en reposo, tamaño chico) y la firma «Hugie te cuenta» o equivalente en voseo, visualmente como un mensaje "de parte de Hugie".
-- [ ] El texto sigue siendo fijo (sin AI). Respeta `prefers-reduced-motion`.
-- [ ] No mostrar `AISoonBadge` acá (no es un punto de AI).
+**AJ-A03 — Hugie en el fact del día** `✅ DONE`
+- [x] `FactOfTheDay` muestra el `HugieOrb` (estado en reposo, tamaño chico) y la firma «Hugie te cuenta» o equivalente en voseo, visualmente como un mensaje "de parte de Hugie". (Orbe `bare` de 44 px + «Hugie te cuenta» con «Fact del día» como eyebrow.)
+- [x] El texto sigue siendo fijo (sin AI). Respeta `prefers-reduced-motion` (el orbe queda quieto por CSS en `globals.css`).
+- [x] No mostrar `AISoonBadge` acá (no es un punto de AI).
 
 **AJ-A04 — Mi Ruta: solo los próximos 5 hitos** `⬜`
 - [ ] En `PathRoute`, mostrar solo los 5 milestones siguientes no alcanzados, tanto en las marcas de la barra como en la línea de pasos. Constante `NEXT_MILESTONES_VISIBLE = 5`.
