@@ -107,11 +107,12 @@ function NextMilestoneCard({ milestone }: { milestone: PathMilestone }) {
 
 function LevelSummary({
   data,
-  milestone,
+  milestones,
   pillarFeedback,
 }: {
   data: MyPath;
-  milestone: PathMilestone | undefined;
+  /** Hitos a mostrar (ya recortados a los próximos N, o todos si se expandió). */
+  milestones: PathMilestone[];
   pillarFeedback: PillarFeedback[];
 }) {
   const { next_step, current_level, completed_this_level: done, total_this_level: total } = data;
@@ -121,7 +122,9 @@ function LevelSummary({
   // Marcas de hito sobre la barra: en qué % cae cada uno. `sequence_position` es
   // el índice sobre la secuencia COMPLETA del nivel (no solo los ~8 pasos de
   // `upcoming`), así aparece el checkpoint de cada área en curso.
-  const markers = (data.milestones ?? []).map((m) => ({
+  // Solo los hitos visibles (AJ-A04): los alcanzados ya no vienen en `milestones`
+  // y siguen contando en `done`, así que el % no cambia al recortar.
+  const markers = milestones.map((m) => ({
     milestone: m,
     at: Math.min(97, ((done + m.sequence_position + 1) / total) * 100),
   }));
@@ -188,7 +191,7 @@ function LevelSummary({
           </p>
         </div>
 
-        {milestone && <NextMilestoneCard milestone={milestone} />}
+        {milestones[0] && <NextMilestoneCard milestone={milestones[0]} />}
 
         <FeedbackPanel pillarFeedback={pillarFeedback} current={data.next_step} />
       </div>
@@ -404,9 +407,44 @@ function FeedbackPanel({
 /** Cuántos pasos siguientes se ven sin scrollear (la lista completa hace scroll). */
 const VISIBLE_UPCOMING = 5;
 
-function RouteTimeline({ data, heroUnit }: { data: MyPath; heroUnit: LearningUnitFeedItem | null }) {
+/** Cuántos hitos pendientes se muestran por defecto, en la barra y en la línea (AJ-A04). */
+export const NEXT_MILESTONES_VISIBLE = 5;
+
+function MilestonesToggle({
+  total,
+  expanded,
+  onToggle,
+}: {
+  total: number;
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  if (total <= NEXT_MILESTONES_VISIBLE) return null;
+  return (
+    <button
+      type="button"
+      aria-expanded={expanded}
+      onClick={onToggle}
+      className="mt-2 self-start rounded-md font-heading text-sm font-medium text-link underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+    >
+      {expanded ? `Ver solo los próximos ${NEXT_MILESTONES_VISIBLE}` : `Ver todos los hitos (${total})`}
+    </button>
+  );
+}
+
+function RouteTimeline({
+  data,
+  heroUnit,
+  milestones,
+  toggle,
+}: {
+  data: MyPath;
+  heroUnit: LearningUnitFeedItem | null;
+  milestones: PathMilestone[];
+  toggle: React.ReactNode;
+}) {
   const { next_step, upcoming } = data;
-  const milestonesAfter = groupMilestones(data.milestones ?? []);
+  const milestonesAfter = groupMilestones(milestones);
 
   return (
     <div className="p-6 lg:p-8">
@@ -476,6 +514,7 @@ function RouteTimeline({ data, heroUnit }: { data: MyPath; heroUnit: LearningUni
               </div>
             </li>
           )}
+          {toggle && <li className="flex list-none flex-col pl-12">{toggle}</li>}
         </ol>
       ) : (
         <div className="rounded-2xl border border-dashed border-border-strong p-8 text-center">
@@ -504,6 +543,20 @@ export function PathRoute({
   pillarFeedback?: PillarFeedback[];
 }) {
   const hasLevel = Boolean(data.current_level) && data.total_this_level > 0;
+  // Estado local, sin persistir: al volver a la página arranca recortado.
+  const [showAllMilestones, setShowAllMilestones] = React.useState(false);
+  const allMilestones = data.milestones ?? [];
+  const milestones = showAllMilestones
+    ? allMilestones
+    : allMilestones.slice(0, NEXT_MILESTONES_VISIBLE);
+  const toggle =
+    allMilestones.length > NEXT_MILESTONES_VISIBLE ? (
+      <MilestonesToggle
+        total={allMilestones.length}
+        expanded={showAllMilestones}
+        onToggle={() => setShowAllMilestones((v) => !v)}
+      />
+    ) : null;
 
   return (
     <section aria-labelledby="path-route-title">
@@ -519,7 +572,7 @@ export function PathRoute({
         {hasLevel && (
           <LevelSummary
             data={data}
-            milestone={data.milestones?.[0]}
+            milestones={milestones}
             pillarFeedback={pillarFeedback}
           />
         )}
@@ -529,7 +582,7 @@ export function PathRoute({
             <FeedbackPanel pillarFeedback={pillarFeedback} current={data.next_step} />
           </div>
         )}
-        <RouteTimeline data={data} heroUnit={heroUnit} />
+        <RouteTimeline data={data} heroUnit={heroUnit} milestones={milestones} toggle={toggle} />
       </div>
     </section>
   );

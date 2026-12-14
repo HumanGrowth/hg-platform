@@ -1,7 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { PathRoute } from "@/components/path/PathRoute";
+import { NEXT_MILESTONES_VISIBLE, PathRoute } from "@/components/path/PathRoute";
 import type {
   LearningUnitFeedItem,
   MyPath,
@@ -170,5 +170,58 @@ describe("PathRoute", () => {
     );
     expect(screen.getByText("¡Completaste todo lo disponible!")).toBeTruthy();
     expect(screen.queryByRole("progressbar")).toBeNull();
+  });
+});
+
+describe("PathRoute · próximos hitos (AJ-A04)", () => {
+  // 12 hitos pendientes, cada uno detrás de un paso visible de la línea.
+  const upcoming = Array.from({ length: 12 }, (_, i) => step(i + 2));
+  const milestones = upcoming.map((s, i) =>
+    milestone({
+      kind: "area",
+      after_unit_id: s.unit_id,
+      title: `Hito ${i + 1}`,
+      badge_code: `pillar-cp-p${i + 1}`,
+      badge_name: `Insignia ${i + 1}`,
+      sequence_position: i + 1,
+    }),
+  );
+  const data = path({ upcoming, milestones, total_this_level: 40 });
+
+  function markerCount(container: HTMLElement): number {
+    return container.querySelectorAll("span[title^='Hito ']").length;
+  }
+
+  it("con 12 hitos pendientes muestra 5 en la barra y en la línea", () => {
+    const { container } = render(<PathRoute data={data} heroUnit={null} />);
+    expect(NEXT_MILESTONES_VISIBLE).toBe(5);
+    expect(markerCount(container)).toBe(5);
+    expect(screen.getAllByText(/^Hito \d+$/)).toHaveLength(5);
+    expect(screen.getByText("Hito 5")).toBeTruthy();
+    expect(screen.queryByText("Hito 6")).toBeNull();
+  });
+
+  it("«Ver todos los hitos» expande a los 12 y se puede volver a recortar", () => {
+    const { container } = render(<PathRoute data={data} heroUnit={null} />);
+    const btn = screen.getByRole("button", { name: "Ver todos los hitos (12)" });
+    expect(btn.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(btn);
+    expect(markerCount(container)).toBe(12);
+    expect(screen.getAllByText(/^Hito \d+$/)).toHaveLength(12);
+    const back = screen.getByRole("button", { name: "Ver solo los próximos 5" });
+    expect(back.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(back);
+    expect(screen.getAllByText(/^Hito \d+$/)).toHaveLength(5);
+  });
+
+  it("recortar no cambia el % de progreso del nivel", () => {
+    render(<PathRoute data={data} heroUnit={null} />);
+    // 3 de 40 completados → 8 %, con o sin los hitos ocultos.
+    expect(screen.getByText(/^8% del nivel 2/)).toBeTruthy();
+  });
+
+  it("con 5 hitos o menos no muestra el botón", () => {
+    render(<PathRoute data={path({ upcoming, milestones: milestones.slice(0, 5) })} heroUnit={null} />);
+    expect(screen.queryByRole("button", { name: /Ver todos los hitos/ })).toBeNull();
   });
 });

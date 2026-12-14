@@ -2,7 +2,6 @@ import {
   Calendar,
   ClipboardList,
   Home,
-  LifeBuoy,
   Menu,
   Route as RouteIcon,
   ShieldCheck,
@@ -40,13 +39,14 @@ export function adminHomeHref(role: UserRole | undefined): string | null {
 // Desktop (TASK polish-04, Opción B): se suma "Eventos" — en desktop no hay
 // drawer "Más", así que sin esto el acceso a eventos se perdía. En mobile,
 // Eventos vive en el MoreDrawer (ver BOTTOM_NAV_ITEMS_BASE + MoreDrawer).
+// Soporte no va en la navegación (AJ-A01): vive en el menú de perfil
+// (UserMenu), que se ve en desktop y en mobile.
 export const SIDE_NAV_ITEMS: NavItem[] = [
   { href: "/home", label: "Inicio", icon: Home },
   { href: "/path", label: "Mi Ruta", icon: RouteIcon },
   { href: "/modulos", label: "Módulos", icon: Sparkles },
   { href: "/plan-accion", label: "Plan de Acción", icon: ClipboardList },
   { href: "/eventos", label: "Eventos", icon: Calendar },
-  { href: "/soporte", label: "Soporte", icon: LifeBuoy },
   { href: "/perfil", label: "Mi Perfil", icon: User },
   { href: "/team", label: "Mi equipo", icon: Users, roles: MANAGER_ROLES },
   // "Empresa" ya no vive en el menú del colaborador: la gestión de empresa vive

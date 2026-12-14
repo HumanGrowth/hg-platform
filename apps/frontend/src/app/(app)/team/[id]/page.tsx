@@ -348,7 +348,7 @@ export default function TeamMemberDetailPage({ params }: { params: { id: string 
           gate de aprobación del badge de nivel, no un componente del score
           (ver badges/progression.py `_manager_approved`). */}
       <div className="mt-8">
-        <BehaviorMatrixCard userId={id} />
+        <BehaviorMatrixCard userId={id} firstName={data.full_name.split(" ")[0]} />
       </div>
 
       {/* Cursos. El header usa `courses_completed` (el conteo real, mismo que

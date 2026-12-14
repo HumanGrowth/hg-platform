@@ -162,11 +162,24 @@ describe("BehaviorMatrixCard", () => {
     await waitFor(() => expect(screen.getByText("Busca feedback y lo aplica")).toBeTruthy());
   });
 
-  it("muestra los tips de coaching del pilar en curso en un panel colapsable", async () => {
+  it("muestra los tips del pilar en curso siempre visibles, con el nombre de pila (AJ-A02)", async () => {
     getMatrix.mockResolvedValue(singlePillarMatrix());
-    render(<BehaviorMatrixCard userId="u1" />);
-    expect(await screen.findByText("Tips para acompañar este pilar")).toBeTruthy();
-    expect(screen.getByText("Reconocé un logro concreto")).toBeTruthy();
+    const { container } = render(<BehaviorMatrixCard userId="u1" firstName="Ana" />);
+    expect(await screen.findByRole("heading", { name: "Para apoyar a Ana" })).toBeTruthy();
+    const tip = screen.getByText("Reconocé un logro concreto");
+    expect(tip.closest("details")).toBeNull();
+    expect(container.querySelector("details")).toBeNull();
+    expect(screen.getAllByText("Adaptabilidad de aprendizaje").length).toBeGreaterThan(0);
+  });
+
+  it("muestra hasta 4 tips", async () => {
+    const m = singlePillarMatrix();
+    m.pillars[0].coaching_tips = ["t1", "t2", "t3", "t4", "t5", "t6"];
+    getMatrix.mockResolvedValue(m);
+    render(<BehaviorMatrixCard userId="u1" firstName="Ana" />);
+    await screen.findByText("t1");
+    expect(screen.getByText("t4")).toBeTruthy();
+    expect(screen.queryByText("t5")).toBeNull();
   });
 
   it("sin tips no muestra el panel", async () => {
@@ -175,6 +188,6 @@ describe("BehaviorMatrixCard", () => {
     getMatrix.mockResolvedValue(m);
     render(<BehaviorMatrixCard userId="u1" />);
     await screen.findByText("Busca feedback y lo aplica");
-    expect(screen.queryByText("Tips para acompañar este pilar")).toBeNull();
+    expect(screen.queryByText(/Para apoyar a/)).toBeNull();
   });
 });
