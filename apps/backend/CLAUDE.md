@@ -77,6 +77,8 @@ Features de AI: `ai_<feature>_enabled` y el cliente de LLM único en `modules/ai
 
 - `pytest` contra Postgres + Redis reales (docker compose o servicios del CI). Fixtures en
   `tests/conftest.py`: `db` (rollback por test), `factory`, `auth_headers`, `manager_with_reports`.
+- Corren siempre contra `hg_test` (se crea y migra sola), nunca contra la base de desarrollo:
+  `DATABASE_URL` se ignora. Para otro servidor, `TEST_DATABASE_URL` (la base debe terminar en `_test`).
 - El fixture `db` conecta como superuser y **bypassa RLS**. Todo endpoint o query nueva sobre una
   tabla con RLS necesita al menos un test con `SET LOCAL ROLE hg_app` (patrón en `tests/test_rls.py`)
   que pruebe aislamiento entre orgs.

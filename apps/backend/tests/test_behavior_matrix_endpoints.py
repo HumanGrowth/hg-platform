@@ -157,7 +157,10 @@ def test_matrix_includes_curated_coaching_tips_capped_and_active_only(
     mgr = factory.make_user(org=org, role=UserRole.manager)
     report = factory.make_user(org=org, manager_id=mgr.id)
     s = SessionLocal()
-    s.execute(PillarCoachingTip.__table__.delete().where(PillarCoachingTip.dimension_code == "CP"))
+    tips = PillarCoachingTip.__table__
+    # El catálogo lo siembra una migración: se guarda y se repone al final.
+    catalog = [dict(r) for r in s.execute(tips.select().where(tips.c.dimension_code == "CP")).mappings()]
+    s.execute(tips.delete().where(tips.c.dimension_code == "CP"))
     for i in range(6):
         s.add(PillarCoachingTip(
             dimension_code="CP", pillar_code="P1", text=f"tip {i}", order_index=i, is_active=i != 1,
@@ -169,7 +172,9 @@ def test_matrix_includes_curated_coaching_tips_capped_and_active_only(
         p1 = next(p for p in res.json()["pillars"] if p["pillar_code"] == "P1")
         assert p1["coaching_tips"] == ["tip 0", "tip 2", "tip 3", "tip 4"]  # inactivo fuera, máx 4
     finally:
-        s.execute(PillarCoachingTip.__table__.delete().where(PillarCoachingTip.dimension_code == "CP"))
+        s.execute(tips.delete().where(tips.c.dimension_code == "CP"))
+        if catalog:
+            s.execute(tips.insert(), catalog)
         s.commit()
         s.close()
 
