@@ -3,7 +3,7 @@
 Estructura Company → Organizations → roster (ago-2026). Cada empresa tiene un
 ``admin`` que gestiona toda la empresa (todas sus orgs + dashboard), y cada org
 tiene un ``manager`` con 2-8 colaboradores. El grafo de reporte:
-- managers reportan al admin de la empresa,
+- managers reportan al admin de la empresa (o a otro manager, si lo indican),
 - colaboradores reportan al manager de su org.
 
 Cada entrada de roster es ``(first, last, role, manager_localpart | None)``.
@@ -110,6 +110,9 @@ DEMO_COMPANIES: list[dict] = [
                     ("Marcela", "Brenes", "manager", None),
                     ("Tomás", "Aguilar", "collaborator", "marcela.brenes"),
                     ("Isabel", "Chaves", "collaborator", "marcela.brenes"),
+                    # Manager que reporta a otra manager (seguimiento de managers, AJ-B).
+                    # Va al final: el perfil de actividad sale de la posición.
+                    ("Silvia", "Montero", "manager", "marcela.brenes"),
                 ],
             },
         ],

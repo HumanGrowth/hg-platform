@@ -200,7 +200,7 @@ def _seed_company(db: Session, spec: dict) -> tuple[Organization, User, list[Use
     for o in spec["orgs"]:
         for first, last, role, mgr_lp in o["roster"]:
             email = email_from(first, last, domain)
-            if role == "manager":
+            if role == "manager" and not mgr_lp:
                 by_email[email].manager_id = admin.id
             elif mgr_lp:
                 mgr = by_email.get(f"{mgr_lp}@{domain}")
