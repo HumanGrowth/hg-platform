@@ -219,7 +219,7 @@ const WIDGETS: DashboardWidgetDef<OrgCtx>[] = [
       insightCard(
         ctx,
         "Seguimiento de managers",
-        "Qué tan enganchado está cada manager con su equipo en los últimos 21 días: cuántos de sus reportes consultó (Revisó), cuántos módulos asignó y cuántos de su equipo estuvieron activos. Con seguimiento = revisó o asignó al menos una vez.",
+        "Qué tan enganchado está cada manager con su equipo en los últimos 21 días: cuántos de sus reportes consultó (Revisó), cuántos módulos asignó y cuántos de su equipo estuvieron activos. El equipo son sus reportes directos con licencia, de cualquier rol. Con seguimiento = revisó o asignó al menos una vez.",
         (d) => <ManagerEngagementWidget data={d.managers} />,
       ),
   },

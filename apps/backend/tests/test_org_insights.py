@@ -215,3 +215,87 @@ def test_manager_engagement(client, manager_with_reports, factory, auth_headers)
     assert rows["Manager Idle"]["status"] == "no_follow_up"
     assert rows["Manager Alone"]["status"] == "no_team"
     assert m["managers"][0]["status"] == "no_follow_up"  # los que requieren atención, primero
+
+
+def _follow_up(client, headers, name: str) -> dict:
+    body = client.get("/api/v1/admin/org/insights", headers=headers).json()["managers"]
+    return next(r for r in body["managers"] if r["full_name"] == name)
+
+
+def test_manager_engagement_counts_reports_of_any_role(
+    client, manager_with_reports, factory, auth_headers
+) -> None:
+    """AJ-B (a): un reporte con rol manager/admin es parte del equipo. Antes quedaba
+    fuera de «equipo», «activo» y «revisó», y un equipo con gente activa daba 0/#."""
+    from tests._lu_helpers import seed_attempt
+
+    mw = manager_with_reports
+    admin = _admin(factory, mw)
+    s = factory.session
+    lead = factory.make_user(org=mw.org, role=UserRole.manager, full_name="Area Lead")
+    sub = factory.make_user(
+        org=mw.org, role=UserRole.manager, manager_id=lead.id, full_name="Sub Manager"
+    )
+    factory.make_user(org=mw.org, role=UserRole.admin, manager_id=lead.id, full_name="HR Report")
+    factory.make_user(org=mw.org, manager_id=lead.id, full_name="Never Active 2")
+    seed_attempt(
+        s, org_id=mw.org.id, user_id=sub.id, unit=mw.units[0],
+        when=datetime.now(UTC) - timedelta(days=2), completed=True,
+    )
+    res = client.get(f"/api/v1/manager/users/{sub.id}/detail", headers=auth_headers(lead))
+    assert res.status_code == 200
+    row = _follow_up(client, auth_headers(admin), "Area Lead")
+    assert (row["team_active"], row["team_size"], row["reviewed_members"]) == (1, 3, 1)
+    assert row["status"] == "engaged"
+    # Las estadísticas de avance siguen siendo solo de colaboradores.
+    accounts = client.get("/api/v1/admin/org/insights", headers=auth_headers(admin)).json()["accounts"]
+    assert "Sub Manager" not in {a["full_name"] for a in accounts}
+
+
+def test_manager_engagement_skips_reports_without_license(
+    client, manager_with_reports, factory, auth_headers
+) -> None:
+    """AJ-B (a): una cuenta desactivada no ocupa licencia y no puede volver a estar
+    activa: no infla el denominador, y sola no hace «equipo»."""
+    mw = manager_with_reports
+    admin = _admin(factory, mw)
+    s = factory.session
+    solo = factory.make_user(org=mw.org, role=UserRole.manager, full_name="Manager Solo")
+    factory.make_user(org=mw.org, manager_id=solo.id, full_name="Left", is_active=False)
+    s.execute(update(User).where(User.id == mw.r3.id).values(is_active=False))
+    s.commit()
+    headers = auth_headers(admin)
+    one = _follow_up(client, headers, "Manager One")
+    assert (one["team_active"], one["team_size"]) == (1, 2)
+    assert _follow_up(client, headers, "Manager Solo")["status"] == "no_team"
+
+
+def test_opening_a_report_counts_as_reviewed(
+    client, manager_with_reports, factory, auth_headers
+) -> None:
+    """AJ-B (d, descartada): abrir /team/[id] deja rastro en ``data_access_log`` y
+    suma a «Revisó»; ver solo el listado del equipo, no."""
+    mw = manager_with_reports
+    admin = _admin(factory, mw)
+    mgr = auth_headers(mw.manager)
+    assert client.get("/api/v1/manager/me/team", headers=mgr).status_code == 200
+    assert _follow_up(client, auth_headers(admin), "Manager One")["reviewed_members"] == 0
+    assert client.get(f"/api/v1/manager/users/{mw.r3.id}/detail", headers=mgr).status_code == 200
+    assert _follow_up(client, auth_headers(admin), "Manager One")["reviewed_members"] == 1
+
+
+def test_starting_a_unit_without_completing_blocks_is_activity(
+    client, manager_with_reports, factory, auth_headers
+) -> None:
+    """AJ-B (b, descartada): abrir una unit ya cuenta, aunque el video no llegue a
+    completar el bloque."""
+    from tests._lu_helpers import seed_attempt
+
+    mw = manager_with_reports
+    admin = _admin(factory, mw)
+    seed_attempt(
+        factory.session, org_id=mw.org.id, user_id=mw.r3.id, unit=mw.units[0],
+        when=datetime.now(UTC) - timedelta(hours=1), completed_blocks=0,
+    )
+    row = _follow_up(client, auth_headers(admin), "Manager One")
+    assert (row["team_active"], row["team_size"]) == (2, 3)
