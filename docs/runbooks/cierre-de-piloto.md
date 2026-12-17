@@ -28,7 +28,7 @@ Transiciones permitidas: `trial→active`, `trial→grace`, `active→grace`, `g
 - [ ] Tenés rol `superadmin` y sabés el **slug** de la empresa (Admin → Empresas).
 - [ ] Hay acuerdo comercial con el contacto de la empresa sobre fecha de cierre y plazo de gracia.
 - [ ] Definido `grace_days` (por defecto **30**; es configurable por empresa, 0–180; el valor por defecto está pendiente de
-      confirmación de Andy). Si hace falta otro plazo, cambialo **antes** de pasar a gracia.
+      confirmación). Si hace falta otro plazo, cambialo **antes** de pasar a gracia.
 
 ## Pasos
 
@@ -108,7 +108,7 @@ Si la empresa se cerró antes de existir este modelo, desactivando usuarios uno 
 4. Recién entonces, con `--apply`, pasá la empresa a `grace` o `suspended`. Si querés que quede cerrada y sin acceso para
    quienes sigan inactivos, el estado de la empresa lo resuelve: no hace falta (ni conviene) volver a desactivar usuarios.
 
-> Este proceso **no se ejecutó contra producción** como parte de LC-1: lo corre Andy.
+> Este proceso **no se ejecutó contra producción** como parte de LC-1: lo corre el responsable de producto.
 
 ## Mensaje tipo al cliente
 

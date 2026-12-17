@@ -195,7 +195,7 @@ def ai_summary(
 ) -> AiSummaryOut:
     """Sugerencias AI a partir de los tips. Detrás del flag
     `ai_recommendations_enabled` (default off → el front muestra AISoonBadge).
-    La integración real con el LLM se conecta cuando Andy confirme el presupuesto."""
+    La integración real con el LLM se conecta cuando se confirme el presupuesto."""
     if not get_settings().ai_recommendations_enabled:
         return AiSummaryOut(enabled=False, suggestions=[])
     # TODO(Andrés): conectar el LLM (usa los últimos 20 tips no completados del

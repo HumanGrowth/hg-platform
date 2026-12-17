@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 /**
  * Carrusel de badges (Sprint Tarde · TASK 4). Scroll horizontal touch-friendly
  * en mobile + flechas en desktop. Badge bloqueado = grayscale + opacity; al tap,
- * modal con el detalle. Esquema genérico: el catálogo lo define Andy después
+ * modal con el detalle. Esquema genérico: el catálogo se define después
  * (hoy el endpoint puede devolver []), por eso el estado vacío es de primera clase.
  */
 export function BadgesCarousel() {

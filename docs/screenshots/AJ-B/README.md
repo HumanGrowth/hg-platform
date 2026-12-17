@@ -1,6 +1,6 @@
 # AJ-B — Seguimiento de managers: «equipo activo 0/#»
 
-## Qué cambió (para Andy, en lenguaje de producto)
+## Qué cambió (en lenguaje de producto)
 
 - **El equipo de un manager ahora son todos sus reportes directos con licencia**, también los que son managers o admins. Antes la tarjeta solo miraba colaboradores: si el reporte activo era otro manager, el equipo se veía en 0/#.
 - **«Revisó» también los cuenta.** Antes, abrir la ficha de un manager a cargo no sumaba.

@@ -63,3 +63,6 @@ uploads/
 # ─── Claude Code (personal, no compartir) ───
 .claude/settings.local.json
 CLAUDE.local.md
+
+# ─── Prompts de trabajo (locales) ───
+docs/prompts/

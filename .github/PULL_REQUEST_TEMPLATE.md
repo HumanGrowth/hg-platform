@@ -1,27 +1,24 @@
-## Resumen
+## Qué cambia
 
-<!-- Una línea: qué hace este PR y por qué. -->
+<!-- Una o dos líneas: el cambio y su motivo técnico. -->
 
-## Ticket del Kanban
-
-- ID: `B?-??` · ver `HG/Artifacts/HG_Kanban_v1.md`
+Bloque: `XX-00`
 
 ## Cambios
 
-- 
+-
 
 ## Cómo probarlo
 
-```bash
-make up
-# ...
-```
+## Pendiente o fuera de alcance
 
 ## Checklist
 
-- [ ] Tests añadidos / actualizados
+- [ ] Tests añadidos o actualizados
 - [ ] Lint y typecheck pasan
 - [ ] Migraciones Alembic versionadas y revisadas
-- [ ] No introduce queries sin filtro `org_id` (multi-tenancy)
-- [ ] Variables nuevas documentadas en `.env.example`
-- [ ] README/docs actualizados si aplica
+- [ ] No introduce queries sin filtro `org_id`
+- [ ] Variables nuevas en `.env.example`
+- [ ] Docs actualizados si aplica
+- [ ] Descripción y commits sin personas, conversaciones ni
+      clientes (CLAUDE.md §5)

@@ -1,6 +1,6 @@
 # AJ — Ajustes de plataforma dic-2026 · índice de bloques
 
-Plan: `docs/prompts/claude-code_AJ_ajustes_dic2026.md`. PRs apilados: **mergear en orden A→G**.
+PRs apilados: **mergear en orden A→G**.
 
 | Bloque | Qué entrega | Reporte | Rama | PR | Estado |
 |---|---|---|---|---|---|

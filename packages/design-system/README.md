@@ -8,7 +8,7 @@
 ## Origen
 
 `source/` es una copia (no symlink) del design system beta de Human Growth,
-originado en `~/Andy/HG/Design/Human Growth Design System/`. Construido a partir
+originado en la carpeta de diseño de la marca. Construido a partir
 del set de logos (sin Figma ni codebase previo) — es una propuesta de dirección.
 
 ## Qué hay en `source/`

@@ -14,9 +14,9 @@ export const TILE_FILES = [
 ];
 
 /**
- * Pieza ancla del mosaico para una unit. Las piezas se usan al azar (decisión de Andy,
- * 2-dic-2026), sin relación con la dimensión. El azar sale de un hash de `seed` para que
- * servidor y cliente coincidan y una misma unit muestre siempre la misma pieza.
+ * Pieza ancla del mosaico para una unit. Las piezas se usan al azar, sin relación con la
+ * dimensión. El azar sale de un hash de `seed` para que servidor y cliente coincidan y una
+ * misma unit muestre siempre la misma pieza.
  */
 export function tileFor(seed: string): string {
   let h = 0;

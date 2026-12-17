@@ -264,7 +264,7 @@ function AreasSection({
 // ─────────────────────────── Material complementario ───────────────────────────
 
 function MaterialSection() {
-  // Schema listo; el contenido lo sube Andy después. Vacío por defecto.
+  // Schema listo; el contenido se sube después. Vacío por defecto.
   const material: {
     id: string;
     title: string;

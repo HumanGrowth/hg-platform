@@ -5,7 +5,7 @@
 un tramo sin tocar contenido, o cuando un módulo que le asignó su manager está
 por vencer. Corre diario vía Celery beat (ver `hg.celery_app`).
 
-Cadencia (decidida con Andy):
+Cadencia (ADR-0018):
 - **Inactividad**: a los 7 y a los 21 días sin actividad de aprendizaje, un
   máximo de un email por episodio de inactividad (se "resetea" al volver a
   tener actividad).

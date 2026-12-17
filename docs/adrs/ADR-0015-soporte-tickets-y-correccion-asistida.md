@@ -2,7 +2,7 @@
 
 - **Estado:** aceptado (Fase 1 en implementación; Fases 2–4 pendientes de su propio visto bueno)
 - **Fecha:** 2026-11-11
-- **Autores:** @andy
+- **Autores:** equipo de producto
 
 ## Contexto
 

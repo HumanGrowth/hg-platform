@@ -2,7 +2,7 @@
 
 - **Estado:** aceptado
 - **Fecha:** 2026-11-03
-- **Autores:** @andy
+- **Autores:** equipo de producto
 
 ## Contexto
 

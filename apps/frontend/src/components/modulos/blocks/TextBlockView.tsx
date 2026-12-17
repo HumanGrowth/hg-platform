@@ -261,7 +261,7 @@ function CitationCard({ citation }: { citation: NonNullable<TextBlock["citation"
     <div className="mt-2 flex flex-col gap-2 rounded-md border border-border bg-bg-sunken p-4">
       <div className="flex flex-wrap items-center gap-2">
         <Badge>{CITATION_TIER_LABEL[citation.tier] ?? citation.tier}</Badge>
-        {/* Sin el año de publicación: no aporta valor de lectura (feedback Andy). */}
+        {/* Sin el año de publicación: no aporta valor de lectura. */}
         <span className="text-xs text-fg-muted">{citation.source}</span>
       </div>
       <p className="text-sm text-fg-muted">{citation.text}</p>

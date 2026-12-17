@@ -24,7 +24,7 @@ export interface Dimension {
   name: string;
   /** Label corto (radar, chips) — una palabra cuando se puede. */
   short: string;
-  /** Descripción 2-3 líneas — editable por Andy. */
+  /** Descripción 2-3 líneas — editable. */
   description: string;
 }
 

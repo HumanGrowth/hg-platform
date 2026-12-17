@@ -3,7 +3,7 @@
 Precedencia (más específico gana): asignación puntual > `scope=org` > `scope=company`.
 Si hay más de una ruta activa en el mismo nivel de precedencia (p.ej. 2 rutas
 `scope=company` activas para la misma Empresa), v1 toma la más reciente
-(`created_at` desc) — un solo ganador, simple y predecible; si Andy necesita
+(`created_at` desc) — un solo ganador, simple y predecible; si hace falta
 combinar varias, es un cambio de diseño explícito más adelante, no un default
 silencioso acá.
 """

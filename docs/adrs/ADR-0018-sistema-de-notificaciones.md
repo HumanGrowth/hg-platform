@@ -2,7 +2,7 @@
 
 - **Estado:** propuesto
 - **Fecha:** 2026-11-19
-- **Autores:** Andrés (decisiones), Claude (redacción)
+- **Autores:** equipo de producto
 
 ## Contexto
 
@@ -26,7 +26,7 @@ Hechos verificados en el código (rama `main`, 2026-11-19):
 
 ## Decisión
 
-Decisiones de Andrés (2026-11-19):
+Decisiones (2026-11-19):
 
 1. **Canales: solo correo por ahora.** Push y WhatsApp quedan descartados. Un centro de notificaciones dentro
    de la app es la siguiente fase (ver plan), no parte de este ADR.
@@ -56,8 +56,8 @@ Decisiones de diseño derivadas:
 10. **Resumen del líder** (`notifications.send_leader_weekly_digest`, lunes 08:00 hora de Costa Rica): solo
     **totales** del equipo directo (cuántas personas tuvieron actividad en 7 días y cuántas llevan más de 21 días
     sin actividad), sin nombres, sin estados del assessment y sin datos de P4/P5. Mínimo 3 reportes directos para
-    enviarlo (con menos, el total identificaría a una persona); el valor es una constante, pendiente de que Andrés
-    lo confirme. El detalle por persona sigue en el dashboard, con sus reglas de consentimiento.
+    enviarlo (con menos, el total identificaría a una persona); el valor es una constante, pendiente de
+    confirmar. El detalle por persona sigue en el dashboard, con sus reglas de consentimiento.
 11. **Registro.** Se reutiliza `engagement_reminders` como registro de envíos de las categorías (b) y (c) (se
     agrega el `kind` `leader_weekly_digest`). Renombrarla a `notification_log` es deuda anotada, no urgente.
 12. **Contenido.** Ningún asunto ni cuerpo puede mencionar datos sensibles (resultados del assessment, estados
@@ -69,7 +69,7 @@ Decisiones de diseño derivadas:
 
 - **Push web y WhatsApp ahora.** Más alcance (WhatsApp es el canal dominante del ICP), pero costo por mensaje,
   plantillas aprobadas por Meta y consentimiento explícito. Sin preferencias, topes ni medición, más canales solo
-  multiplican la probabilidad de que la persona apague todo. Descartadas por decisión de Andrés; se reevalúan con
+  multiplican la probabilidad de que la persona apague todo. Descartadas por ahora; se reevalúan con
   datos del piloto.
 - **Un correo semanal consolidado para el colaborador** en vez de avisos por evento. Mejor experiencia en teoría,
   pero un aviso de "vence hoy" pierde sentido si llega el lunes. Se mantiene el modelo por evento con tope.

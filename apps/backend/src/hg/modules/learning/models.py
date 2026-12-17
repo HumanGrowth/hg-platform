@@ -5,8 +5,7 @@ los events son contenido HG, no por organización. Por eso `CareerPath` y
 `Event` no llevan `org_id` ni RLS. `Enrollment` y
 `UserLearningProfile` SÍ son por usuario/org y se mantienen draft hasta B2-08.
 
-``Event`` reemplaza a ``Course`` (rename real de tabla en LU-01, TASK A-07 —
-ver docs/prompts/claude-code_learning_units_v2_fase1.md).
+``Event`` reemplaza a ``Course`` (rename real de tabla en LU-01, TASK A-07).
 queda como está a propósito (nombre de clase + columna ``course_id``): el
 rename de esa tabla/columna es explícitamente Fase 2, documentado en la
 migración LU-01. Su FK apunta a ``events.id`` (la tabla renombrada), solo el

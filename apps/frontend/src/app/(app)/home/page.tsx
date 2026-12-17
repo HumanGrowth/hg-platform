@@ -124,7 +124,7 @@ export default function HomePage() {
       <p className="mt-3 max-w-prose text-md text-fg-muted">
         Acá está tu crecimiento, dimensión por dimensión. Elegí una y seguí.
       </p>
-      {/* TASK 3 — copy/tone del hero: placeholder hasta el texto exacto de Andy. */}
+      {/* TASK 3 — copy/tone del hero: placeholder hasta tener el texto definitivo. */}
       <div className="mt-5">
         {/* Módulos ya no es un catálogo: abre tu siguiente módulo, así que el
             CTA nombra la acción y no la sección. */}

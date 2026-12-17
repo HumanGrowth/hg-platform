@@ -54,8 +54,7 @@ modules/<name>/
 ## Learning Units (Módulos)
 
 Sistema de contenido modular ("Learning Units v2") que convive con el catálogo
-de `events` heredado — ver `docs/prompts/claude-code_learning_units_v2_fase1.md`
-para el diseño completo. Contenido global (sin RLS por org); solo el progreso
+de `events` heredado (ver `docs/learning-units/`). Contenido global (sin RLS por org); solo el progreso
 del usuario (`learning_unit_attempts` y tablas hijas) es privado por org.
 
 **Consumer** (`/api/v1/modulos/*`, cualquier usuario autenticado):
