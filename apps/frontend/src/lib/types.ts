@@ -721,6 +721,15 @@ interface DynamicConfigBase {
   eyebrow?: string;
 }
 
+export type BreathPattern = "box" | "double_sigh" | "slow";
+export type RespiroConfig = DynamicConfigBase &
+  (
+    | { kind: "breath"; pattern: BreathPattern; cycles: number }
+    | { kind: "contemplation"; question: string; seconds: number; audio_url?: string }
+    | { kind: "grounding"; steps: string[] }
+    | { kind: "rehearsal"; steps: { title: string; prompt: string }[] }
+  );
+
 export type DynamicBlockType =
   | "commitment"
   | "predict_reveal"

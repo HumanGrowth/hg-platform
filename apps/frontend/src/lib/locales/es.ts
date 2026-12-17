@@ -756,6 +756,25 @@ export const es = {
     saving: "Guardando…",
     saveError: "No se guardó tu respuesta. Revisá tu conexión.",
     retry: "Reintentar",
+    respiro: {
+      skip: "Saltar",
+      start: "Empezar",
+      pause: "Pausar",
+      resume: "Seguir",
+      next: "Siguiente",
+      finish: "Terminar",
+      done: "Listo. Seguí cuando quieras.",
+      dizzy: "Si te mareás, volvé a tu ritmo normal.",
+      cycle: "Ciclo {n} de {total}",
+      step: "Paso {n} de {total}",
+      phases: {
+        inhale: "Inhalá",
+        topUp: "Un poco más",
+        hold: "Sostené",
+        exhale: "Exhalá",
+        rest: "Esperá",
+      },
+    },
   },
   companyLifecycle: {
     statusLabels: {

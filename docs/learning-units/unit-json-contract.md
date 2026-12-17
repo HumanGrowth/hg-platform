@@ -61,6 +61,18 @@ obligatorio. `respiro` y `game` son siempre opcionales, aunque digan `"required"
 
 | `type` | Campos |
 |---|---|
+| `respiro` | `kind` y los campos de ese `kind` (tabla de abajo). Siempre opcional; no guarda respuestas |
+
+**`respiro`**
+
+| `kind` | Campos |
+|---|---|
+| `breath` | `pattern`: `box` (4·4·4·4), `double_sigh` (dos inhalaciones y una exhalación larga) o `slow` (5,5 por minuto); `cycles`: 2 a 6 |
+| `contemplation` | `question` (hasta 300, admite un acento `==así==`), `seconds`: 30 a 120, `audio_url` opcional (`https`) |
+| `grounding` | `steps`: 3 a 5 textos. Se muestran en cuenta regresiva: con cinco, 5-4-3-2-1 |
+| `rehearsal` | `steps`: 2 o 3 pasos `{title, prompt}` |
+
+La plataforma solo agrega la nota de mareo en `breath`. El resto del texto, sin promesas de salud, lo pone el contenido.
 
 ### Dinámicas que todavía no existen
 

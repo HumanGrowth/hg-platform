@@ -14,12 +14,14 @@ import { useImmersive } from "@/lib/immersive-store";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import type { Block, LearningUnitAttempt, LearningUnitDetail, TextBlock } from "@/lib/types";
 
+import { DYNAMICS } from "./dynamics";
+
 /**
  * Showcase de las plantillas sociales de learning units (feat/lu-templates).
  * Monta el `UnitStoriesPlayer` REAL (9:16) con fixtures: una unit "vieja" sin
  * tags (se ve como siempre) y una "taggeada" (stat verde, quote, steps, tip).
  *
- *   /_showcase/lu-templates?unit=old|tagged|long&block=0..N&player=stories|btb|auto|shell|opening|completion
+ *   /_showcase/lu-templates?unit=old|tagged|long|dynamics&block=0..N&player=stories|btb|auto|shell|opening|completion
  *
  * `player=auto` replica el switch de `ModuloDetailView` (breakpoint 769px) y, en
  * desktop, la cadena de alturas del shell glass (`SpatialCanvas`: main con
@@ -31,6 +33,7 @@ import type { Block, LearningUnitAttempt, LearningUnitDetail, TextBlock } from "
  * No está linkeado en la app (carpeta `%5Fshowcase`: Next ignora las carpetas
  * con `_` literal, igual que `%5Fkit`). Todos los bloques vienen como completados
  * para que el player no llame a la API real (auto-complete a los 3s → 401 sin sesión).
+ * Las dinámicas arrancan sin completar: sin sesión, guardar muestra «Reintentar».
  */
 
 const CITATION = {
@@ -157,7 +160,7 @@ const VIDEO: Block[] = [
   ...TAGGED,
 ];
 
-const UNITS: Record<string, Block[]> = { old: OLD, tagged: TAGGED, long: LONG, video: VIDEO };
+const UNITS: Record<string, Block[]> = { old: OLD, tagged: TAGGED, long: LONG, video: VIDEO, dynamics: DYNAMICS };
 
 function makeUnit(blocks: Block[], dimension_code: string): LearningUnitDetail {
   return {
@@ -184,7 +187,7 @@ function makeAttempt(blocks: Block[]): LearningUnitAttempt {
     unit_id: "showcase-unit",
     started_at: null,
     completed_at: null,
-    block_progress: blocks.map((b) => ({ unit_block_id: b.id, status: "completed", submitted_at: null })),
+    block_progress: blocks.filter((b) => !("config" in b)).map((b) => ({ unit_block_id: b.id, status: "completed", submitted_at: null })),
   };
 }
 

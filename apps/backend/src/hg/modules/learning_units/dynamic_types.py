@@ -9,9 +9,13 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, StringConstraints, TypeAdapter
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter
+
+Short = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+Line = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
+Paragraph = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=600)]
 
 
 class DynamicConfig(BaseModel):
@@ -44,4 +48,45 @@ class Dynamic:
     to_action_plan: bool = False
 
 
-DYNAMICS: dict[str, Dynamic] = {}
+# ─────────────────────────── Respiro (UR-11) ───────────────────────────
+# Solo completitud: no guarda respuestas ni registra cómo se sintió la persona.
+
+
+class BreathConfig(DynamicConfig):
+    kind: Literal["breath"]
+    pattern: Literal["box", "double_sigh", "slow"]
+    cycles: int = Field(ge=2, le=6)
+
+
+class ContemplationConfig(DynamicConfig):
+    kind: Literal["contemplation"]
+    question: Line
+    seconds: int = Field(ge=30, le=120)
+    audio_url: Annotated[str, StringConstraints(pattern=r"^https://\S+$", max_length=500)] | None = None
+
+
+class GroundingConfig(DynamicConfig):
+    """Cuenta regresiva por los sentidos: con 5 pasos, 5-4-3-2-1."""
+
+    kind: Literal["grounding"]
+    steps: list[Line] = Field(min_length=3, max_length=5)
+
+
+class RehearsalStep(BaseModel):
+    title: Short
+    prompt: Line
+
+
+class RehearsalConfig(DynamicConfig):
+    kind: Literal["rehearsal"]
+    steps: list[RehearsalStep] = Field(min_length=2, max_length=3)
+
+
+RespiroConfig = Annotated[
+    BreathConfig | ContemplationConfig | GroundingConfig | RehearsalConfig, Field(discriminator="kind")
+]
+
+
+DYNAMICS: dict[str, Dynamic] = {
+    "respiro": Dynamic(TypeAdapter(RespiroConfig)),
+}

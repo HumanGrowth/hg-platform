@@ -2,6 +2,8 @@ import type * as React from "react";
 
 import type { DynamicBlockType, InteractiveLast, InteractivePayload } from "@/lib/types";
 
+import { RespiroView } from "./RespiroView";
+
 /** Lo que recibe la vista de cada dinámica. */
 export interface DynamicViewProps<C> {
   config: C;
@@ -21,7 +23,9 @@ export interface DynamicViewProps<C> {
 type AnyView = React.ComponentType<DynamicViewProps<any>>;
 
 /** Una vista por tipo implementado. */
-export const DYNAMIC_VIEWS: Partial<Record<DynamicBlockType, AnyView>> = {};
+export const DYNAMIC_VIEWS: Partial<Record<DynamicBlockType, AnyView>> = {
+  respiro: RespiroView,
+};
 
 /** Tipos que muestran la respuesta anterior antes de contestar de nuevo. */
 export const SHOWS_PREVIOUS: ReadonlySet<DynamicBlockType> = new Set(["spectrum", "game"]);

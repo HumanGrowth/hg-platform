@@ -753,6 +753,25 @@ export const en = {
     saving: "Saving…",
     saveError: "Your answer wasn't saved. Check your connection.",
     retry: "Try again",
+    respiro: {
+      skip: "Skip",
+      start: "Start",
+      pause: "Pause",
+      resume: "Resume",
+      next: "Next",
+      finish: "Finish",
+      done: "Done. Continue whenever you like.",
+      dizzy: "If you feel dizzy, go back to your normal rhythm.",
+      cycle: "Cycle {n} of {total}",
+      step: "Step {n} of {total}",
+      phases: {
+        inhale: "Breathe in",
+        topUp: "A little more",
+        hold: "Hold",
+        exhale: "Breathe out",
+        rest: "Wait",
+      },
+    },
   },
   companyLifecycle: {
     statusLabels: {
