@@ -6,8 +6,9 @@ from typing import Any
 import pytest
 from sqlalchemy import select
 
+from hg.modules.learning_units.dynamic_types import DYNAMICS
 from hg.modules.learning_units.interactive import validate_config
-from hg.modules.learning_units.models import SavedTip
+from hg.modules.learning_units.models import DYNAMIC_BLOCK_TYPES, SavedTip
 from hg.modules.learning_units.services import _block_to_create
 
 from ._interactive_helpers import Dynamics, dyn
@@ -33,6 +34,23 @@ PERSPECTIVE = {
 }
 SPECTRUM = {"question": "¿Cuándo termina tu día?", "left": "A la hora", "right": "Nunca"}
 
+DIALOGUE = {"character": "Andrés", "turns": [
+    {"line": "¿Cómo venís?", "replies": [
+        {"text": "Bien", "reaction": "Dale.", "note": "Cierra."}, {"text": "Trabado", "reaction": "¿Con qué?", "note": "Abre."},
+    ]},
+]}
+REFRAME = {"sentence": "Siempre llego tarde a todo.", "flagged_words": ["siempre", "a todo"], "tags": ["Generalizar"]}
+TEACH_BACK = {"prompt": "Explicalo en una frase.", "key_ideas": ["hora fija", "línea de cierre"], "model_answer": "Corto a mi hora."}
+BRIDGE = {"mechanic": "associate", "title": "Puente", "rounds": [
+    {"clues": ["Mar", "Café"], "answer": "Espuma", "accept_variants": ["la espuma"], "hint": "Es blanca"},
+    {"clues": ["Sol", "Reloj"], "answer": "Hora"},
+]}
+PAIRS = {"mechanic": "associate", "title": "Pares", "pairs": [{"left": f"L{i}", "right": f"R{i}"} for i in range(3)]}
+ALLOCATE = {
+    "mechanic": "allocate", "title": "Tu semana", "total": 10, "options": ["Reuniones", "Foco", "Mails"],
+    "reference": {"values": [3, 5, 2], "source": "Estudio X, 2024"},
+}
+
 VALID: list[tuple[str, dict[str, Any]]] = [
     ("respiro", BREATH),
     ("respiro", CONTEMPLATION),
@@ -45,6 +63,12 @@ VALID: list[tuple[str, dict[str, Any]]] = [
     ("scenario", SCENARIO | {"character": "Seba"}),
     ("perspective", PERSPECTIVE),
     ("spectrum", SPECTRUM | {"note": "Solo lo ves vos."}),
+    ("dialogue", DIALOGUE),
+    ("reframe", REFRAME | {"example": "A veces llego tarde."}),
+    ("teach_back", TEACH_BACK),
+    ("game", BRIDGE),
+    ("game", PAIRS),
+    ("game", ALLOCATE),
 ]
 INVALID: list[tuple[str, dict[str, Any]]] = [
     ("respiro", {"kind": "siesta"}),
@@ -66,6 +90,13 @@ INVALID: list[tuple[str, dict[str, Any]]] = [
     ("scenario", SCENARIO | {"options": SCENARIO["options"] * 3}),
     ("perspective", PERSPECTIVE | {"max_pick": 5}),
     ("spectrum", {k: v for k, v in SPECTRUM.items() if k != "right"}),
+    ("dialogue", DIALOGUE | {"turns": DIALOGUE["turns"] * 5}),
+    ("reframe", REFRAME | {"flagged_words": ["nunca"]}),
+    ("teach_back", TEACH_BACK | {"key_ideas": ["una"]}),
+    ("game", BRIDGE | {"pairs": PAIRS["pairs"]}),
+    ("game", {"mechanic": "associate", "title": "Vacío"}),
+    ("game", ALLOCATE | {"reference": {"values": [3, 5, 3], "source": "X"}}),
+    ("game", ALLOCATE | {"reference": {"values": [3, 5, 2]}}),
 ]
 
 
@@ -119,9 +150,16 @@ def test_game_keeps_the_best_own_score_only(dyn: Dynamics) -> None:
         ("scenario", SCENARIO, {"option": 1}, {"option": 1}),
         ("perspective", PERSPECTIVE, {"picks": [2, 0, 2]}, {"picks": [0, 2]}),
         ("spectrum", SPECTRUM, {"value": 35}, {"value": 35}),
+        ("dialogue", DIALOGUE, {"replies": [1]}, {"replies": [1]}),
+        ("reframe", REFRAME, {"marked": ["Siempre"], "text": " Hoy llegué tarde. "},
+         {"marked": ["Siempre"], "text": "Hoy llegué tarde."}),
+        ("teach_back", TEACH_BACK, {"text": "Corto a una hora fija."}, {"text": "Corto a una hora fija."}),
+        ("game", BRIDGE, {"texts": ["  LA ESPUMA ", "minuto"]}, {"score": 1, "total": 2, "best": 1}),
+        ("game", ALLOCATE, {"amounts": [5, 3, 2]}, {"score": 80, "total": 100, "best": 80}),
+        ("game", PAIRS, {"tries": 5}, {"score": 5, "total": 3, "best": 5, "lower_is_better": True}),
     ],
 )
-def test_one_screen_answers(
+def test_answers_are_stored_as_evaluated(
     dyn: Dynamics, type_: str, config: dict[str, Any], answer: dict[str, Any], payload: dict[str, Any]
 ) -> None:
     b = dyn.block(type_, config)
@@ -138,6 +176,14 @@ def test_one_screen_answers(
         ("perspective", PERSPECTIVE, {"picks": [9]}),
         ("spectrum", SPECTRUM, {"value": -1}),
         ("commitment", COMMITMENT, {"situation": "Otra cosa", "action": "Cierro"}),
+        ("dialogue", DIALOGUE, {"replies": [2]}),
+        ("dialogue", DIALOGUE, {"replies": []}),
+        ("reframe", REFRAME, {"marked": ["nunca"], "text": "x"}),
+        ("reframe", REFRAME, {"marked": [], "text": "  "}),
+        ("teach_back", TEACH_BACK, {"text": "x" * 141}),
+        ("game", BRIDGE, {"tries": 4}),
+        ("game", PAIRS, {"tries": 2}),
+        ("game", ALLOCATE, {"amounts": [5, 5, 5]}),
     ],
 )
 def test_answers_out_of_the_config_are_rejected(
@@ -171,3 +217,13 @@ def test_commitment_goes_to_the_action_plan_once(dyn: Dynamics) -> None:
     assert len(dyn.s.scalars(tips).all()) == 2
     listed = dyn.client.get("/api/v1/me/tips", headers=dyn.headers()).json()
     assert {t["source"] for t in listed} == {"commitment"}
+
+
+def test_fewer_tries_is_a_better_mark(dyn: Dynamics) -> None:
+    b = dyn.block("game", PAIRS, required=False)
+    assert [dyn.saved(b, {"tries": t})["best"] for t in (6, 4, 9)] == [6, 4, 4]
+
+
+def test_every_type_is_implemented() -> None:
+    assert set(DYNAMICS) == DYNAMIC_BLOCK_TYPES
+    assert {t for t, _ in VALID} == {t for t, _ in INVALID} == DYNAMIC_BLOCK_TYPES

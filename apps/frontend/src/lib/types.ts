@@ -746,7 +746,42 @@ interface GameConfigBase extends DynamicConfigBase {
   timed: boolean;
 }
 export type SortGameConfig = GameConfigBase & { mechanic: "sort"; categories: string[]; cards: SortCard[] };
-export type GameConfig = SortGameConfig;
+export interface AssociateRound {
+  clues: string[];
+  answer: string;
+  accept_variants: string[];
+  hint?: string;
+}
+export interface AssociatePair {
+  left: string;
+  right: string;
+}
+export type BridgeGameConfig = GameConfigBase & { mechanic: "associate"; rounds: AssociateRound[] };
+export type PairsGameConfig = GameConfigBase & { mechanic: "associate"; pairs: AssociatePair[] };
+export type AllocateGameConfig = GameConfigBase & {
+  mechanic: "allocate";
+  total: number;
+  options: string[];
+  reference: { values: number[]; source: string };
+};
+export type GameConfig = SortGameConfig | BridgeGameConfig | PairsGameConfig | AllocateGameConfig;
+
+export interface DialogueConfig extends DynamicConfigBase {
+  character: string;
+  turns: { line: string; replies: { text: string; reaction: string; note: string }[] }[];
+}
+export interface ReframeConfig extends DynamicConfigBase {
+  sentence: string;
+  flagged_words: string[];
+  tags: string[];
+  example?: string;
+}
+export interface TeachBackConfig extends DynamicConfigBase {
+  prompt: string;
+  max_chars: number;
+  key_ideas: string[];
+  model_answer: string;
+}
 
 export interface CommitmentConfig extends DynamicConfigBase {
   if_options: string[];

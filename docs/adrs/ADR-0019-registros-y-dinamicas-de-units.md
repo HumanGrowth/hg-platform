@@ -77,6 +77,20 @@ no rompe el player. Si un tipo necesita consultas pesadas, se puede mover a su t
 En los dos casos `unit_block_type` es un enum de Postgres: sumar valores exige migración, y quitarlos no es directo en el
 `downgrade`.
 
+### Formas precisadas al implementar (UR-10 a UR-14)
+
+La tabla de arriba fija nombres y campos. Donde dejaba lugar a dudas, se eligió lo más simple; el detalle y los límites
+están en `docs/learning-units/unit-json-contract.md`.
+
+- `answer` de `sort_cards` y del juego `sort`: índice del grupo, desde 0.
+- `allocate.reference`: `{values, source}`, con un número por opción que suma `total`. La marca es el porcentaje de
+  coincidencia con la referencia.
+- `associate` con pares: la marca son los intentos (menos es mejor), jugando de memoria o con las cartas a la vista.
+- `reframe.tags`: nombre del patrón de la frase. Se muestra junto a las palabras marcadas.
+- `teach_back.key_ideas`: una idea aparece con la mitad de sus palabras de 4 letras o más. Orienta, no impide guardar.
+- `commitment`: un pendiente por bloque en el plan de acción. Repetirlo lo reescribe, salvo que ya esté hecho.
+- El reloj de un juego no se guarda.
+
 ### De borrador a unit
 
 Cuando un tipo se implementa, contenido mueve ese bloque de `borrador_dinamicas.json` a `unit.json`. Opcional: un script

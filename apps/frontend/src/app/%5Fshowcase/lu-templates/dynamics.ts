@@ -1,14 +1,17 @@
 import type {
   Block,
   CommitmentConfig,
+  DialogueConfig,
   DynamicBlockType,
   GameConfig,
   PerspectiveConfig,
   PredictRevealConfig,
+  ReframeConfig,
   RespiroConfig,
   ScenarioConfig,
   SortCardsConfig,
   SpectrumConfig,
+  TeachBackConfig,
 } from "@/lib/types";
 
 /** Ejemplos de cada dinámica (ADR-0019) para `?unit=dynamics&block=N`. */
@@ -107,5 +110,66 @@ export const DYNAMICS: Block[] = [
     left: "Cuando cierro la computadora",
     right: "Cuando dejo de mirar el chat",
     note: "Solo lo ves vos. La próxima vez vas a ver dónde te marcaste hoy.",
+  }),
+  dyn<DialogueConfig>("dialogue", {
+    eyebrow: "La charla de las 10",
+    character: "Andrés",
+    turns: [
+      {
+        line: "¿Cómo venís con el informe?",
+        replies: [
+          { text: "Bien, todo bien.", reaction: "Perfecto, entonces lo veo hoy.", note: "Cierra el tema y te deja solo con el problema." },
+          { text: "Trabado en la sección tres.", reaction: "¿Qué te falta para destrabarla?", note: "Nombra el punto exacto y abre la ayuda." },
+        ],
+      },
+      {
+        line: "¿Para cuándo lo tenés?",
+        replies: [
+          { text: "Lo antes posible.", reaction: "Mmm, ¿eso es hoy o el viernes?", note: "Suena bien, pero no dice nada." },
+          { text: "El jueves a las 3.", reaction: "Listo, lo agendo.", note: "Una hora concreta evita el seguimiento." },
+        ],
+      },
+    ],
+  }),
+  dyn<ReframeConfig>("reframe", {
+    eyebrow: "Cambiá la frase",
+    sentence: "Siempre llego tarde y nunca me organizo.",
+    flagged_words: ["siempre", "nunca"],
+    tags: ["Generalizar"],
+    example: "Esta semana llegué tarde dos veces. Mañana preparo todo la noche anterior.",
+  }),
+  dyn<TeachBackConfig>("teach_back", {
+    eyebrow: "En tus palabras",
+    prompt: "Explicale a alguien de tu equipo cómo cerrás el día.",
+    max_chars: 140,
+    key_ideas: ["Hora fija", "Línea escrita", "Canal de urgencias"],
+    model_answer: "Corto a una hora fija, dejo una línea escrita para mañana y un canal de urgencias.",
+  }),
+  dyn<GameConfig>("game", {
+    mechanic: "associate",
+    title: "Palabra puente",
+    timed: false,
+    rounds: [
+      { clues: ["Reunión", "Viaje", "Día"], answer: "Agenda", accept_variants: ["la agenda"], hint: "Ahí anotás las horas." },
+      { clues: ["Puerta", "Código", "Éxito"], answer: "Clave", accept_variants: [] },
+    ],
+  }),
+  dyn<GameConfig>("game", {
+    mechanic: "associate",
+    title: "Encontrá el par",
+    timed: true,
+    pairs: [
+      { left: "Observación", right: "Falta la fuente" },
+      { left: "Veredicto", right: "Sos desordenado" },
+      { left: "Pedido", right: "¿Lo ves hoy?" },
+    ],
+  }),
+  dyn<GameConfig>("game", {
+    mechanic: "allocate",
+    title: "Repartí tu semana",
+    timed: false,
+    total: 10,
+    options: ["Reuniones", "Trabajo profundo", "Mensajes"],
+    reference: { values: [3, 5, 2], source: "Ejemplo de la plataforma" },
   }),
 ];

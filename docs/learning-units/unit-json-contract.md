@@ -69,6 +69,9 @@ obligatorio. `respiro` y `game` son siempre opcionales, aunque digan `"required"
 | `scenario` | `situation`, `character` (opcional), `options`: 2 a 4 `{text, consequence}`. Sin respuesta correcta ni nota |
 | `perspective` | `message`, `from`, `emotions` (4 a 6), `max_pick` (cuántas se pueden elegir), `lesson` |
 | `spectrum` | `question`, `left`, `right` (hasta 80 cada uno), `note` (opcional). Guarda un historial que solo ve la persona |
+| `dialogue` | `character`, `turns`: 1 a 4 `{line, replies}`, con 2 a 4 `replies` `{text, reaction, note}`. Guion fijo: la respuesta cambia la reacción, no el turno siguiente |
+| `reframe` | `sentence`; `flagged_words`: 1 a 8 palabras o frases que aparecen tal cual en `sentence`; `tags` (opcional, hasta 6): nombre del patrón, por ejemplo «Generalizar»; `example` (opcional) |
+| `teach_back` | `prompt`, `max_chars` (60 a 280, por defecto 140), `key_ideas` (2 o 3, cortas), `model_answer` |
 
 Largo máximo: 300 caracteres por texto; 600 en `situation`, `message`, `lesson` y `explanation`.
 
@@ -88,14 +91,20 @@ La plataforma solo agrega la nota de mareo en `breath`. El resto del texto, sin 
 | `mechanic` | Campos |
 |---|---|
 | `sort` | `categories`: 2 a 4; `cards`: 3 a 12 tarjetas `{text, answer, explanation}`, con `answer` como índice en `categories` desde `0` |
+| `associate`, palabra puente | `rounds`: 1 a 8 `{clues, answer, accept_variants, hint}`, con 2 a 4 `clues`. `accept_variants` y `hint` son opcionales. Se compara sin mayúsculas, acentos ni puntuación |
+| `associate`, pares | `pairs`: 3 a 6 `{left, right}`. Va `rounds` o `pairs`, nunca los dos. La marca son los intentos: menos es mejor |
+| `allocate` | `total` (2 a 1000), `options` (2 a 6 textos), `reference`: `{values, source}`, con un número por opción que sume `total` y la fuente obligatoria |
 
 Con `timed`, el reloj se puede apagar y no se muestra en Paz interior. El tiempo no se guarda.
 
+**`teach_back`:** una idea de `key_ideas` se marca como detectada cuando aparece al menos la mitad de sus palabras de 4
+letras o más, sin importar mayúsculas ni acentos. No usa AI ni da nota: conviene escribir ideas de 1 a 3 palabras.
+
 ### Dinámicas que todavía no existen
 
-Van en `borrador_dinamicas.json`, en la carpeta de la unidad, nunca en `unit.json`. Un `type` desconocido o sin
-implementar en `unit.json` **hace fallar esa unidad** con un mensaje que dice cuál es y en qué posición está. Cuando la
-plataforma implemente el tipo, su contenido pasa a `unit.json`.
+Hoy están implementadas todas las del ADR-0019. Una nueva va en `borrador_dinamicas.json`, en la carpeta de la unidad,
+nunca en `unit.json`. Un `type` desconocido o sin implementar en `unit.json` **hace fallar esa unidad** con un mensaje
+que dice cuál es y en qué posición está. Cuando la plataforma implemente el tipo, su contenido pasa a `unit.json`.
 
 ## Ejemplo válido
 

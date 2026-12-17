@@ -85,7 +85,8 @@ export function PlayerFooter({
         size="lg"
         onClick={action ? action.run : onNext}
         disabled={action ? action.disabled : !canAdvance}
-        className="h-[52px] flex-1"
+        // En pantallas de 320 px una etiqueta larga va en dos líneas en vez de salirse.
+        className="h-[52px] min-w-0 flex-1 whitespace-normal px-3 leading-tight"
       >
         {action ? action.label : "Continuar"}
       </Button>

@@ -3,13 +3,16 @@ import type * as React from "react";
 import type { DynamicBlockType, InteractiveLast, InteractivePayload } from "@/lib/types";
 
 import { CommitmentView } from "./CommitmentView";
+import { DialogueView } from "./DialogueView";
 import { GameView } from "./GameView";
 import { PerspectiveView } from "./PerspectiveView";
 import { PredictRevealView } from "./PredictRevealView";
+import { ReframeView } from "./ReframeView";
 import { RespiroView } from "./RespiroView";
 import { ScenarioView } from "./ScenarioView";
 import { SortCardsView } from "./SortCardsView";
 import { SpectrumView } from "./SpectrumView";
+import { TeachBackView } from "./TeachBackView";
 
 /** Lo que recibe la vista de cada dinámica. */
 export interface DynamicViewProps<C> {
@@ -30,15 +33,18 @@ export interface DynamicViewProps<C> {
 type AnyView = React.ComponentType<DynamicViewProps<any>>;
 
 /** Una vista por tipo implementado. */
-export const DYNAMIC_VIEWS: Partial<Record<DynamicBlockType, AnyView>> = {
+export const DYNAMIC_VIEWS: Record<DynamicBlockType, AnyView> = {
   commitment: CommitmentView,
+  dialogue: DialogueView,
   game: GameView,
   perspective: PerspectiveView,
   predict_reveal: PredictRevealView,
+  reframe: ReframeView,
   respiro: RespiroView,
   scenario: ScenarioView,
   sort_cards: SortCardsView,
   spectrum: SpectrumView,
+  teach_back: TeachBackView,
 };
 
 /** Tipos que muestran la respuesta anterior antes de contestar de nuevo. */

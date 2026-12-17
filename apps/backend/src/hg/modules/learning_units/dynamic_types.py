@@ -7,6 +7,8 @@ lo rechazan el importador y el CMS.
 """
 from __future__ import annotations
 
+import re
+import unicodedata
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Annotated, Any, Literal
@@ -18,6 +20,13 @@ from hg.modules.learning_units.schemas import CitationOut
 Short = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
 Line = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
 Paragraph = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=600)]
+
+
+def normalize(text: str) -> str:
+    """Minúsculas, sin acentos ni puntuación, con un solo espacio entre palabras. Espejo de
+    ``normalize`` en ``blocks/dynamics/text.ts``."""
+    plain = "".join(ch for ch in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(ch))
+    return " ".join(re.findall(r"[^\W_]+", plain))
 
 
 class DynamicConfig(BaseModel):
@@ -149,9 +158,90 @@ class SortGameConfig(GameConfig):
         return self
 
 
-def _evaluate_game(c: SortGameConfig, a: SortAnswer) -> dict[str, Any]:
-    score = _grade_cards(c.cards, len(c.categories), a.answers)
-    return {"score": score, "total": len(c.cards), "best": score}
+class AssociateRound(BaseModel):
+    clues: list[Short] = Field(min_length=2, max_length=4)
+    answer: Short
+    accept_variants: list[Short] = Field(default=[], max_length=10)
+    hint: Line | None = None
+
+
+class AssociatePair(BaseModel):
+    left: Short
+    right: Short
+
+
+class AssociateGameConfig(GameConfig):
+    """Palabra puente (``rounds``) o pares (``pairs``): uno de los dos."""
+
+    mechanic: Literal["associate"]
+    rounds: list[AssociateRound] | None = Field(default=None, min_length=1, max_length=8)
+    pairs: list[AssociatePair] | None = Field(default=None, min_length=3, max_length=6)
+
+    @model_validator(mode="after")
+    def _one_of(self) -> AssociateGameConfig:
+        if (self.rounds is None) == (self.pairs is None):
+            raise ValueError("associate lleva `rounds` o `pairs`, uno de los dos")
+        return self
+
+
+class AllocateReference(BaseModel):
+    values: list[int]
+    source: Line
+
+
+class AllocateGameConfig(GameConfig):
+    mechanic: Literal["allocate"]
+    total: int = Field(ge=2, le=1000)
+    options: list[Short] = Field(min_length=2, max_length=6)
+    reference: AllocateReference
+
+    @model_validator(mode="after")
+    def _reference(self) -> AllocateGameConfig:
+        values = self.reference.values
+        if len(values) != len(self.options) or min(values) < 0 or sum(values) != self.total:
+            raise ValueError("reference.values lleva un número por opción y suma `total`")
+        return self
+
+
+AnyGame = Annotated[SortGameConfig | AssociateGameConfig | AllocateGameConfig, Field(discriminator="mechanic")]
+
+
+class GameAnswer(DynamicAnswer):
+    """El campo que corresponde a la mecánica; los demás van vacíos."""
+
+    answers: list[int] | None = None  # sort
+    texts: list[str] | None = None  # associate · rounds
+    tries: int | None = Field(default=None, ge=1, le=1000)  # associate · pairs
+    amounts: list[int] | None = None  # allocate
+
+
+def _mark(score: int, total: int) -> dict[str, Any]:
+    return {"score": score, "total": total, "best": score}
+
+
+def _evaluate_game(c: SortGameConfig | AssociateGameConfig | AllocateGameConfig, a: GameAnswer) -> dict[str, Any]:
+    if isinstance(c, SortGameConfig):
+        return _mark(_grade_cards(c.cards, len(c.categories), a.answers or []), len(c.cards))
+    if isinstance(c, AllocateGameConfig):
+        amounts = a.amounts or []
+        if len(amounts) != len(c.options) or min(amounts) < 0 or sum(amounts) != c.total:
+            raise AnswerError(f"hace falta repartir {c.total} entre todas las opciones")
+        # Cuánto coincide con la referencia: 100 = igual.
+        moved = sum(abs(x - y) for x, y in zip(amounts, c.reference.values, strict=True)) / 2
+        return _mark(round(100 * (1 - moved / c.total)), 100)
+    if c.rounds is not None:
+        texts = a.texts or []
+        if len(texts) != len(c.rounds):
+            raise AnswerError("hace falta una respuesta por ronda")
+        hits = sum(
+            normalize(text) in {normalize(v) for v in (r.answer, *r.accept_variants)}
+            for text, r in zip(texts, c.rounds, strict=True)
+        )
+        return _mark(hits, len(c.rounds))
+    pairs = len(c.pairs or [])
+    if a.tries is None or a.tries < pairs:
+        raise AnswerError("hacen falta al menos tantos intentos como pares")
+    return {**_mark(a.tries, pairs), "lower_is_better": True}
 
 
 # ─────────────────────────── Dinámicas de una pantalla (UR-13) ───────────────────────────
@@ -244,7 +334,87 @@ class SpectrumAnswer(DynamicAnswer):
     value: int = Field(ge=0, le=100)
 
 
+# ─────────────────────────── Dinámicas de más contenido (UR-14) ───────────────────────────
+
+
+class DialogueReply(BaseModel):
+    text: Line
+    reaction: Line
+    note: Line
+
+
+class DialogueTurn(BaseModel):
+    line: Line
+    replies: list[DialogueReply] = Field(min_length=2, max_length=4)
+
+
+class DialogueConfig(DynamicConfig):
+    """Guion fijo, sin AI: la conversación sigue igual sea cual sea la respuesta."""
+
+    character: Short
+    turns: list[DialogueTurn] = Field(min_length=1, max_length=4)
+
+
+class DialogueAnswer(DynamicAnswer):
+    replies: list[int]
+
+
+def _evaluate_dialogue(c: DialogueConfig, a: DialogueAnswer) -> dict[str, Any]:
+    if len(a.replies) != len(c.turns) or any(
+        not 0 <= r < len(t.replies) for r, t in zip(a.replies, c.turns, strict=True)
+    ):
+        raise AnswerError("hace falta una respuesta válida por turno")
+    return {"replies": a.replies}
+
+
+class ReframeConfig(DynamicConfig):
+    sentence: Line
+    flagged_words: list[Short] = Field(min_length=1, max_length=8)
+    tags: list[Short] = Field(default=[], max_length=6)
+    example: Line | None = None
+
+    @model_validator(mode="after")
+    def _flagged_are_in_the_sentence(self) -> ReframeConfig:
+        sentence = f" {normalize(self.sentence)} "
+        for word in self.flagged_words:
+            if f" {normalize(word)} " not in sentence:
+                raise ValueError(f"{word!r} está en flagged_words pero no en sentence")
+        return self
+
+
+class ReframeAnswer(DynamicAnswer):
+    marked: list[Short] = Field(max_length=60)
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+
+
+def _evaluate_reframe(c: ReframeConfig, a: ReframeAnswer) -> dict[str, Any]:
+    words = set(normalize(c.sentence).split())
+    if any(not set(normalize(m).split()) <= words for m in a.marked):
+        raise AnswerError("se marcó una palabra que no está en la frase")
+    return {"marked": a.marked, "text": a.text}
+
+
+class TeachBackConfig(DynamicConfig):
+    prompt: Line
+    max_chars: int = Field(default=140, ge=60, le=280)
+    key_ideas: list[Short] = Field(min_length=2, max_length=3)
+    model_answer: Line
+
+
+class TeachBackAnswer(DynamicAnswer):
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+def _evaluate_teach_back(c: TeachBackConfig, a: TeachBackAnswer) -> dict[str, Any]:
+    if len(a.text) > c.max_chars:
+        raise AnswerError(f"hasta {c.max_chars} caracteres")
+    return {"text": a.text}
+
+
 DYNAMICS: dict[str, Dynamic] = {
+    "dialogue": Dynamic(TypeAdapter(DialogueConfig), DialogueAnswer, _evaluate_dialogue),
+    "reframe": Dynamic(TypeAdapter(ReframeConfig), ReframeAnswer, _evaluate_reframe),
+    "teach_back": Dynamic(TypeAdapter(TeachBackConfig), TeachBackAnswer, _evaluate_teach_back),
     "commitment": Dynamic(
         TypeAdapter(CommitmentConfig), CommitmentAnswer, _evaluate_commitment, to_action_plan=True
     ),
@@ -257,6 +427,6 @@ DYNAMICS: dict[str, Dynamic] = {
         TypeAdapter(SpectrumConfig), SpectrumAnswer, lambda _c, a: {"value": a.value}, history=True
     ),
     "sort_cards": Dynamic(TypeAdapter(SortCardsConfig), SortAnswer, _evaluate_sort),
-    "game": Dynamic(TypeAdapter(SortGameConfig), SortAnswer, _evaluate_game),
+    "game": Dynamic(TypeAdapter(AnyGame), GameAnswer, _evaluate_game),
     "respiro": Dynamic(TypeAdapter(RespiroConfig)),
 }

@@ -15,6 +15,10 @@ import { cn } from "@/lib/utils";
 export const FOCUS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2";
 
+/** Borde de un campo dentro de la tarjeta. `!`: el vidrio pone un borde blanco que sobre
+ * otra superficie clara no se distingue. */
+export const FIELD_BORDER = "!border-border-strong";
+
 export interface Saver {
   state: "idle" | "saving" | "saved" | "error";
   /** Guarda y devuelve lo guardado, o `null` si falló (queda «Reintentar»). */
@@ -136,7 +140,8 @@ export function Reveal({ children, className }: { children: React.ReactNode; cla
 
 /**
  * Zona de arrastre propio. El player móvil se cierra deslizando hacia abajo y escucha
- * `pointerdown` nativo: se corta acá para que los dos gestos no se mezclen.
+ * `pointerdown` nativo: se corta acá para que los dos gestos no se mezclen. El `click` que
+ * queda al soltar tampoco sube: cerca del borde, el player lo leería como «avanzar».
  */
 export function DragZone({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
@@ -147,7 +152,7 @@ export function DragZone({ children, className }: { children: React.ReactNode; c
     return () => el?.removeEventListener("pointerdown", stop);
   }, []);
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} onClick={(e) => e.stopPropagation()}>
       {children}
     </div>
   );

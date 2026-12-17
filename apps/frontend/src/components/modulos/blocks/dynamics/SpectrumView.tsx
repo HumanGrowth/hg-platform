@@ -62,7 +62,7 @@ export function SpectrumView({ config, dimensionCode, last, save }: DynamicViewP
       <p role="status" className="font-sans text-sm font-semibold tabular-nums text-fg empty:hidden">
         {saver.state === "saved" && c.saved.replace("{value}", String(value))}
       </p>
-      <p className="font-sans text-xs text-fg-muted">{config.note ?? c.private}</p>
+      <p className="font-sans text-xs text-fg-muted">{config.note ?? getCopy().dynamics.private}</p>
     </DynamicFrame>
   );
 }

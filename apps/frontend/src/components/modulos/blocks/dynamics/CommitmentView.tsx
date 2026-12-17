@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { getCopy } from "@/lib/i18n";
 import type { CommitmentConfig } from "@/lib/types";
 
-import { DynamicFrame, OptionButton, Reveal, useSaver } from "./parts";
+import { DynamicFrame, FIELD_BORDER, OptionButton, Reveal, useSaver } from "./parts";
 import type { DynamicViewProps } from "./registry";
 
 const CUSTOM_MAX = 300;
@@ -104,6 +104,7 @@ function Choices({
           aria-label={`${title} ${c.custom}`}
           value={value.custom}
           maxLength={CUSTOM_MAX}
+          className={FIELD_BORDER}
           onChange={(e) => onChange({ custom: e.target.value })}
         />
       )}

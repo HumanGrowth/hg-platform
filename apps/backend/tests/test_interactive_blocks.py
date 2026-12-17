@@ -144,8 +144,10 @@ def test_requires_an_attempt_and_an_interactive_block(dyn: Dynamics) -> None:
 
 def test_importer_rejects_unimplemented_and_malformed_types() -> None:
     check_block_types([{"type": "scenario", "required": False, "eyebrow": "Hoy", "question": "¿?"}])
-    with pytest.raises(UnitDictError, match=r"no soportado.*'game'.*posición 2"):
-        check_block_types([{"type": "text_context"}, {"type": "game"}])
+    with pytest.raises(UnitDictError, match=r"no soportado.*'holograma'.*posición 2"):
+        check_block_types([{"type": "text_context"}, {"type": "holograma"}])
+    with pytest.raises(UnitDictError, match=r"no soportado.*'game'"):  # sin entrada en el registro de prueba
+        check_block_types([{"type": "game"}])
     with pytest.raises(UnitDictError, match=r"posición 1 · scenario: question"):
         check_block_types([{"type": "scenario"}])
 
