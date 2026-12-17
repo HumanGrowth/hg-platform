@@ -17,11 +17,17 @@ CONTEMPLATION = {"kind": "contemplation", "question": "¿Qué ==depende== de vos
 GROUNDING = {"kind": "grounding", "steps": ["Cosas que ves", "Que tocás", "Que oís", "Que olés", "Que saboreás"]}
 REHEARSAL = {"kind": "rehearsal", "steps": [{"title": "Antes", "prompt": "Entrás."}, {"title": "Durante", "prompt": "Hablás."}]}
 
+CARDS = [{"text": f"Tarjeta {i}", "answer": i % 2, "explanation": "Porque sí."} for i in range(4)]
+SORT_CARDS = {"labels": ["Observación", "Veredicto"], "cards": CARDS}
+SORT_GAME = {"mechanic": "sort", "title": "A su lugar", "categories": ["Hoy", "Después", "Nunca"], "cards": CARDS}
+
 VALID: list[tuple[str, dict[str, Any]]] = [
     ("respiro", BREATH),
     ("respiro", CONTEMPLATION),
     ("respiro", GROUNDING),
     ("respiro", REHEARSAL),
+    ("sort_cards", SORT_CARDS),
+    ("game", SORT_GAME | {"timed": True}),
 ]
 INVALID: list[tuple[str, dict[str, Any]]] = [
     ("respiro", {"kind": "siesta"}),
@@ -31,6 +37,12 @@ INVALID: list[tuple[str, dict[str, Any]]] = [
     ("respiro", CONTEMPLATION | {"audio_url": "http://inseguro.test/a.mp3"}),
     ("respiro", GROUNDING | {"steps": ["uno"]}),
     ("respiro", REHEARSAL | {"steps": [{"title": "Solo uno", "prompt": "x"}]}),
+    ("sort_cards", SORT_CARDS | {"labels": ["Uno"]}),
+    ("sort_cards", SORT_CARDS | {"cards": CARDS[:2]}),
+    ("sort_cards", SORT_CARDS | {"cards": [*CARDS, CARDS[0] | {"answer": 2}]}),
+    ("sort_cards", SORT_CARDS | {"cards": [*CARDS, CARDS[0] | {"answer": "Veredicto"}]}),
+    ("game", SORT_GAME | {"mechanic": "ruleta"}),
+    ("game", SORT_GAME | {"title": ""}),
 ]
 
 
@@ -56,3 +68,22 @@ def test_respiro_is_never_required_and_stores_nothing(dyn: Dynamics) -> None:
     assert dyn.submit(b, {"mood": "bien"}).status_code == 422
     assert dyn.client.post(f"{b.base}/complete", headers=dyn.headers()).status_code == 200
     assert dyn.rows(b) == []
+
+
+def test_sort_cards_is_graded_by_the_server(dyn: Dynamics) -> None:
+    b = dyn.block("sort_cards", SORT_CARDS)
+    assert dyn.saved(b, {"answers": [0, 1, 0, 0]}) == {"answers": [0, 1, 0, 0], "score": 3, "total": 4}
+    for bad in ([0, 1], [0, 1, 0, 2], [0, 1, 0, -1]):
+        assert dyn.submit(b, {"answers": bad}).status_code == 422
+
+
+def test_game_keeps_the_best_own_score_only(dyn: Dynamics) -> None:
+    b = dyn.block("game", SORT_GAME, required=False)
+    assert dyn.saved(b, {"answers": [0, 1, 0, 1]}) == {"score": 4, "total": 4, "best": 4}
+    assert dyn.saved(b, {"answers": [1, 1, 0, 1]}) == {"score": 3, "total": 4, "best": 4}
+    (row,) = dyn.rows(b)
+    assert row.payload == {"score": 3, "total": 4, "best": 4}
+    # Con otra cantidad de tarjetas la marca vieja no es comparable.
+    b.content.config = SORT_GAME | {"cards": CARDS[:3]}
+    dyn.s.commit()
+    assert dyn.saved(b, {"answers": [0, 0, 1]})["best"] == 1

@@ -62,6 +62,8 @@ obligatorio. `respiro` y `game` son siempre opcionales, aunque digan `"required"
 | `type` | Campos |
 |---|---|
 | `respiro` | `kind` y los campos de ese `kind` (tabla de abajo). Siempre opcional; no guarda respuestas |
+| `sort_cards` | `labels`: exactamente 2, hasta 80 caracteres; `cards`: 3 a 8 tarjetas `{text, answer, explanation}`. `answer` es el **índice** en `labels`: `0` o `1` |
+| `game` | `mechanic`, `title` (hasta 80), `timed` (opcional, `false`) y los campos de la mecánica. Siempre opcional; guarda solo la mejor marca propia |
 
 **`respiro`**
 
@@ -73,6 +75,14 @@ obligatorio. `respiro` y `game` son siempre opcionales, aunque digan `"required"
 | `rehearsal` | `steps`: 2 o 3 pasos `{title, prompt}` |
 
 La plataforma solo agrega la nota de mareo en `breath`. El resto del texto, sin promesas de salud, lo pone el contenido.
+
+**`game`**
+
+| `mechanic` | Campos |
+|---|---|
+| `sort` | `categories`: 2 a 4; `cards`: 3 a 12 tarjetas `{text, answer, explanation}`, con `answer` como índice en `categories` desde `0` |
+
+Con `timed`, el reloj se puede apagar y no se muestra en Paz interior. El tiempo no se guarda.
 
 ### Dinámicas que todavía no existen
 

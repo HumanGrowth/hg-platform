@@ -730,6 +730,24 @@ export type RespiroConfig = DynamicConfigBase &
     | { kind: "rehearsal"; steps: { title: string; prompt: string }[] }
   );
 
+/** `answer` es el índice del grupo correcto. */
+export interface SortCard {
+  text: string;
+  answer: number;
+  explanation: string;
+}
+export interface SortCardsConfig extends DynamicConfigBase {
+  labels: string[];
+  cards: SortCard[];
+}
+
+interface GameConfigBase extends DynamicConfigBase {
+  title: string;
+  timed: boolean;
+}
+export type SortGameConfig = GameConfigBase & { mechanic: "sort"; categories: string[]; cards: SortCard[] };
+export type GameConfig = SortGameConfig;
+
 export type DynamicBlockType =
   | "commitment"
   | "predict_reveal"

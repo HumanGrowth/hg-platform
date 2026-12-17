@@ -772,6 +772,26 @@ export const en = {
         rest: "Wait",
       },
     },
+    sort: {
+      card: "Card {n} of {total}",
+      choose: "Where does it go?",
+      swipe: "You can also swipe the card.",
+      correct: "Correct",
+      wasOther: "It goes in “{label}”",
+      next: "Next",
+      result: "See result",
+      score: "{score} of {total}",
+      allRight: "Everything in its place.",
+      review: "To review",
+      again: "Do it again",
+    },
+    game: {
+      label: "Mini game",
+      best: "Your best: {score}",
+      hideClock: "Hide the clock",
+      showClock: "Show the clock",
+      private: "Only you can see your score.",
+    },
   },
   companyLifecycle: {
     statusLabels: {
