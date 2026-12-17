@@ -181,3 +181,19 @@ actual (sin duplicar), y las nuevas se agregan. Para importar sólo la nueva:
 - Service helper: `hg.modules.learning_units.services.upsert_unit_from_dict`
 - Crear una unit a mano (sin bulk): [`create-unit-via-api.md`](./create-unit-via-api.md)
 - Migración de videos de events (script hermano): `apps/backend/scripts/migrate_videos_to_r2.py`
+
+## Exportar insumos para producir contenido (Wave 3)
+
+`hg.scripts.wave3_export_inputs` arma, en solo lectura, el inventario de las carpetas de unidad, los guiones en español y
+las units actuales de Carrera L1 a L3 en el formato del `unit.json`. Usa la misma service account que el sync y solo corre
+contra una base local o de staging (`--staging-host`).
+
+```bash
+cd apps/backend
+export DATABASE_URL=postgresql+psycopg://hg:hg@localhost:5432/hg_dev
+export GOOGLE_APPLICATION_CREDENTIALS=/ruta/a/service_account.json
+python -m hg.scripts.wave3_export_inputs            # escribe en Docs/wave3, junto al repo
+```
+
+Los códigos sin guion, sin MP4 o que no respetan la convención salen al final, en la consola. Si faltan todos los guiones,
+la carpeta no está compartida con la service account.
