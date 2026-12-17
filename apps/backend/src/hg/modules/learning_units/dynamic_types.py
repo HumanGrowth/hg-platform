@@ -13,6 +13,8 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter, model_validator
 
+from hg.modules.learning_units.schemas import CitationOut
+
 Short = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
 Line = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
 Paragraph = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=600)]
@@ -152,7 +154,108 @@ def _evaluate_game(c: SortGameConfig, a: SortAnswer) -> dict[str, Any]:
     return {"score": score, "total": len(c.cards), "best": score}
 
 
+# ─────────────────────────── Dinámicas de una pantalla (UR-13) ───────────────────────────
+
+
+class CommitmentConfig(DynamicConfig):
+    if_options: list[Line] = Field(min_length=2, max_length=4)
+    then_options: list[Line] = Field(min_length=2, max_length=4)
+    allow_custom: bool = False
+
+
+class CommitmentAnswer(DynamicAnswer):
+    situation: Line
+    action: Line
+
+
+def _evaluate_commitment(c: CommitmentConfig, a: CommitmentAnswer) -> dict[str, Any]:
+    if not c.allow_custom and (a.situation not in c.if_options or a.action not in c.then_options):
+        raise AnswerError("este compromiso solo admite las opciones dadas")
+    # Se copian tal cual: pasar a minúscula rompería nombres y siglas.
+    tip = f"Si pasa esto: {a.situation.rstrip('.')}. Hago esto: {a.action.rstrip('.')}."
+    return {"situation": a.situation, "action": a.action, "tip_text": tip}
+
+
+class PredictRevealConfig(DynamicConfig):
+    question: Line
+    value: float = Field(ge=0, le=100)
+    explanation: Paragraph
+    citation: CitationOut  # sin fuente no hay cifra
+
+
+class PredictAnswer(DynamicAnswer):
+    guess: int = Field(ge=0, le=100)
+
+
+class ScenarioOption(BaseModel):
+    text: Line
+    consequence: Line
+
+
+class ScenarioConfig(DynamicConfig):
+    situation: Paragraph
+    character: Short | None = None
+    options: list[ScenarioOption] = Field(min_length=2, max_length=4)
+
+
+class ScenarioAnswer(DynamicAnswer):
+    option: int = Field(ge=0)
+
+
+def _evaluate_scenario(c: ScenarioConfig, a: ScenarioAnswer) -> dict[str, Any]:
+    if a.option >= len(c.options):
+        raise AnswerError("esa opción no existe")
+    return {"option": a.option}
+
+
+class PerspectiveConfig(DynamicConfig):
+    message: Paragraph
+    sender: Short = Field(alias="from")
+    emotions: list[Short] = Field(min_length=4, max_length=6)
+    max_pick: int = Field(ge=1)
+    lesson: Paragraph
+
+    @model_validator(mode="after")
+    def _max_pick(self) -> PerspectiveConfig:
+        if self.max_pick > len(self.emotions):
+            raise ValueError("max_pick no puede superar la cantidad de emotions")
+        return self
+
+
+class PerspectiveAnswer(DynamicAnswer):
+    picks: list[int] = Field(min_length=1)
+
+
+def _evaluate_perspective(c: PerspectiveConfig, a: PerspectiveAnswer) -> dict[str, Any]:
+    picks = sorted(set(a.picks))
+    if len(picks) > c.max_pick or any(not 0 <= p < len(c.emotions) for p in picks):
+        raise AnswerError(f"elegí entre 1 y {c.max_pick} emociones de la lista")
+    return {"picks": picks}
+
+
+class SpectrumConfig(DynamicConfig):
+    question: Line
+    left: Short
+    right: Short
+    note: Line | None = None
+
+
+class SpectrumAnswer(DynamicAnswer):
+    value: int = Field(ge=0, le=100)
+
+
 DYNAMICS: dict[str, Dynamic] = {
+    "commitment": Dynamic(
+        TypeAdapter(CommitmentConfig), CommitmentAnswer, _evaluate_commitment, to_action_plan=True
+    ),
+    "predict_reveal": Dynamic(
+        TypeAdapter(PredictRevealConfig), PredictAnswer, lambda _c, a: {"guess": a.guess}
+    ),
+    "scenario": Dynamic(TypeAdapter(ScenarioConfig), ScenarioAnswer, _evaluate_scenario),
+    "perspective": Dynamic(TypeAdapter(PerspectiveConfig), PerspectiveAnswer, _evaluate_perspective),
+    "spectrum": Dynamic(
+        TypeAdapter(SpectrumConfig), SpectrumAnswer, lambda _c, a: {"value": a.value}, history=True
+    ),
     "sort_cards": Dynamic(TypeAdapter(SortCardsConfig), SortAnswer, _evaluate_sort),
     "game": Dynamic(TypeAdapter(SortGameConfig), SortAnswer, _evaluate_game),
     "respiro": Dynamic(TypeAdapter(RespiroConfig)),

@@ -64,6 +64,13 @@ obligatorio. `respiro` y `game` son siempre opcionales, aunque digan `"required"
 | `respiro` | `kind` y los campos de ese `kind` (tabla de abajo). Siempre opcional; no guarda respuestas |
 | `sort_cards` | `labels`: exactamente 2, hasta 80 caracteres; `cards`: 3 a 8 tarjetas `{text, answer, explanation}`. `answer` es el **índice** en `labels`: `0` o `1` |
 | `game` | `mechanic`, `title` (hasta 80), `timed` (opcional, `false`) y los campos de la mecánica. Siempre opcional; guarda solo la mejor marca propia |
+| `commitment` | `if_options` y `then_options`: 2 a 4 textos cada una; `allow_custom` (opcional, `false`) suma «Escribir el mío». Se guarda en el plan de acción |
+| `predict_reveal` | `question`, `value` (0 a 100), `explanation` y `citation` completa, obligatoria |
+| `scenario` | `situation`, `character` (opcional), `options`: 2 a 4 `{text, consequence}`. Sin respuesta correcta ni nota |
+| `perspective` | `message`, `from`, `emotions` (4 a 6), `max_pick` (cuántas se pueden elegir), `lesson` |
+| `spectrum` | `question`, `left`, `right` (hasta 80 cada uno), `note` (opcional). Guarda un historial que solo ve la persona |
+
+Largo máximo: 300 caracteres por texto; 600 en `situation`, `message`, `lesson` y `explanation`.
 
 **`respiro`**
 

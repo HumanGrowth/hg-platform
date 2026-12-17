@@ -147,13 +147,13 @@ def _save_to_action_plan(
     hecho, queda en su historial y se crea uno nuevo."""
     tip = db.scalar(
         select(SavedTip).where(
-            SavedTip.user_id == user.id, SavedTip.block_id == unit_block.id,
+            SavedTip.user_id == user.id, SavedTip.block_id == unit_block.block_id,
             SavedTip.source == "commitment", SavedTip.is_completed.is_(False),
         ).limit(1)
     )
     if tip is None:
         db.add(SavedTip(
-            org_id=user.org_id, user_id=user.id, learning_unit_id=unit.id, block_id=unit_block.id,
+            org_id=user.org_id, user_id=user.id, learning_unit_id=unit.id, block_id=unit_block.block_id,
             tip_text=tip_text, source="commitment", dimension_code=unit.dimension_code,
         ))
     else:

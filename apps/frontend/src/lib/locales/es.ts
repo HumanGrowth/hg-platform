@@ -795,6 +795,34 @@ export const es = {
       showClock: "Mostrar el reloj",
       private: "Tu marca solo la ves vos.",
     },
+    commitment: {
+      if: "Si pasa esto…",
+      then: "Hago esto:",
+      custom: "Escribir el mío",
+      submit: "Guardar en mi plan",
+      saved: "Quedó en tu plan de acción.",
+    },
+    predict: {
+      submit: "Ver el dato",
+      guess: "Tu predicción",
+      actual: "El dato",
+      source: "Fuente",
+      openSource: "Ver fuente",
+    },
+    scenario: { submit: "Ver qué pasa", consequence: "Lo más probable", again: "Probar otra opción" },
+    perspective: {
+      from: "Mensaje de {name}",
+      prompt: "¿Qué puede estar sintiendo? Elegí hasta {n}.",
+      submit: "Ver la otra mirada",
+      yours: "Elegiste: {list}",
+    },
+    spectrum: {
+      submit: "Marcar",
+      saved: "Guardado. Hoy te marcaste en {value} de 100.",
+      previous: "La vez anterior, {date}: {value} de 100.",
+      position: "{value} de 100, entre «{left}» y «{right}»",
+      private: "Solo lo ves vos.",
+    },
   },
   companyLifecycle: {
     statusLabels: {

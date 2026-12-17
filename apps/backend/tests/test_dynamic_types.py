@@ -4,8 +4,10 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
+from sqlalchemy import select
 
 from hg.modules.learning_units.interactive import validate_config
+from hg.modules.learning_units.models import SavedTip
 from hg.modules.learning_units.services import _block_to_create
 
 from ._interactive_helpers import Dynamics, dyn
@@ -21,6 +23,16 @@ CARDS = [{"text": f"Tarjeta {i}", "answer": i % 2, "explanation": "Porque sí."}
 SORT_CARDS = {"labels": ["Observación", "Veredicto"], "cards": CARDS}
 SORT_GAME = {"mechanic": "sort", "title": "A su lugar", "categories": ["Hoy", "Después", "Nunca"], "cards": CARDS}
 
+CITATION = {"text": "Encuesta", "source": "WEF", "year": 2025, "doi_or_url": "https://x.test", "tier": "observational"}
+COMMITMENT = {"if_options": ["Abro el chat tarde", "Me escriben de noche"], "then_options": ["Cierro", "Espero"]}
+PREDICT = {"question": "¿Cuántas?", "value": 41.5, "explanation": "Menos de la mitad.", "citation": CITATION}
+SCENARIO = {"situation": "Llega un mail.", "options": [{"text": "A", "consequence": "B"}, {"text": "C", "consequence": "D"}]}
+PERSPECTIVE = {
+    "message": "¿Tenés un minuto?", "from": "Andrés", "emotions": ["Apuro", "Duda", "Calma", "Enojo"], "max_pick": 2,
+    "lesson": "Preguntá antes de suponer.",
+}
+SPECTRUM = {"question": "¿Cuándo termina tu día?", "left": "A la hora", "right": "Nunca"}
+
 VALID: list[tuple[str, dict[str, Any]]] = [
     ("respiro", BREATH),
     ("respiro", CONTEMPLATION),
@@ -28,6 +40,11 @@ VALID: list[tuple[str, dict[str, Any]]] = [
     ("respiro", REHEARSAL),
     ("sort_cards", SORT_CARDS),
     ("game", SORT_GAME | {"timed": True}),
+    ("commitment", COMMITMENT | {"allow_custom": True}),
+    ("predict_reveal", PREDICT),
+    ("scenario", SCENARIO | {"character": "Seba"}),
+    ("perspective", PERSPECTIVE),
+    ("spectrum", SPECTRUM | {"note": "Solo lo ves vos."}),
 ]
 INVALID: list[tuple[str, dict[str, Any]]] = [
     ("respiro", {"kind": "siesta"}),
@@ -43,6 +60,12 @@ INVALID: list[tuple[str, dict[str, Any]]] = [
     ("sort_cards", SORT_CARDS | {"cards": [*CARDS, CARDS[0] | {"answer": "Veredicto"}]}),
     ("game", SORT_GAME | {"mechanic": "ruleta"}),
     ("game", SORT_GAME | {"title": ""}),
+    ("commitment", COMMITMENT | {"if_options": ["Una sola"]}),
+    ("predict_reveal", PREDICT | {"value": 120}),
+    ("predict_reveal", {k: v for k, v in PREDICT.items() if k != "citation"}),
+    ("scenario", SCENARIO | {"options": SCENARIO["options"] * 3}),
+    ("perspective", PERSPECTIVE | {"max_pick": 5}),
+    ("spectrum", {k: v for k, v in SPECTRUM.items() if k != "right"}),
 ]
 
 
@@ -87,3 +110,64 @@ def test_game_keeps_the_best_own_score_only(dyn: Dynamics) -> None:
     b.content.config = SORT_GAME | {"cards": CARDS[:3]}
     dyn.s.commit()
     assert dyn.saved(b, {"answers": [0, 0, 1]})["best"] == 1
+
+
+@pytest.mark.parametrize(
+    ("type_", "config", "answer", "payload"),
+    [
+        ("predict_reveal", PREDICT, {"guess": 70}, {"guess": 70}),
+        ("scenario", SCENARIO, {"option": 1}, {"option": 1}),
+        ("perspective", PERSPECTIVE, {"picks": [2, 0, 2]}, {"picks": [0, 2]}),
+        ("spectrum", SPECTRUM, {"value": 35}, {"value": 35}),
+    ],
+)
+def test_one_screen_answers(
+    dyn: Dynamics, type_: str, config: dict[str, Any], answer: dict[str, Any], payload: dict[str, Any]
+) -> None:
+    b = dyn.block(type_, config)
+    assert dyn.saved(b, answer) == payload
+    assert [r.payload for r in dyn.rows(b)] == [payload]
+
+
+@pytest.mark.parametrize(
+    ("type_", "config", "answer"),
+    [
+        ("predict_reveal", PREDICT, {"guess": 101}),
+        ("scenario", SCENARIO, {"option": 2}),
+        ("perspective", PERSPECTIVE, {"picks": [0, 1, 2]}),
+        ("perspective", PERSPECTIVE, {"picks": [9]}),
+        ("spectrum", SPECTRUM, {"value": -1}),
+        ("commitment", COMMITMENT, {"situation": "Otra cosa", "action": "Cierro"}),
+    ],
+)
+def test_answers_out_of_the_config_are_rejected(
+    dyn: Dynamics, type_: str, config: dict[str, Any], answer: dict[str, Any]
+) -> None:
+    assert dyn.submit(dyn.block(type_, config), answer).status_code == 422
+
+
+def test_spectrum_keeps_a_private_history(dyn: Dynamics) -> None:
+    b = dyn.block("spectrum", SPECTRUM)
+    for value in (80, 30):
+        dyn.saved(b, {"value": value})
+    assert [r.payload["value"] for r in dyn.rows(b)] == [80, 30]
+    assert dyn.last(b)["payload"] == {"value": 30}
+
+
+def test_commitment_goes_to_the_action_plan_once(dyn: Dynamics) -> None:
+    b = dyn.block("commitment", COMMITMENT | {"allow_custom": True})
+    tips = select(SavedTip).where(SavedTip.user_id == dyn.user.id).order_by(SavedTip.saved_at)
+    dyn.saved(b, {"situation": "Abro el chat tarde", "action": "Cierro"})
+    dyn.saved(b, {"situation": "Abro el chat tarde", "action": "Le aviso a Andrés."})
+    (tip,) = dyn.s.scalars(tips)
+    assert tip.tip_text == "Si pasa esto: Abro el chat tarde. Hago esto: Le aviso a Andrés."
+    assert (tip.source, tip.learning_unit_id, tip.dimension_code) == ("commitment", b.unit.id, "CP")
+    assert dyn.rows(b) == []  # vive solo en el plan de acción
+
+    # Uno ya cumplido no se pisa.
+    tip.is_completed = True
+    dyn.s.commit()
+    dyn.saved(b, {"situation": "Me escriben de noche", "action": "Espero"})
+    assert len(dyn.s.scalars(tips).all()) == 2
+    listed = dyn.client.get("/api/v1/me/tips", headers=dyn.headers()).json()
+    assert {t["source"] for t in listed} == {"commitment"}

@@ -792,6 +792,34 @@ export const en = {
       showClock: "Show the clock",
       private: "Only you can see your score.",
     },
+    commitment: {
+      if: "If this happens…",
+      then: "I do this:",
+      custom: "Write my own",
+      submit: "Save to my plan",
+      saved: "It's in your action plan.",
+    },
+    predict: {
+      submit: "See the number",
+      guess: "Your prediction",
+      actual: "The number",
+      source: "Source",
+      openSource: "View source",
+    },
+    scenario: { submit: "See what happens", consequence: "Most likely", again: "Try another option" },
+    perspective: {
+      from: "Message from {name}",
+      prompt: "What might they be feeling? Pick up to {n}.",
+      submit: "See the other side",
+      yours: "You picked: {list}",
+    },
+    spectrum: {
+      submit: "Mark it",
+      saved: "Saved. Today you marked {value} out of 100.",
+      previous: "Last time, {date}: {value} out of 100.",
+      position: "{value} out of 100, between “{left}” and “{right}”",
+      private: "Only you can see this.",
+    },
   },
   companyLifecycle: {
     statusLabels: {

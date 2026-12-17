@@ -748,6 +748,36 @@ interface GameConfigBase extends DynamicConfigBase {
 export type SortGameConfig = GameConfigBase & { mechanic: "sort"; categories: string[]; cards: SortCard[] };
 export type GameConfig = SortGameConfig;
 
+export interface CommitmentConfig extends DynamicConfigBase {
+  if_options: string[];
+  then_options: string[];
+  allow_custom: boolean;
+}
+export interface PredictRevealConfig extends DynamicConfigBase {
+  question: string;
+  value: number;
+  explanation: string;
+  citation: CitationOut;
+}
+export interface ScenarioConfig extends DynamicConfigBase {
+  situation: string;
+  character?: string;
+  options: { text: string; consequence: string }[];
+}
+export interface PerspectiveConfig extends DynamicConfigBase {
+  message: string;
+  from: string;
+  emotions: string[];
+  max_pick: number;
+  lesson: string;
+}
+export interface SpectrumConfig extends DynamicConfigBase {
+  question: string;
+  left: string;
+  right: string;
+  note?: string;
+}
+
 export type DynamicBlockType =
   | "commitment"
   | "predict_reveal"

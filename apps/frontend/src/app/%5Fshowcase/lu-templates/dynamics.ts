@@ -1,4 +1,15 @@
-import type { Block, DynamicBlockType, GameConfig, RespiroConfig, SortCardsConfig } from "@/lib/types";
+import type {
+  Block,
+  CommitmentConfig,
+  DynamicBlockType,
+  GameConfig,
+  PerspectiveConfig,
+  PredictRevealConfig,
+  RespiroConfig,
+  ScenarioConfig,
+  SortCardsConfig,
+  SpectrumConfig,
+} from "@/lib/types";
 
 /** Ejemplos de cada dinámica (ADR-0019) para `?unit=dynamics&block=N`. */
 function dyn<C extends object>(block_type: DynamicBlockType, config: C): Block {
@@ -53,5 +64,48 @@ export const DYNAMICS: Block[] = [
       { text: "Preparar la revisión del mes que viene.", answer: 1, explanation: "Importa, pero hoy no: ponele día y hora." },
       { text: "Reenviar un archivo que ya está en la carpeta.", answer: 2, explanation: "Es rápido y no te necesita a vos." },
     ],
+  }),
+  dyn<CommitmentConfig>("commitment", {
+    eyebrow: "Tu compromiso",
+    if_options: ["Faltan diez minutos para mi hora", "Abro el chat después del cierre"],
+    then_options: ["Escribo mi línea de cierre", "Me pregunto si puede esperar a mañana"],
+    allow_custom: true,
+  }),
+  dyn<PredictRevealConfig>("predict_reveal", {
+    eyebrow: "Tu apuesta",
+    question: "¿Qué porcentaje de las renuncias se podía ==evitar==?",
+    value: 79,
+    explanation: "La mayoría no se fue por el sueldo: se fue por cómo se sentía en el equipo.",
+    citation: {
+      text: "Encuesta global de talento",
+      source: "WEF, 2025",
+      year: 2025,
+      doi_or_url: "https://www.weforum.org/",
+      tier: "observational",
+    },
+  }),
+  dyn<ScenarioConfig>("scenario", {
+    eyebrow: "Viernes, 5:40 p. m.",
+    situation: "Andrés te escribe: «¿Me mandás el reporte hoy?». Te falta una hora de trabajo y ya cerrabas.",
+    character: "Seba",
+    options: [
+      { text: "Decir que sí y quedarte.", consequence: "Sale hoy, con errores de apuro. El lunes lo corregís igual." },
+      { text: "Preguntar para cuándo lo necesita.", consequence: "Lo necesita el lunes a las 10. Cerrás tranquilo." },
+    ],
+  }),
+  dyn<PerspectiveConfig>("perspective", {
+    eyebrow: "Del otro lado",
+    message: "«Necesito que revisemos el informe otra vez.»",
+    from: "Andrés",
+    emotions: ["Apuro", "Enojo", "Preocupación", "Confianza"],
+    max_pick: 2,
+    lesson: "Desde afuera parece enojo. Muchas veces es apuro: preguntá qué cambió antes de defenderte.",
+  }),
+  dyn<SpectrumConfig>("spectrum", {
+    eyebrow: "¿Dónde estás hoy?",
+    question: "¿Cuándo termina hoy tu jornada de trabajo?",
+    left: "Cuando cierro la computadora",
+    right: "Cuando dejo de mirar el chat",
+    note: "Solo lo ves vos. La próxima vez vas a ver dónde te marcaste hoy.",
   }),
 ];
