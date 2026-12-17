@@ -61,8 +61,17 @@ from hg.modules.learning_units.admin_router import (
     create_unit,
     publish_unit,
 )
+from hg.modules.learning_units.dynamic_types import DYNAMICS
+from hg.modules.learning_units.interactive import (
+    NEVER_REQUIRED,
+    is_dynamic,
+    split_flat_block,
+    validate_config,
+)
 from hg.modules.learning_units.models import (
     BLOCK_TYPE_TO_MODEL,
+    InteractiveBlock,
+    InteractiveBlockResponse,
     LearningUnit,
     QuizBlock,
     QuizQuestion,
@@ -77,6 +86,7 @@ from hg.modules.learning_units.schemas import (
     CitationOut,
     ClosingMessage,
     FillBlankAnswerCreate,
+    InteractiveBlockCreate,
     LearningUnitCreate,
     MatchingPairCreate,
     NarrativeTone,
@@ -199,11 +209,17 @@ class UnitDictError(ValueError):
 
 
 def check_block_types(blocks: list[dict[str, Any]]) -> None:
-    """Falla con un error claro si algún bloque trae un ``type`` que no existe. No se
-    saltea en silencio: la unit quedaría distinta de lo que el equipo escribió."""
+    """Falla con un error claro si algún bloque trae un ``type`` que no existe (o una
+    dinámica sin implementar) o una dinámica mal formada. No se saltea en silencio: la unit
+    quedaría distinta de lo que el equipo escribió."""
     for position, block in enumerate(blocks, start=1):
         btype = block.get("type")
-        if btype not in _KNOWN_BLOCK_TYPES:
+        if is_dynamic(btype) and btype in DYNAMICS:
+            try:
+                validate_config(btype, split_flat_block(block))
+            except ValueError as exc:
+                raise UnitDictError(f"bloque inválido en la posición {position} · {exc}") from exc
+        elif is_dynamic(btype) or btype not in _KNOWN_BLOCK_TYPES:
             raise UnitDictError(
                 f"tipo de bloque no soportado: {btype!r} en la posición {position}; "
                 "si es una dinámica propuesta, va en borrador_dinamicas.json"
@@ -259,7 +275,7 @@ def _block_to_create(
     block: dict[str, Any],
     position: int,
     evidence_ids_by_position: dict[int, uuid.UUID],
-) -> VideoBlockCreate | TextBlockCreate | QuizBlockCreate | ReflectionBlockCreate:
+) -> VideoBlockCreate | TextBlockCreate | QuizBlockCreate | ReflectionBlockCreate | InteractiveBlockCreate:
     """Traduce un bloque del dict al schema ``*Create`` correspondiente.
 
     ``evidence_ids_by_position`` mapea posición 1-indexada de un bloque
@@ -338,6 +354,13 @@ def _block_to_create(
             max_chars=block.get("max_chars", 500),
             example=block.get("example"),
             **extra_r,
+        )
+
+    if btype is not None and is_dynamic(btype):
+        if btype in NEVER_REQUIRED and block.get("required"):
+            log.warning("  bloque %d: %s nunca es obligatorio — se importa como opcional", position, btype)
+        return InteractiveBlockCreate(
+            block_type=btype, position=position, required=required, config=split_flat_block(block)
         )
 
     raise UnitDictError(f"tipo de bloque no soportado: {btype!r}")
@@ -451,6 +474,7 @@ class InPlaceReport:
     # Progreso de usuarios que se pierde por bloques eliminados / quizzes recreados.
     block_progress_lost: int = 0
     quiz_responses_lost: int = 0
+    interactive_responses_lost: int = 0
     validation_errors: list[str] = field(default_factory=list)
 
 
@@ -514,6 +538,10 @@ def update_unit_in_place(db: Session, unit: LearningUnit, unit_dict: dict[str, A
     # 2. Eliminar los sobrantes (template + unit_block).
     for ub in leftovers:
         report.block_progress_lost += _count_block_progress(db, ub.id)
+        report.interactive_responses_lost += db.scalar(
+            select(func.count()).select_from(InteractiveBlockResponse)
+            .where(InteractiveBlockResponse.unit_block_id == ub.id)
+        ) or 0
         template = db.get(BLOCK_TYPE_TO_MODEL[ub.block_type], ub.block_id)
         db.delete(ub)
         db.flush()
@@ -603,6 +631,8 @@ def _rewrite_block_content(
         row.min_chars = payload.min_chars
         row.max_chars = payload.max_chars
         row.example = payload.example
+    elif isinstance(row, InteractiveBlock):
+        row.config = payload.config  # las respuestas cuelgan del unit_block y se conservan
     elif isinstance(row, QuizBlock):
         row.eyebrow = payload.eyebrow
         old_q = list(db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_block_id == row.id)))

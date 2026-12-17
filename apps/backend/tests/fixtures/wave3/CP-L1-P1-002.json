@@ -1,0 +1,122 @@
+{
+  "slug": "hg-cp-l1-p1-002-lo-que-escuchaste",
+  "title": "Lo que escuchaste",
+  "title_emphasis": "escuchaste",
+  "dimension_code": "CP",
+  "level_code": "L1",
+  "pillar_code": "P1",
+  "unit_number": 2,
+  "estimated_duration_seconds": 240,
+  "narrative_tone": "contemplative",
+  "keywords": ["feedback", "observación", "veredicto", "recibir críticas", "PARA"],
+  "closing_message": "{nombre}, hoy separaste lo que te dijeron de lo que escuchaste. Esta semana, ante un comentario sobre tu trabajo: ==PARA== y preguntate qué dijo exactamente. Te espero en la próxima.",
+  "blocks": [
+    {
+      "type": "video_teaching",
+      "required": true,
+      "duration_seconds": 90,
+      "eyebrow_label": "Lo que escuchaste"
+    },
+    {
+      "type": "text_context",
+      "template": "editorial",
+      "tone": "cream",
+      "eyebrow": "La situación",
+      "body": ">> Andrés dijo una cosa. Seba escuchó ==otra==.\n\nAndrés dijo: «las conclusiones de la sección tres no están soportadas». Seba escuchó: «mi trabajo no es suficientemente bueno». La primera frase ayuda a mejorar. La segunda, no."
+    },
+    {
+      "type": "sort_cards",
+      "required": false,
+      "eyebrow": "Clasificá",
+      "labels": ["Observación", "Veredicto"],
+      "cards": [
+        { "text": "Faltan las fuentes en la tabla 2.", "answer": 0, "explanation": "Señala algo concreto del trabajo que se puede corregir." },
+        { "text": "Nunca hago nada bien.", "answer": 1, "explanation": "Habla de vos, no del trabajo, y no dice qué cambiar." },
+        { "text": "El correo llegó después de la reunión.", "answer": 0, "explanation": "Es un hecho con hora: se puede revisar y evitar la próxima vez." },
+        { "text": "Andrés no confía en mí.", "answer": 1, "explanation": "Es una interpretación sobre la relación, no algo que se dijo." },
+        { "text": "El resumen ejecutivo es muy largo.", "answer": 0, "explanation": "Apunta a una parte del trabajo y deja claro qué ajustar." },
+        { "text": "No sirvo para este puesto.", "answer": 1, "explanation": "Convierte un comentario sobre una tarea en un juicio sobre vos." }
+      ]
+    },
+    {
+      "type": "text_evidence",
+      "template": "stat",
+      "tone": "dimension",
+      "eyebrow": "El dato",
+      "hero_stat": {
+        "value": "Más de 1 de 3",
+        "label": "intervenciones de feedback empeoró el desempeño en vez de mejorarlo",
+        "source": "Kluger y DeNisi, 1996"
+      },
+      "body": "En un metaanálisis de cientos de estudios, el feedback rindió peor cuando desviaba la atención de la ==tarea== hacia la propia persona.",
+      "citation": {
+        "text": "Kluger, A. N. y DeNisi, A. (1996). The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory.",
+        "source": "Psychological Bulletin, 119(2), 254-284",
+        "year": 1996,
+        "doi_or_url": "https://doi.org/10.1037/0033-2909.119.2.254",
+        "tier": "meta_analysis"
+      }
+    },
+    {
+      "type": "text_solution",
+      "template": "steps",
+      "tone": "cream",
+      "eyebrow": "Los pasos",
+      "requires_evidence_position": 4,
+      "body": "Antes de responder, ==PARA==. Toma tres segundos:",
+      "checklist_items": [
+        { "title": "P · Pausá", "detail": "Un segundo antes de contestar." },
+        { "title": "A · Tomá aire", "detail": "Una respiración." },
+        { "title": "R · Revisá qué dijo", "detail": "Con las palabras exactas, no con las que escuchaste." },
+        { "title": "A · Avanzá", "detail": "Respondé a lo que se dijo. Después preguntate: ¿hay algo útil ahí, aunque no te haya gustado cómo se dijo?" }
+      ]
+    },
+    {
+      "type": "quiz_recall",
+      "required": true,
+      "eyebrow": "Probalo",
+      "questions": [
+        {
+          "type": "single_choice",
+          "prompt": "Andrés le dice a Seba: «Falta un resumen ejecutivo». ¿Qué respuesta sale de lo que Andrés dijo?",
+          "options": [
+            {
+              "text": "«¿Lleva solo los puntos clave o también los números?»",
+              "is_correct": true,
+              "explanation": "Responde a la observación y pide lo que necesita para corregirla."
+            },
+            {
+              "text": "«Perdón, la próxima lo hago mejor.»",
+              "is_correct": false,
+              "explanation": "Contesta a un veredicto que nadie dio y no dice qué va a cambiar."
+            },
+            {
+              "text": "«El informe ya es bastante completo.»",
+              "is_correct": false,
+              "explanation": "Defiende el trabajo en vez de revisar qué se pidió."
+            }
+          ]
+        },
+        {
+          "type": "ordering",
+          "prompt": "Ordená los pasos de PARA.",
+          "items": [
+            { "text": "Pausá un segundo" },
+            { "text": "Tomá aire" },
+            { "text": "Revisá qué dijo exactamente" },
+            { "text": "Avanzá desde lo que se dijo" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "reflection_write",
+      "required": false,
+      "eyebrow": "Tu práctica",
+      "prompt": "Pensá en el último comentario sobre tu trabajo que te molestó. Escribí dos líneas: lo que te dijeron y lo que sentiste que te dijeron.",
+      "min_chars": 30,
+      "max_chars": 500,
+      "example": "Me dijeron: falta un resumen ejecutivo. Sentí que me dijeron: tu informe no sirve."
+    }
+  ]
+}

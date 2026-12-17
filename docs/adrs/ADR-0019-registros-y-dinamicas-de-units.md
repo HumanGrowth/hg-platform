@@ -52,7 +52,7 @@ Nombres y campos son los que ya usa contenido en `borrador_dinamicas.json`.
 Respiro y juegos son siempre opcionales, sin promesas de salud ni de agilidad mental y sin rankings. El reloj es
 opcional y no se muestra en Paz interior.
 
-### Modelo de datos (a decidir)
+### Modelo de datos (decidido: opción A)
 
 **Opción A · tabla genérica (recomendada).** `interactive_blocks` (`id`, `type`, `config JSONB`), validada al escribir
 por una unión discriminada de Pydantic, e `interactive_block_responses` (`org_id`, `user_id`, `unit_block_id`,
@@ -108,8 +108,9 @@ que los fusione según `insert_after_position`.
 ## Decisiones abiertas
 
 1. ~~Modelo de datos de la Fase 3~~: opción A, aprobada con el ADR (2026-12-03).
-2. Si las dinámicas cuentan para el requisito de publicación «al menos un quiz o reflexión obligatorios».
-3. Guardar el historial de `spectrum` y la mejor marca de juegos.
+2. ~~Si las dinámicas cuentan para el requisito de publicación «al menos un quiz o reflexión obligatorios»~~: no
+   cuentan (2026-12-17).
+3. ~~Guardar el historial de `spectrum` y la mejor marca de juegos~~: se guardan y solo los ve la persona (2026-12-17).
 4. Mantener `respondent_hash` o pasar a feedback sin ninguna identificación.
 5. Aviso bajo el comentario libre, o revisión previa, por si contiene nombres.
 6. Flag de look v3 para todas las empresas a la vez o por empresa (hoy es global).

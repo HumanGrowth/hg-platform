@@ -204,6 +204,9 @@ GRACE_DENY_REVIEWED: Final[frozenset[Route]] = frozenset(
         ("GET", "/modulos/{slug}/attempt"),
         ("POST", "/modulos/{slug}/attempts/start"),
         ("POST", "/modulos/{slug}/blocks/{block_id}/complete"),
+        # UR-10: la respuesta previa de una dinámica es parte del bloque, o sea contenido.
+        ("GET", "/modulos/{slug}/blocks/{block_id}/interactive"),
+        ("POST", "/modulos/{slug}/blocks/{block_id}/interactive/submit"),
         ("POST", "/modulos/{slug}/blocks/{block_id}/quiz/submit"),
         ("POST", "/modulos/{slug}/blocks/{block_id}/reflection/submit"),
         ("GET", "/paths"),

@@ -14,6 +14,8 @@ export function blockStage(
   unit: Pick<LearningUnitDetail, "blocks" | "dimension_code" | "narrative_tone">,
   block: Block,
 ): { theme: StageTheme; boost: StageBoost } | null {
+  // Las dinámicas no tienen look clásico: siempre van sobre el escenario.
+  if ("config" in block) return stageFor(registerFor(block));
   const v3 = unitsV3Look();
   if ("variant" in block) {
     if (!v3 && !hasPresentation(block)) return null;

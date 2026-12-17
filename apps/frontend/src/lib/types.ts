@@ -714,7 +714,46 @@ export interface ReflectionBlock extends BlockBase {
   example: string | null;
 }
 
-export type Block = VideoBlock | TextBlock | QuizBlock | ReflectionBlock;
+// ─────────────── Dinámicas (ADR-0019) ───────────────
+// Espejo de `learning_units/interactive.py`: una `config` por tipo.
+
+interface DynamicConfigBase {
+  eyebrow?: string;
+}
+
+export type DynamicBlockType =
+  | "commitment"
+  | "predict_reveal"
+  | "scenario"
+  | "sort_cards"
+  | "reframe"
+  | "dialogue"
+  | "perspective"
+  | "spectrum"
+  | "teach_back"
+  | "respiro"
+  | "game";
+
+export interface InteractiveBlock extends BlockBase {
+  block_type: DynamicBlockType;
+  /** Ya validada por el backend; `null` si lo guardado no es válido. */
+  config: object | null;
+}
+
+export type InteractivePayload = Record<string, unknown>;
+
+export interface InteractiveSubmitOut {
+  payload: InteractivePayload;
+  block_completed: boolean;
+}
+
+/** Última respuesta propia a una dinámica. */
+export interface InteractiveLast {
+  payload: InteractivePayload;
+  answered_at: string;
+}
+
+export type Block = VideoBlock | TextBlock | QuizBlock | ReflectionBlock | InteractiveBlock;
 
 export interface LearningUnitDetail {
   id: string;

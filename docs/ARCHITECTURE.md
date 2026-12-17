@@ -516,6 +516,9 @@ Ver [ADR-0019](adrs/ADR-0019-registros-y-dinamicas-de-units.md) y el
 - **Feedback de contenido:** tabla `unit_content_feedback` (RLS, sin `user_id`). `GET/PUT
   /me/units/{unit_id}/content-feedback` y `GET /admin/learning-units/content-feedback` (solo superadmin). Necesita
   `CONTENT_FEEDBACK_SECRET` en el backend; sin él responde 503 y el cierre de la unit sigue funcionando.
+- **Dinámicas:** `interactive_blocks` (contenido global, `type` + `config` JSONB) e `interactive_block_responses` (RLS,
+  privadas de la persona). Los schemas por tipo viven en `learning_units/dynamic_types.py` y las vistas en
+  `components/modulos/blocks/dynamics/`. `GET …/blocks/{id}/interactive` y `POST …/blocks/{id}/interactive/submit`.
 
 ## Decisiones bloqueantes activas
 

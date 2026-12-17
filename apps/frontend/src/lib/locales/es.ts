@@ -751,6 +751,12 @@ export const es = {
       retry: "Reintentar",
     },
   },
+  dynamics: {
+    unavailable: "Este contenido no se puede mostrar. Seguí con el próximo paso.",
+    saving: "Guardando…",
+    saveError: "No se guardó tu respuesta. Revisá tu conexión.",
+    retry: "Reintentar",
+  },
   companyLifecycle: {
     statusLabels: {
       trial: "Prueba",

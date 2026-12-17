@@ -49,12 +49,11 @@ export function PlayerHeader({
 
 /**
  * Pie de los dos players. El primario es la acción del bloque («Enviar») mientras la
- * haya; después, «Continuar». Nunca avanza solo. Un bloque opcional con acción
- * pendiente se puede saltar.
+ * haya; después, «Continuar». Nunca avanza solo. Un bloque con acción pendiente se
+ * puede saltar si es opcional o si ya se completó antes.
  */
 export function PlayerFooter({
   action,
-  required,
   canAdvance,
   isFirst,
   onPrev,
@@ -63,7 +62,6 @@ export function PlayerFooter({
   className,
 }: {
   action: BlockAction | null;
-  required: boolean;
   canAdvance: boolean;
   isFirst: boolean;
   onPrev: () => void;
@@ -78,7 +76,7 @@ export function PlayerFooter({
         <ChevronLeft size={20} strokeWidth={1.8} />
       </button>
       {children}
-      {action && !required && (
+      {action && canAdvance && (
         <Button variant="secondary" onClick={onNext} className="h-[52px]">
           Saltar
         </Button>

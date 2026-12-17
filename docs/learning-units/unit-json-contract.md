@@ -50,11 +50,23 @@ Las cifras y fuentes salen siempre del JSON. La plataforma no inventa datos: sin
 - Cualquier clave que no esté en este documento.
 - El archivo `borrador_dinamicas.json`, completo.
 
-## Dinámicas que todavía no existen
+## Dinámicas
 
-Van en `borrador_dinamicas.json`, en la carpeta de la unidad, nunca en `unit.json`. Un `type` desconocido en
-`unit.json` **hace fallar esa unidad** con un mensaje que dice cuál es y en qué posición está. Cuando la plataforma
-implemente el tipo, su contenido pasa a `unit.json`.
+Van en `unit.json` como cualquier bloque, con sus campos planos junto a `type`, `required` y `eyebrow` (opcional, hasta
+60 caracteres). A diferencia de los tags de presentación, un campo mal formado **hace fallar la unidad**: el mensaje
+dice la posición, el campo y el motivo. Las claves que no están en la tabla se ignoran.
+
+Las dinámicas no cuentan para publicar: la unidad necesita igual al menos un `quiz_recall` o `reflection_write`
+obligatorio. `respiro` y `game` son siempre opcionales, aunque digan `"required": true`.
+
+| `type` | Campos |
+|---|---|
+
+### Dinámicas que todavía no existen
+
+Van en `borrador_dinamicas.json`, en la carpeta de la unidad, nunca en `unit.json`. Un `type` desconocido o sin
+implementar en `unit.json` **hace fallar esa unidad** con un mensaje que dice cuál es y en qué posición está. Cuando la
+plataforma implemente el tipo, su contenido pasa a `unit.json`.
 
 ## Ejemplo válido
 

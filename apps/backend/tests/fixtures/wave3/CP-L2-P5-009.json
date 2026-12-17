@@ -1,0 +1,124 @@
+{
+  "slug": "hg-cp-l2-p5-009-la-hora-de-cierre",
+  "title": "La hora de cierre",
+  "title_emphasis": "cierre",
+  "dimension_code": "CP",
+  "level_code": "L2",
+  "pillar_code": "P5",
+  "unit_number": 9,
+  "estimated_duration_seconds": 240,
+  "narrative_tone": "warm",
+  "keywords": ["trabajo remoto", "desconexión", "límites", "hora de cierre", "notificaciones"],
+  "closing_message": "{nombre}, hoy armaste el final de tu jornada: ==hora, línea, silencio==. Esta semana, diez minutos antes de tu hora, escribí qué avanzó y qué sigue mañana. Te espero en la próxima.",
+  "blocks": [
+    {
+      "type": "video_teaching",
+      "required": true,
+      "duration_seconds": 90,
+      "eyebrow_label": "La hora de cierre"
+    },
+    {
+      "type": "text_context",
+      "template": "editorial",
+      "tone": "cream",
+      "eyebrow": "La situación",
+      "body": ">> En casa, el corte lo marca ==uno==.\n\nEn una oficina, salir por la puerta cierra el día. Con la computadora en la mesa del comedor, si nadie marca el final, la jornada se estira sola: un minuto a la vez."
+    },
+    {
+      "type": "spectrum",
+      "required": false,
+      "eyebrow": "¿Dónde estás hoy?",
+      "question": "¿Cuándo termina hoy tu jornada de trabajo?",
+      "left": "Cuando cierro la computadora",
+      "right": "Cuando dejo de mirar el chat",
+      "note": "Solo lo ves vos. La próxima vez vas a ver dónde te marcaste hoy."
+    },
+    {
+      "type": "text_evidence",
+      "template": "editorial",
+      "tone": "dimension",
+      "eyebrow": "La evidencia",
+      "body": ">> Lo pendiente, escrito, deja de ==dar vueltas==.\n\nEn una serie de experimentos, quienes escribieron un plan concreto para una tarea sin terminar pensaron menos en ella mientras hacían otra cosa. No hizo falta terminarla: alcanzó con decidir cuándo y cómo seguir.",
+      "citation": {
+        "text": "Masicampo, E. J. y Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals.",
+        "source": "Journal of Personality and Social Psychology, 101(4), 667-683",
+        "year": 2011,
+        "doi_or_url": "https://doi.org/10.1037/a0024192",
+        "tier": "rct"
+      }
+    },
+    {
+      "type": "text_solution",
+      "template": "steps",
+      "tone": "cream",
+      "eyebrow": "Los pasos",
+      "requires_evidence_position": 4,
+      "body": "Tres movimientos para que el día termine ==cuando decidiste==:",
+      "checklist_items": [
+        {
+          "title": "Fijá una hora y hacela visible",
+          "detail": "Ponela en tu calendario y en tu estado del chat: «Disponible hasta las 6 p. m.». El equipo sabe hasta cuándo encontrarte."
+        },
+        {
+          "title": "Escribí tu línea de cierre",
+          "detail": "Diez minutos antes: qué avanzó hoy y qué sigue mañana. Por ejemplo: «Avancé el conciliado de bancos hasta la cuenta 40. Mañana: cuentas 41 a 60 y el reporte para Andrés»."
+        },
+        {
+          "title": "Silenciá y dejá un canal para urgencias",
+          "detail": "Notificaciones del trabajo en silencio. El equipo sabe por dónde llamarte si algo de verdad no puede esperar."
+        }
+      ]
+    },
+    {
+      "type": "quiz_recall",
+      "required": true,
+      "eyebrow": "Probalo",
+      "questions": [
+        {
+          "type": "single_choice",
+          "prompt": "Son las 9 p. m. Seba ve en el chat una pregunta del equipo que podría contestar en un minuto. Ya acordó su hora y su canal de urgencias. ¿Qué le conviene hacer?",
+          "options": [
+            {
+              "text": "Contestarla, porque es rápida.",
+              "is_correct": false,
+              "explanation": "Un minuto lleva a otro: así se estiró la noche del principio. Si no llegó por el canal de urgencias, puede esperar."
+            },
+            {
+              "text": "Dejarla para mañana: si fuera urgente, lo habrían llamado.",
+              "is_correct": true,
+              "explanation": "Para eso existe el canal acordado: lo que no llega por ahí puede esperar a la hora de inicio."
+            },
+            {
+              "text": "Apagar el teléfono sin avisar a nadie.",
+              "is_correct": false,
+              "explanation": "Sin un canal acordado, el equipo no sabe cómo encontrarlo si algo de verdad no puede esperar."
+            }
+          ]
+        },
+        {
+          "type": "true_false",
+          "prompt": "La línea de cierre sirve aunque la tarea no esté terminada.",
+          "correct_answer": true,
+          "explanation_true": "Escribir qué sigue y cuándo descarga la cabeza; no hace falta terminar para cortar.",
+          "explanation_false": "El valor de la línea está en dejar escrito qué sigue, no en terminar todo antes de cortar."
+        }
+      ]
+    },
+    {
+      "type": "commitment",
+      "required": false,
+      "eyebrow": "Tu compromiso",
+      "if_options": [
+        "Faltan diez minutos para mi hora",
+        "Abro el chat después del cierre",
+        "Me escriben algo fuera de hora"
+      ],
+      "then_options": [
+        "Escribo mi línea de cierre",
+        "Me pregunto si puede esperar a mañana",
+        "Respondo solo si llega por el canal de urgencias"
+      ],
+      "allow_custom": true
+    }
+  ]
+}

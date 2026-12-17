@@ -15,7 +15,13 @@ import { blockStage } from "@/components/modulos/stage/block-stage";
 import { UnitStage } from "@/components/modulos/stage/UnitStage";
 import { UnitCompletionCard } from "@/components/modulos/UnitCompletionCard";
 import { AISoonBadge } from "@/components/shared/AISoonBadge";
-import { apiCompleteBlock, apiSubmitQuiz, apiSubmitReflection } from "@/lib/api";
+import {
+  apiCompleteBlock,
+  apiGetLastInteractive,
+  apiSubmitInteractive,
+  apiSubmitQuiz,
+  apiSubmitReflection,
+} from "@/lib/api";
 import type {
   BlockProgressOut,
   LearningUnitAttempt,
@@ -110,6 +116,16 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
     return res;
   }
 
+  async function onSubmitInteractive(answer: object) {
+    const res = await apiSubmitInteractive(unit.slug, currentBlock.id, answer);
+    upsertProgress({
+      unit_block_id: currentBlock.id,
+      status: "completed",
+      submitted_at: new Date().toISOString(),
+    });
+    return res.payload;
+  }
+
   async function onSubmitReflection(text: string) {
     await apiSubmitReflection(unit.slug, currentBlock.id, text);
     upsertProgress({
@@ -163,6 +179,8 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
         onCompleteBlock={onCompleteBlock}
         onSubmitQuiz={onSubmitQuiz}
         onSubmitReflection={onSubmitReflection}
+        onSubmitInteractive={onSubmitInteractive}
+        onLoadInteractive={() => apiGetLastInteractive(unit.slug, currentBlock.id)}
         onAdvance={goNext}
       />
       </BlockActionProvider>
@@ -274,7 +292,6 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
 
       <PlayerFooter
         action={action}
-        required={currentBlock.required}
         canAdvance={canAdvance}
         isFirst={currentIndex === 0}
         onPrev={goPrev}

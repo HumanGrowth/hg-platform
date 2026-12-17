@@ -14,6 +14,17 @@ export const BLOCK_TYPE_LABEL: Record<Block["block_type"], string> = {
   text_reflection: "Práctica",
   quiz_recall: "Quiz",
   reflection_write: "Reflexión",
+  commitment: "Compromiso",
+  predict_reveal: "Predicción",
+  scenario: "Situación",
+  sort_cards: "Clasificá",
+  reframe: "Reescribí",
+  dialogue: "Conversación",
+  perspective: "Otra mirada",
+  spectrum: "Dónde estás",
+  teach_back: "En tus palabras",
+  respiro: "Respiro",
+  game: "Mini juego",
 };
 
 const TEMPLATE_LABEL: Partial<Record<TextTemplate, string>> = {

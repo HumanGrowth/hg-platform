@@ -28,7 +28,10 @@ from sqlalchemy.orm import Session
 
 from hg.core.deps import get_db_as_superadmin, require_role
 from hg.modules.identity.models import User
+from hg.modules.learning_units import interactive
 from hg.modules.learning_units.models import (
+    BLOCK_TYPE_TO_MODEL,
+    InteractiveBlock,
     LearningUnit,
     QuizBlock,
     QuizFillBlankAnswer,
@@ -49,6 +52,7 @@ from hg.modules.learning_units.router import _build_block_union, _load_unit_deta
 from hg.modules.learning_units.schemas import (
     BlockCreate,
     BlockReorderRequest,
+    InteractiveBlockCreate,
     LearningUnitCreate,
     LearningUnitDetail,
     LearningUnitUpdate,
@@ -402,6 +406,11 @@ def _create_block_content(db: Session, unit_id: uuid.UUID, payload: BlockCreate)
         db.add(reflection)
         db.flush()
         return reflection.id
+    if isinstance(payload, InteractiveBlockCreate):
+        dynamic = InteractiveBlock(type=UnitBlockType(payload.block_type), config=payload.config)
+        db.add(dynamic)
+        db.flush()
+        return dynamic.id
     raise AssertionError(f"unknown block create type {type(payload)!r}")
 
 
@@ -437,7 +446,7 @@ def update_block_content(
     except ValueError:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="invalid block_type") from None
 
-    obj: VideoBlock | TextBlock | QuizBlock | ReflectionBlock | None
+    obj: VideoBlock | TextBlock | QuizBlock | ReflectionBlock | InteractiveBlock | None
     if parsed_type in (UnitBlockType.video_intro, UnitBlockType.video_teaching, UnitBlockType.video_closing):
         obj = db.get(VideoBlock, block_id)
         allowed = {
@@ -456,8 +465,9 @@ def update_block_content(
     elif parsed_type == UnitBlockType.reflection_write:
         obj = db.get(ReflectionBlock, block_id)
         allowed = {"eyebrow", "prompt", "min_chars", "max_chars", "example"}
-    else:  # pragma: no cover — cubierto por los 8 valores de UnitBlockType
-        raise AssertionError
+    else:
+        obj = db.get(InteractiveBlock, block_id)
+        allowed = {"config"}
 
     if obj is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="block not found")
@@ -476,6 +486,12 @@ def update_block_content(
         for i, q in enumerate(questions, start=1):
             _create_question(db, obj.id, i, q)
 
+    if isinstance(obj, InteractiveBlock) and "config" in body:
+        try:
+            body["config"] = interactive.validate_config(block_type, body["config"])
+        except ValueError as exc:
+            raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)) from exc
+
     for field, value in body.items():
         setattr(obj, field, value)
     db.flush()
@@ -493,15 +509,7 @@ def delete_block(
     if unit_block is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="block not found")
 
-    template_model = {
-        UnitBlockType.video_intro: VideoBlock, UnitBlockType.video_teaching: VideoBlock,
-        UnitBlockType.video_closing: VideoBlock,
-        UnitBlockType.text_context: TextBlock, UnitBlockType.text_evidence: TextBlock,
-        UnitBlockType.text_solution: TextBlock, UnitBlockType.text_reflection: TextBlock,
-        UnitBlockType.quiz_recall: QuizBlock,
-        UnitBlockType.reflection_write: ReflectionBlock,
-    }[unit_block.block_type]
-    template = db.get(template_model, unit_block.block_id)
+    template = db.get(BLOCK_TYPE_TO_MODEL[unit_block.block_type], unit_block.block_id)
 
     db.delete(unit_block)
     db.flush()

@@ -748,6 +748,12 @@ export const en = {
       retry: "Retry",
     },
   },
+  dynamics: {
+    unavailable: "This content can't be shown. Continue to the next step.",
+    saving: "Saving…",
+    saveError: "Your answer wasn't saved. Check your connection.",
+    retry: "Try again",
+  },
   companyLifecycle: {
     statusLabels: {
       trial: "Trial",

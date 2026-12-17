@@ -72,6 +72,9 @@ axios · TanStack Query · Recharts · framer-motion · hls.js · lucide-react �
 - Player de units: `PlayerChrome` compartido (progreso segmentado, cerrar, «Volver», primario). Un bloque con envío lo
   publica con `useBlockAction` y el player lo dibuja abajo; nunca avanza solo. En video, 9:16 full-bleed, autoplay con
   fallback muted + hint y zonas laterales; en el resto el toque lateral es solo un acelerador.
+- Dinámicas (`components/modulos/blocks/dynamics/`, ADR-0019): una vista por `block_type` en `DYNAMIC_VIEWS`, montada
+  por `DynamicBlockView`. Usar `DynamicFrame` + `useSaver` (un solo primario, «Guardando…» y «Reintentar») y copy en
+  `dynamics` de `lib/locales`. Un tipo desconocido o `config: null` muestra `BlockUnavailable` y no traba la unit.
 - Cierre de unit (`UnitCompletionCard`): texto del equipo (`closing_message`), feedback anónimo opcional
   (`ContentFeedback`) y siguiente unidad por `apiGetMyPath`. `HugieOrb` vive en `components/shared/`.
 - Gráficos (Recharts) con `role="img"`, `aria-labelledby` y tabla sr-only (`WidgetSrTable`); nunca

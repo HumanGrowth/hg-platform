@@ -787,7 +787,8 @@ def _update_existing(
     summary = (
         f"bloques: {report.matched} conservados, {report.added} nuevos, {report.removed} quitados"
         f" · quiz recreados: {report.quiz_questions_replaced}"
-        f" · progreso perdido: {report.block_progress_lost} bloques, {report.quiz_responses_lost} respuestas quiz"
+        f" · progreso perdido: {report.block_progress_lost} bloques, {report.quiz_responses_lost} respuestas quiz,"
+        f" {report.interactive_responses_lost} respuestas de dinámicas"
     )
     if report.validation_errors and was_published:
         db.rollback()

@@ -69,6 +69,12 @@ Features de AI: `ai_<feature>_enabled` y el cliente de LLM único en `modules/ai
   `user_id`**: `respondent_hash` = HMAC(`content_feedback_secret`, persona + unit canónica). `org_id` es solo para
   RLS y nunca se reporta. Sin secreto, 503. `PUT/GET /me/units/{id}/content-feedback` (el PUT exige la unit
   completada) y `GET /admin/learning-units/content-feedback` (solo superadmin). Nunca lo ven líderes ni RRHH.
+- Dinámicas de units (UR-10 · ADR-0019): `learning_units/interactive.py`. Una tabla de contenido
+  (`interactive_blocks`: `type` + `config` JSONB) y una de respuestas (`interactive_block_responses`, RLS). Un tipo
+  está implementado si tiene entrada en `dynamic_types.DYNAMICS` (schema de `config`, de la respuesta y cómo se evalúa); sin ella lo
+  rechazan el importador y el CMS. `config` se valida al escribir y al leer: inválida llega como `null`. Se responde
+  por `POST /modulos/{slug}/blocks/{id}/interactive/submit` y se lee la última propia con `GET …/interactive`. Las
+  respuestas son privadas: ninguna consulta de líderes, RRHH, analytics ni AI las usa. No cuentan para publicar.
 - Scoring de assessment: `modules/assessment/scorers/` con registry por pilar (ADR-0012). Umbrales
   vienen del documento firmado por coaches: no se ajustan sin aprobación.
 - Logging: `structlog` con eventos nombrados (`email.sent`, `email.failed`); sin PII en logs.
