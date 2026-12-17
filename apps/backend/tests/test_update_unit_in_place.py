@@ -250,8 +250,8 @@ def test_invalid_editorial_fields_are_dropped_with_warning(db: Session, caplog) 
 def test_unknown_block_type_fails_before_touching_the_unit(db: Session) -> None:
     unit = upsert_unit_from_dict(db, _unit("hg-p2-l1-995-unknown"))
     bad = _unit("hg-p2-l1-995-unknown")
-    bad["blocks"].insert(1, {"type": "scenario"})
+    bad["blocks"].insert(1, {"type": "tipo_inexistente"})
     for write in (lambda: upsert_unit_from_dict(db, bad), lambda: update_unit_in_place(db, unit, bad)):
-        with pytest.raises(UnitDictError, match=r"'scenario' en la posición 2.*borrador_dinamicas\.json"):
+        with pytest.raises(UnitDictError, match=r"'tipo_inexistente' en la posición 2.*borrador_dinamicas\.json"):
             write()
     assert db.get(LearningUnit, unit.id) is not None

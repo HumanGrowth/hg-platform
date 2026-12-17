@@ -460,9 +460,9 @@ def test_unknown_block_type_reports_position_and_skips_unit(tmp_path: Path, capl
     folder = tmp_path / "CP-L1-P2-003"
     folder.mkdir()
     (folder / "unit.json").write_text(json.dumps({
-        "slug": "hg-cp-003", "title": "T", "blocks": [{"type": "text_context", "body": "x"}, {"type": "respiro"}],
+        "slug": "hg-cp-003", "title": "T", "blocks": [{"type": "text_context", "body": "x"}, {"type": "tipo_inexistente"}],
     }))
     stats = run(_local_args(tmp_path))
     assert (stats.folders, stats.failed) == (0, 1)
-    assert "'respiro' en la posición 2" in caplog.text
+    assert "'tipo_inexistente' en la posición 2" in caplog.text
     assert "borrador_dinamicas.json" in caplog.text
