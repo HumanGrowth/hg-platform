@@ -49,6 +49,8 @@ import type {
   FinalizeResult,
   HomeDashboard,
   InviteInfo,
+  InteractiveLast,
+  InteractiveSubmitOut,
   LearningUnitAttempt,
   LearningUnitDetail,
   LearningUnitFeed,
@@ -931,6 +933,24 @@ export const apiSubmitReflection = async (
   text: string,
 ): Promise<void> => {
   await backend.post(`/api/v1/modulos/${slug}/blocks/${blockId}/reflection/submit`, { text });
+};
+
+export const apiSubmitInteractive = async (
+  slug: string,
+  blockId: string,
+  answer: object,
+): Promise<InteractiveSubmitOut> => {
+  const res = await backend.post<InteractiveSubmitOut>(
+    `/api/v1/modulos/${slug}/blocks/${blockId}/interactive/submit`,
+    { answer },
+  );
+  return res.data;
+};
+
+/** Última respuesta propia a una dinámica, o `null` si nunca respondió. */
+export const apiGetLastInteractive = async (slug: string, blockId: string): Promise<InteractiveLast | null> => {
+  const res = await backend.get<InteractiveLast | null>(`/api/v1/modulos/${slug}/blocks/${blockId}/interactive`);
+  return res.data;
 };
 
 // ─────────────────────────── Onboarding ("capa 0") ───────────────────────────

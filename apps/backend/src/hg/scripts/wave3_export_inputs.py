@@ -36,6 +36,7 @@ from hg.config import get_settings
 from hg.modules.learning_units.models import (
     BLOCK_TYPE_TO_MODEL,
     BlockProgress,
+    InteractiveBlock,
     LearningUnit,
     LearningUnitAttempt,
     QuizBlock,
@@ -206,6 +207,8 @@ def _block_to_dict(db: Session, ub: UnitBlock, evidence_positions: dict[Any, int
             "eyebrow": row.eyebrow, "prompt": row.prompt, "min_chars": row.min_chars,
             "max_chars": row.max_chars, "example": row.example,
         }
+    elif isinstance(row, InteractiveBlock):
+        out |= row.config
     return _drop_none(out)
 
 

@@ -12,7 +12,13 @@ import { blockStage } from "@/components/modulos/stage/block-stage";
 import { UnitStage } from "@/components/modulos/stage/UnitStage";
 import { UnitCompletionCard } from "@/components/modulos/UnitCompletionCard";
 import { Dialog } from "@/components/ui/dialog";
-import { apiCompleteBlock, apiSubmitQuiz, apiSubmitReflection } from "@/lib/api";
+import {
+  apiCompleteBlock,
+  apiGetLastInteractive,
+  apiSubmitInteractive,
+  apiSubmitQuiz,
+  apiSubmitReflection,
+} from "@/lib/api";
 import { useShouldAnimate } from "@/lib/motion/useShouldAnimate";
 import type {
   BlockProgressOut,
@@ -105,6 +111,16 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
       submitted_at: new Date().toISOString(),
     });
     return res;
+  }
+
+  async function onSubmitInteractive(answer: object) {
+    const res = await apiSubmitInteractive(unit.slug, currentBlock.id, answer);
+    upsertProgress({
+      unit_block_id: currentBlock.id,
+      status: "completed",
+      submitted_at: new Date().toISOString(),
+    });
+    return res.payload;
   }
 
   async function onSubmitReflection(text: string) {
@@ -206,6 +222,8 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
               onCompleteBlock={onCompleteBlock}
               onSubmitQuiz={onSubmitQuiz}
               onSubmitReflection={onSubmitReflection}
+              onSubmitInteractive={onSubmitInteractive}
+              onLoadInteractive={() => apiGetLastInteractive(unit.slug, currentBlock.id)}
               onAdvance={goNext}
             />
             </BlockActionProvider>
@@ -220,7 +238,6 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
       )}
       <PlayerFooter
         action={action}
-        required={currentBlock.required}
         canAdvance={canAdvance}
         isFirst={currentIndex === 0}
         onPrev={goPrev}

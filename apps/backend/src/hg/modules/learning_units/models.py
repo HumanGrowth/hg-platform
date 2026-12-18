@@ -53,6 +53,18 @@ class UnitBlockType(str, enum.Enum):
     text_reflection = "text_reflection"
     quiz_recall = "quiz_recall"
     reflection_write = "reflection_write"
+    # Dinámicas, Respiro y mini juegos (UR-10 · ADR-0019): ver `interactive.py`.
+    commitment = "commitment"
+    predict_reveal = "predict_reveal"
+    scenario = "scenario"
+    sort_cards = "sort_cards"
+    reframe = "reframe"
+    dialogue = "dialogue"
+    perspective = "perspective"
+    spectrum = "spectrum"
+    teach_back = "teach_back"
+    respiro = "respiro"
+    game = "game"
 
 
 class TextBlockVariant(str, enum.Enum):
@@ -405,6 +417,45 @@ class ReflectionBlock(Base):
     example: Mapped[str | None] = mapped_column(Text)
 
 
+class InteractiveBlock(Base):
+    """Template de las dinámicas (ADR-0019, opción A): una tabla para todos los tipos.
+    ``config`` la valida ``interactive.validate_config`` al escribir y al leer. Catálogo
+    global, sin RLS."""
+
+    __tablename__ = "interactive_blocks"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    type: Mapped[UnitBlockType] = mapped_column(
+        Enum(UnitBlockType, name="unit_block_type", create_type=False), nullable=False
+    )
+    config: Mapped[dict] = mapped_column(JSONB, nullable=False)
+
+
+class InteractiveBlockResponse(Base):
+    """Respuesta de una persona a una dinámica. **Privada**: la lee solo su dueño. RLS por
+    org (tenant_isolation) más filtro por ``user_id`` en ``interactive.py``."""
+
+    __tablename__ = "interactive_block_responses"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    org_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    unit_block_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("unit_blocks.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    payload: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+
 class LearningUnitAttempt(Base):
     """Intento de un user sobre una unit. Único por ``(user_id, unit_id)`` —
     los replays reusan la misma row (ver reglas de completion en el router).
@@ -571,7 +622,8 @@ class OrgModuleAssignment(Base):
     )
 
 
-SAVED_TIP_SOURCES = ("solution", "reflection", "custom")
+# "commitment" lo escribe solo el bloque `commitment` (interactive.py), no POST /me/tips.
+SAVED_TIP_SOURCES = ("solution", "reflection", "custom", "commitment")
 
 
 class SavedTip(Base):
@@ -592,7 +644,7 @@ class SavedTip(Base):
     )
     block_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
     tip_text: Mapped[str] = mapped_column(Text, nullable=False)
-    # "solution" | "reflection" | "custom" (validado en el schema).
+    # Ver SAVED_TIP_SOURCES (validado en el schema).
     source: Mapped[str] = mapped_column(String(20), server_default="custom", nullable=False)
     dimension_code: Mapped[str | None] = mapped_column(String(10), index=True)
     is_completed: Mapped[bool] = mapped_column(Boolean, server_default="false", nullable=False)
@@ -632,6 +684,11 @@ class UnitContentFeedback(Base):
     )
 
 
+DYNAMIC_BLOCK_TYPES = frozenset({
+    "commitment", "predict_reveal", "scenario", "sort_cards", "reframe", "dialogue",
+    "perspective", "spectrum", "teach_back", "respiro", "game",
+})
+
 # Resolución del FK polimórfico de UnitBlock.block_id → tabla de template.
 BLOCK_TYPE_TO_MODEL: dict[UnitBlockType, type] = {
     UnitBlockType.video_intro: VideoBlock,
@@ -643,4 +700,5 @@ BLOCK_TYPE_TO_MODEL: dict[UnitBlockType, type] = {
     UnitBlockType.text_reflection: TextBlock,
     UnitBlockType.quiz_recall: QuizBlock,
     UnitBlockType.reflection_write: ReflectionBlock,
+    **{UnitBlockType(t): InteractiveBlock for t in DYNAMIC_BLOCK_TYPES},
 }

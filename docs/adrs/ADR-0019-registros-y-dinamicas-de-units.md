@@ -52,7 +52,7 @@ Nombres y campos son los que ya usa contenido en `borrador_dinamicas.json`.
 Respiro y juegos son siempre opcionales, sin promesas de salud ni de agilidad mental y sin rankings. El reloj es
 opcional y no se muestra en Paz interior.
 
-### Modelo de datos (a decidir)
+### Modelo de datos (decidido: opción A)
 
 **Opción A · tabla genérica (recomendada).** `interactive_blocks` (`id`, `type`, `config JSONB`), validada al escribir
 por una unión discriminada de Pydantic, e `interactive_block_responses` (`org_id`, `user_id`, `unit_block_id`,
@@ -76,6 +76,20 @@ no rompe el player. Si un tipo necesita consultas pesadas, se puede mover a su t
 
 En los dos casos `unit_block_type` es un enum de Postgres: sumar valores exige migración, y quitarlos no es directo en el
 `downgrade`.
+
+### Formas precisadas al implementar (UR-10 a UR-14)
+
+La tabla de arriba fija nombres y campos. Donde dejaba lugar a dudas, se eligió lo más simple; el detalle y los límites
+están en `docs/learning-units/unit-json-contract.md`.
+
+- `answer` de `sort_cards` y del juego `sort`: índice del grupo, desde 0.
+- `allocate.reference`: `{values, source}`, con un número por opción que suma `total`. La marca es el porcentaje de
+  coincidencia con la referencia.
+- `associate` con pares: la marca son los intentos (menos es mejor), jugando de memoria o con las cartas a la vista.
+- `reframe.tags`: nombre del patrón de la frase. Se muestra junto a las palabras marcadas.
+- `teach_back.key_ideas`: una idea aparece con la mitad de sus palabras de 4 letras o más. Orienta, no impide guardar.
+- `commitment`: un pendiente por bloque en el plan de acción. Repetirlo lo reescribe, salvo que ya esté hecho.
+- El reloj de un juego no se guarda.
 
 ### De borrador a unit
 
@@ -108,8 +122,9 @@ que los fusione según `insert_after_position`.
 ## Decisiones abiertas
 
 1. ~~Modelo de datos de la Fase 3~~: opción A, aprobada con el ADR (2026-12-03).
-2. Si las dinámicas cuentan para el requisito de publicación «al menos un quiz o reflexión obligatorios».
-3. Guardar el historial de `spectrum` y la mejor marca de juegos.
+2. ~~Si las dinámicas cuentan para el requisito de publicación «al menos un quiz o reflexión obligatorios»~~: no
+   cuentan (2026-12-17).
+3. ~~Guardar el historial de `spectrum` y la mejor marca de juegos~~: se guardan y solo los ve la persona (2026-12-17).
 4. Mantener `respondent_hash` o pasar a feedback sin ninguna identificación.
 5. Aviso bajo el comentario libre, o revisión previa, por si contiene nombres.
 6. Flag de look v3 para todas las empresas a la vez o por empresa (hoy es global).

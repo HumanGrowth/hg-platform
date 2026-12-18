@@ -219,8 +219,22 @@ class ReflectionBlockRead(BlockRead):
     example: str | None
 
 
+DynamicBlockType = Literal[
+    "commitment", "predict_reveal", "scenario", "sort_cards", "reframe", "dialogue",
+    "perspective", "spectrum", "teach_back", "respiro", "game",
+]
+
+
+class InteractiveBlockRead(BlockRead):
+    """Dinámica (ADR-0019). La forma de ``config`` depende de ``block_type``; ``None`` si lo
+    guardado ya no es válido: el player muestra un error discreto."""
+
+    block_type: DynamicBlockType
+    config: dict[str, Any] | None
+
+
 BlockUnion = Annotated[
-    VideoBlockRead | TextBlockRead | QuizBlockRead | ReflectionBlockRead,
+    VideoBlockRead | TextBlockRead | QuizBlockRead | ReflectionBlockRead | InteractiveBlockRead,
     Field(discriminator="block_type"),
 ]
 
@@ -391,6 +405,27 @@ class ReflectionSubmitIn(BaseModel):
 
 class ReflectionSubmitOut(BaseModel):
     ok: bool = True
+
+
+# ─────────────────────────── Dinámicas (UR-10) ───────────────────────────
+
+
+class InteractiveSubmitIn(BaseModel):
+    """``answer`` la valida el schema del tipo (``interactive.DYNAMICS``)."""
+
+    answer: dict[str, Any]
+
+
+class InteractiveSubmitOut(BaseModel):
+    payload: dict[str, Any]
+    block_completed: bool
+
+
+class InteractiveLastOut(BaseModel):
+    """Última respuesta propia; ``null`` si nunca respondió."""
+
+    payload: dict[str, Any]
+    answered_at: datetime
 
 
 # ─────────────────────────── Admin CMS · create/update (TASK A-05) ───────────────────────────
@@ -577,8 +612,24 @@ class ReflectionBlockCreate(BaseModel):
     example: str | None = None
 
 
+class InteractiveBlockCreate(BaseModel):
+    block_type: DynamicBlockType
+    position: int
+    required: bool = True
+    config: dict[str, Any]
+
+    @model_validator(mode="after")
+    def _validate_config(self) -> InteractiveBlockCreate:
+        from hg.modules.learning_units.interactive import NEVER_REQUIRED, validate_config
+
+        self.config = validate_config(self.block_type, self.config)
+        if self.block_type in NEVER_REQUIRED:
+            self.required = False
+        return self
+
+
 BlockCreate = Annotated[
-    VideoBlockCreate | TextBlockCreate | QuizBlockCreate | ReflectionBlockCreate,
+    VideoBlockCreate | TextBlockCreate | QuizBlockCreate | ReflectionBlockCreate | InteractiveBlockCreate,
     Field(discriminator="block_type"),
 ]
 

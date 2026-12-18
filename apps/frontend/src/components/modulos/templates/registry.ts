@@ -86,7 +86,7 @@ function detectTextTemplate(block: TextBlock): TextTemplate {
 
 /**
  * Plantilla de un bloque (cualquier tipo). Para texto: explícita → auto-detect.
- * Para el resto es fija por tipo: quiz → interactive, reflection → quote,
+ * Para el resto es fija por tipo: quiz y dinámicas → interactive, reflection → quote,
  * video → video (sus vistas ya existen y sólo se re-encuadran).
  */
 export function templateFor(block: Block): TemplateKind {
@@ -96,6 +96,17 @@ export function templateFor(block: Block): TemplateKind {
     case "video_closing":
       return "video";
     case "quiz_recall":
+    case "commitment":
+    case "predict_reveal":
+    case "scenario":
+    case "sort_cards":
+    case "reframe":
+    case "dialogue":
+    case "perspective":
+    case "spectrum":
+    case "teach_back":
+    case "respiro":
+    case "game":
       return "interactive";
     case "reflection_write":
       return "quote";

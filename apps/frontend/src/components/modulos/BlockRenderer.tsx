@@ -1,6 +1,15 @@
 import { unitsV3Look } from "@/lib/flags";
-import type { Block, NarrativeTone, QuizSubmitPayload, QuizSubmitResponse } from "@/lib/types";
+import type {
+  Block,
+  InteractiveLast,
+  InteractivePayload,
+  NarrativeTone,
+  QuizSubmitPayload,
+  QuizSubmitResponse,
+} from "@/lib/types";
 
+import { BlockUnavailable } from "./blocks/dynamics/BlockUnavailable";
+import { DynamicBlockView } from "./blocks/dynamics/DynamicBlockView";
 import { QuizBlockView } from "./blocks/QuizBlockView";
 import { ReflectionBlockView } from "./blocks/ReflectionBlockView";
 import { TextBlockView } from "./blocks/TextBlockView";
@@ -14,6 +23,10 @@ export interface BlockRendererHandlers {
   onCompleteBlock: () => Promise<void>;
   onSubmitQuiz: (responses: QuizSubmitPayload[]) => Promise<QuizSubmitResponse>;
   onSubmitReflection: (text: string) => Promise<void>;
+  /** Guarda la respuesta de una dinámica. Sin este handler (preview) no se guarda nada. */
+  onSubmitInteractive?: (answer: object) => Promise<InteractivePayload>;
+  /** Última respuesta propia a la dinámica. */
+  onLoadInteractive?: () => Promise<InteractiveLast | null>;
 }
 
 export interface BlockRendererProps extends BlockRendererHandlers {
@@ -33,7 +46,8 @@ export interface BlockRendererProps extends BlockRendererHandlers {
 }
 
 /**
- * Router polimórfico por block_type (TASK B-06) — 4 sub-vistas.
+ * Router polimórfico por block_type (TASK B-06). Las dinámicas (ADR-0019) van todas
+ * por `DynamicBlockView`; un tipo que este build no conoce muestra un aviso discreto.
  *
  * Los bloques de texto CON `presentation` (tags de plantilla social) delegan el
  * layout a `templateFor(block)` vía `TemplatedTextBlock`; los que no la traen —
@@ -112,5 +126,21 @@ function BlockRendererInner({
           onAdvance={onAdvance}
         />
       );
+    default:
+      if ("config" in block) {
+        return (
+          <DynamicBlockView
+            key={block.id}
+            block={block}
+            dimensionCode={dimensionCode}
+            isCompleted={handlers.isCompleted}
+            onCompleteBlock={handlers.onCompleteBlock}
+            onSubmit={handlers.onSubmitInteractive}
+            onLoadLast={handlers.onLoadInteractive}
+            onAdvance={onAdvance}
+          />
+        );
+      }
+      return <BlockUnavailable dimensionCode={dimensionCode} onCompleteBlock={handlers.onCompleteBlock} />;
   }
 }

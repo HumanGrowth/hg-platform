@@ -666,3 +666,41 @@
 .logo-on-dark { display: none; }
 [data-theme="dark"] .logo-on-light { display: none; }
 [data-theme="dark"] .logo-on-dark { display: inline-block; }
+
+/* Deslizador de 0 a 100 de las dinámicas (UR-13). Pista de 8 px con el tramo recorrido y
+   control de 24 px; el área táctil son los 44 px del input. `--value` la pone PercentSlider. */
+.percent-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+.percent-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-primary) var(--value, 0%), transparent var(--value, 0%));
+}
+.percent-slider::-moz-range-track {
+  height: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-primary) var(--value, 0%), transparent var(--value, 0%));
+}
+.percent-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border: 3px solid var(--surface-page);
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+.percent-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--surface-page);
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}

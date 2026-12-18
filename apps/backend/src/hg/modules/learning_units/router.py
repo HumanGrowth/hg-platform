@@ -23,13 +23,15 @@ from sqlalchemy.orm import Session
 from hg.core.deps import get_current_user
 from hg.db import get_db
 from hg.modules.identity.models import User
-from hg.modules.learning_units import path_engine, quiz_grading
+from hg.modules.learning_units import interactive, path_engine, quiz_grading
 from hg.modules.learning_units.area_access import visible_units_predicate
 from hg.modules.learning_units.dimensions import dimensions_for_career_paths
+from hg.modules.learning_units.dynamic_types import DYNAMICS, AnswerError
 from hg.modules.learning_units.models import (
     BLOCK_TYPE_TO_MODEL,
     BlockProgress,
     BlockProgressStatus,
+    InteractiveBlock,
     LearningUnit,
     LearningUnitAttempt,
     QuizBlock,
@@ -49,6 +51,10 @@ from hg.modules.learning_units.onboarding import (
 )
 from hg.modules.learning_units.schemas import (
     BlockProgressOut,
+    InteractiveBlockRead,
+    InteractiveLastOut,
+    InteractiveSubmitIn,
+    InteractiveSubmitOut,
     LearningUnitAttemptOut,
     LearningUnitDetail,
     LearningUnitFeed,
@@ -207,7 +213,7 @@ def _build_question_union(question: QuizQuestion):  # union de 6 tipos, ver sche
     raise AssertionError(f"unknown question_type {qtype!r}")
 
 
-def _build_block_union(db: Session, unit_block: UnitBlock):  # union de 4 tipos
+def _build_block_union(db: Session, unit_block: UnitBlock):  # union de 5 tipos
     model = BLOCK_TYPE_TO_MODEL[unit_block.block_type]
     content = db.get(model, unit_block.block_id)
     if content is None:
@@ -244,6 +250,11 @@ def _build_block_union(db: Session, unit_block: UnitBlock):  # union de 4 tipos
         return ReflectionBlockRead(
             **base, block_type=btype, eyebrow=content.eyebrow, prompt=content.prompt,
             min_chars=content.min_chars, max_chars=content.max_chars, example=content.example,
+        )
+    if isinstance(content, InteractiveBlock):
+        return InteractiveBlockRead(
+            **base, block_type=btype,
+            config=interactive.readable_config(btype, content.config, unit_block.id),
         )
     raise AssertionError(f"unhandled block content type {type(content)!r}")
 
@@ -466,8 +477,8 @@ def _maybe_complete_unit(
     """Unit completa cuando todos los blocks required=true tienen block_progress
     completed. Setea completed_at una sola vez (no pisa completions previas).
 
-    Es el ÚNICO punto de cierre de una unit (lo usan complete, quiz/submit y
-    reflection/submit): al pasar a completada recalcula la progresión y los
+    Es el ÚNICO punto de cierre de una unit (lo usan complete, quiz/submit,
+    reflection/submit e interactive/submit): al pasar a completada recalcula la progresión y los
     badges de su dimensión (Capa Empresa · TASK 6). Antes solo ``complete_block``
     lo hacía, y una unit que terminaba en quiz o reflexión quedaba sin badges."""
     if attempt.completed_at is not None:
@@ -524,6 +535,17 @@ def _upsert_block_progress(
     return progress
 
 
+def _needs_answer(db: Session, unit_block: UnitBlock) -> bool:
+    """¿Es una dinámica que se completa respondiendo? Si su ``config`` quedó inválida no se
+    puede responder: se deja completar, para que un bloque roto no trabe la unit."""
+    block_type = unit_block.block_type.value
+    dynamic = DYNAMICS.get(block_type)
+    if dynamic is None or dynamic.answer is None:
+        return False
+    content = db.get(InteractiveBlock, unit_block.block_id)
+    return content is not None and interactive.readable_config(block_type, content.config, unit_block.id) is not None
+
+
 @router.post("/modulos/{slug}/blocks/{block_id}/complete", response_model=BlockProgressOut)
 def complete_block(
     slug: str,
@@ -537,6 +559,11 @@ def complete_block(
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="quiz_recall/reflection_write se completan vía sus propios endpoints /submit",
+        )
+    if _needs_answer(db, unit_block):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="esta dinámica se completa vía /interactive/submit",
         )
     attempt = _own_attempt_or_404(db, unit, current_user)
     progress = _upsert_block_progress(db, attempt, unit_block.id, BlockProgressStatus.completed)
@@ -641,3 +668,49 @@ def submit_reflection(
     _maybe_complete_unit(db, unit, attempt, current_user)
     db.flush()
     return ReflectionSubmitOut()
+
+
+def _interactive_block_or_400(
+    db: Session, slug: str, block_id: uuid.UUID, user: User
+) -> tuple[LearningUnit, UnitBlock, InteractiveBlock]:
+    unit = _published_unit_or_404(db, slug, user)
+    unit_block = _unit_block_or_404(db, unit, block_id)
+    if not interactive.is_dynamic(unit_block.block_type.value):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="block is not interactive")
+    content = db.get(InteractiveBlock, unit_block.block_id)
+    if content is None:
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="dangling interactive block")
+    return unit, unit_block, content
+
+
+@router.get("/modulos/{slug}/blocks/{block_id}/interactive", response_model=InteractiveLastOut | None)
+def get_last_interactive_response(
+    slug: str,
+    block_id: uuid.UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> InteractiveLastOut | None:
+    """Última respuesta propia: la marca anterior de ``spectrum``, la mejor marca de un juego."""
+    _, unit_block, _content = _interactive_block_or_400(db, slug, block_id, current_user)
+    last = interactive.last_response(db, current_user, unit_block)
+    return InteractiveLastOut(payload=last.payload, answered_at=last.updated_at) if last else None
+
+
+@router.post("/modulos/{slug}/blocks/{block_id}/interactive/submit", response_model=InteractiveSubmitOut)
+def submit_interactive(
+    slug: str,
+    block_id: uuid.UUID,
+    body: InteractiveSubmitIn,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> InteractiveSubmitOut:
+    unit, unit_block, content = _interactive_block_or_400(db, slug, block_id, current_user)
+    attempt = _own_attempt_or_404(db, unit, current_user)
+    try:
+        payload = interactive.save_answer(db, current_user, unit, unit_block, content.config, body.answer)
+    except AnswerError as exc:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)) from exc
+    _upsert_block_progress(db, attempt, unit_block.id, BlockProgressStatus.completed)
+    _maybe_complete_unit(db, unit, attempt, current_user)
+    db.flush()
+    return InteractiveSubmitOut(payload=payload, block_completed=True)

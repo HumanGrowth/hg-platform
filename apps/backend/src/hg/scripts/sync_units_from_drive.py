@@ -328,7 +328,7 @@ def sanitize_unit_json(unit_json: dict[str, Any]) -> dict[str, Any]:
 
     - ``competency_code`` con un label libre (no C1-C5) → ``null`` (nullable, no
       es requisito de publish), con warning.
-    - citaciones de los ``text_evidence`` → :func:`_sanitize_citation`.
+    - citaciones de los ``text_evidence`` y ``predict_reveal`` → :func:`_sanitize_citation`.
     - tags de presentación de los bloques de texto (template/tone/format/…) →
       agrupados y validados en ``block["presentation"]``; los inválidos se ignoran
       con warning (:func:`sanitize_presentation`).
@@ -347,7 +347,7 @@ def sanitize_unit_json(unit_json: dict[str, Any]) -> dict[str, Any]:
 
     blocks: list[dict[str, Any]] = []
     for b in out.get("blocks", []):
-        if b.get("type") == "text_evidence" and isinstance(b.get("citation"), dict):
+        if b.get("type") in ("text_evidence", "predict_reveal") and isinstance(b.get("citation"), dict):
             b = {**b, "citation": _sanitize_citation(b["citation"], slug)}
         if str(b.get("type", "")).startswith("text_"):
             b = {
@@ -787,7 +787,8 @@ def _update_existing(
     summary = (
         f"bloques: {report.matched} conservados, {report.added} nuevos, {report.removed} quitados"
         f" · quiz recreados: {report.quiz_questions_replaced}"
-        f" · progreso perdido: {report.block_progress_lost} bloques, {report.quiz_responses_lost} respuestas quiz"
+        f" · progreso perdido: {report.block_progress_lost} bloques, {report.quiz_responses_lost} respuestas quiz,"
+        f" {report.interactive_responses_lost} respuestas de dinámicas"
     )
     if report.validation_errors and was_published:
         db.rollback()

@@ -25,9 +25,12 @@ export function registerFor(
     case "video_teaching":
     case "video_closing":
       return "aire"; // el video trae su propio marco; el escenario solo lo acompaña
+    case "respiro":
+      return "pausa";
     default:
       break;
   }
+  if ("config" in block) return "vidrio"; // dinámicas: se tocan
   if (presentation?.template === "quote") return "pausa";
   if (presentation?.template === "stat") return "dato";
   return presentation?.tone === "charcoal" ? "pausa" : "aire";

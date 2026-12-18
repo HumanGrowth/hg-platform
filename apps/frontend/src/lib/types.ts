@@ -714,7 +714,138 @@ export interface ReflectionBlock extends BlockBase {
   example: string | null;
 }
 
-export type Block = VideoBlock | TextBlock | QuizBlock | ReflectionBlock;
+// ─────────────── Dinámicas (ADR-0019) ───────────────
+// Espejo de `learning_units/interactive.py`: una `config` por tipo.
+
+interface DynamicConfigBase {
+  eyebrow?: string;
+}
+
+export type BreathPattern = "box" | "double_sigh" | "slow";
+export type RespiroConfig = DynamicConfigBase &
+  (
+    | { kind: "breath"; pattern: BreathPattern; cycles: number }
+    | { kind: "contemplation"; question: string; seconds: number; audio_url?: string }
+    | { kind: "grounding"; steps: string[] }
+    | { kind: "rehearsal"; steps: { title: string; prompt: string }[] }
+  );
+
+/** `answer` es el índice del grupo correcto. */
+export interface SortCard {
+  text: string;
+  answer: number;
+  explanation: string;
+}
+export interface SortCardsConfig extends DynamicConfigBase {
+  labels: string[];
+  cards: SortCard[];
+}
+
+interface GameConfigBase extends DynamicConfigBase {
+  title: string;
+  timed: boolean;
+}
+export type SortGameConfig = GameConfigBase & { mechanic: "sort"; categories: string[]; cards: SortCard[] };
+export interface AssociateRound {
+  clues: string[];
+  answer: string;
+  accept_variants: string[];
+  hint?: string;
+}
+export interface AssociatePair {
+  left: string;
+  right: string;
+}
+export type BridgeGameConfig = GameConfigBase & { mechanic: "associate"; rounds: AssociateRound[] };
+export type PairsGameConfig = GameConfigBase & { mechanic: "associate"; pairs: AssociatePair[] };
+export type AllocateGameConfig = GameConfigBase & {
+  mechanic: "allocate";
+  total: number;
+  options: string[];
+  reference: { values: number[]; source: string };
+};
+export type GameConfig = SortGameConfig | BridgeGameConfig | PairsGameConfig | AllocateGameConfig;
+
+export interface DialogueConfig extends DynamicConfigBase {
+  character: string;
+  turns: { line: string; replies: { text: string; reaction: string; note: string }[] }[];
+}
+export interface ReframeConfig extends DynamicConfigBase {
+  sentence: string;
+  flagged_words: string[];
+  tags: string[];
+  example?: string;
+}
+export interface TeachBackConfig extends DynamicConfigBase {
+  prompt: string;
+  max_chars: number;
+  key_ideas: string[];
+  model_answer: string;
+}
+
+export interface CommitmentConfig extends DynamicConfigBase {
+  if_options: string[];
+  then_options: string[];
+  allow_custom: boolean;
+}
+export interface PredictRevealConfig extends DynamicConfigBase {
+  question: string;
+  value: number;
+  explanation: string;
+  citation: CitationOut;
+}
+export interface ScenarioConfig extends DynamicConfigBase {
+  situation: string;
+  character?: string;
+  options: { text: string; consequence: string }[];
+}
+export interface PerspectiveConfig extends DynamicConfigBase {
+  message: string;
+  from: string;
+  emotions: string[];
+  max_pick: number;
+  lesson: string;
+}
+export interface SpectrumConfig extends DynamicConfigBase {
+  question: string;
+  left: string;
+  right: string;
+  note?: string;
+}
+
+export type DynamicBlockType =
+  | "commitment"
+  | "predict_reveal"
+  | "scenario"
+  | "sort_cards"
+  | "reframe"
+  | "dialogue"
+  | "perspective"
+  | "spectrum"
+  | "teach_back"
+  | "respiro"
+  | "game";
+
+export interface InteractiveBlock extends BlockBase {
+  block_type: DynamicBlockType;
+  /** Ya validada por el backend; `null` si lo guardado no es válido. */
+  config: object | null;
+}
+
+export type InteractivePayload = Record<string, unknown>;
+
+export interface InteractiveSubmitOut {
+  payload: InteractivePayload;
+  block_completed: boolean;
+}
+
+/** Última respuesta propia a una dinámica. */
+export interface InteractiveLast {
+  payload: InteractivePayload;
+  answered_at: string;
+}
+
+export type Block = VideoBlock | TextBlock | QuizBlock | ReflectionBlock | InteractiveBlock;
 
 export interface LearningUnitDetail {
   id: string;
