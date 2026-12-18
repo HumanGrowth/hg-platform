@@ -66,3 +66,27 @@ describe.each(["light", "dark"] as const)("contraste sobre el escenario · %s", 
     expect(worst(t[INK[code]]), "cifra").toBeGreaterThanOrEqual(3);
   });
 });
+
+/**
+ * W3-06 · palabras de acento de recap (display, ≥ 40 px) y el «≠» de contrast: texto grande,
+ * AA pide 3:1 contra el peor punto del escenario. Naranja 700 en claro, ámbar en oscuro (pausa).
+ */
+describe("contraste de los acentos grandes de Wave 3", () => {
+  const worstOn = (theme: "light" | "dark", c: string) => {
+    const page = THEME_TOKENS[theme]["--surface-page"];
+    const o = OPACITY[theme];
+    const backgrounds = [
+      ...CODES.map((code) => mix(DIMENSION_HEX[code], page, o * 0.55)),
+      mix(BRAND.green, page, o * 0.55),
+      mix(BRAND.amber, page, o * 0.5),
+      mix(BRAND.orange, page, o * 0.32),
+    ];
+    return Math.min(...backgrounds.map((bg) => ratio(rgb(c), bg)));
+  };
+
+  // El naranja de marca no llega a 3:1 sobre el escenario claro: el acento grande usa su 700.
+  it("recap claro: naranja 700", () => expect(worstOn("light", BRAND.orange700)).toBeGreaterThanOrEqual(3));
+  it("recap oscuro: ámbar", () => expect(worstOn("dark", BRAND.amber)).toBeGreaterThanOrEqual(3));
+  it("contrast «≠» claro: ink de ámbar", () =>
+    expect(worstOn("light", THEME_TOKENS.light["--dim-estabilidad-ink"])).toBeGreaterThanOrEqual(3));
+});

@@ -41,6 +41,9 @@ axios · TanStack Query · Recharts · framer-motion · hls.js · lucide-react �
   `presentation` también van por las plantillas (`TemplatedTextBlock`); apagado, `TextBlockView` con DOM
   congelado por `lu-templates-regression`. Es build-time y global, no por org.
 - Flags de build: funciones en `lib/flags.ts` que leen `NEXT_PUBLIC_*` (testeables en vitest).
+- Plantillas de texto en `components/modulos/templates/` (`TEXT_TEMPLATES` en `registry.ts`): editorial, stat,
+  quote, tip, steps, contrast, recap y model. Las tres últimas leen sus campos de `presentation` y, si falta uno
+  obligatorio (`hasTemplateFields`), caen a editorial con el `body`. Campos y límites: `docs/learning-units/unit-json-contract.md`.
 
 ## Diseño y accesibilidad
 

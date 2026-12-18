@@ -124,3 +124,21 @@ describe("hasPresentation", () => {
     expect(hasPresentation({ block_type: "quiz_recall" } as Block)).toBe(false);
   });
 });
+
+describe("W3-06 · contrast, recap y model", () => {
+  it("con sus campos se respetan; sin ellos caen a editorial", () => {
+    const contrast = { template: "contrast" as const, left: "Dijo", right: "Escuchó" };
+    expect(resolveTextTemplate(text({ presentation: contrast }))).toBe("contrast");
+    expect(resolveTextTemplate(text({ presentation: { template: "contrast", left: "Dijo" } }))).toBe("editorial");
+
+    expect(resolveTextTemplate(text({ presentation: { template: "recap", items: ["Uno", "Dos"] } }))).toBe("recap");
+    expect(resolveTextTemplate(text({ presentation: { template: "recap", items: ["Uno", " "] } }))).toBe("editorial");
+
+    expect(resolveTextTemplate(text({ presentation: { template: "model", text: "«Hola.»" } }))).toBe("model");
+    expect(resolveTextTemplate(text({ presentation: { template: "model", speaker: "Seba" } }))).toBe("editorial");
+  });
+
+  it("los campos de las plantillas cuentan como tags", () => {
+    expect(hasPresentation(text({ presentation: { items: ["a", "b"] } }))).toBe(true);
+  });
+});

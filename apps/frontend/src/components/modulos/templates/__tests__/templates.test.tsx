@@ -347,3 +347,62 @@ describe("cifra y vidrio", () => {
     expect(container.querySelector(".glass-fill-strong.shadow-glass")).not.toBeNull();
   });
 });
+
+describe("W3-06 · plantillas contrast, recap y model", () => {
+  const render0 = (block: TextBlock) => render(<BlockRenderer block={block} {...handlers} dimensionCode="CP" />);
+
+  it("contrast: titular, los dos lados con sus etiquetas, «≠» decorativo y la conclusión", () => {
+    const { container } = render0(
+      text(
+        { body: ">> Dijo una cosa. Escuchó ==otra==.\n\nLa primera frase ayuda a mejorar." },
+        { template: "contrast", left_label: "Lo que dijo", left: "No está soportado.", right_label: "Lo que escuchó", right: "No sirvo." },
+      ),
+    );
+    expect(frame(container).dataset.template).toBe("contrast");
+    expect(screen.getByText("Lo que dijo")).toBeTruthy();
+    expect(screen.getByText("No sirvo.")).toBeTruthy();
+    expect(screen.getByText("≠").getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByText("La primera frase ayuda a mejorar.")).toBeTruthy();
+    expect(container.querySelector("mark, [data-accent]")?.textContent).toBe("otra");
+  });
+
+  it("recap: ítems numerados, el de emphasis en acento; charcoal pasa al registro pausa y usa ámbar", () => {
+    const light = render0(text({ body: "Cierre." }, { template: "recap", items: ["Hora", "Línea", "Silencio"], emphasis: 1 }));
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(screen.getByText("Línea").classList.contains("text-hg-orange-700")).toBe(true);
+    expect(screen.getByText("Hora").classList.contains("text-fg")).toBe(true);
+    expect(stage(light.container).dataset.theme).toBe("light");
+    light.unmount();
+
+    const dark = render0(text({ body: "Cierre." }, { template: "recap", tone: "charcoal", items: ["Leer", "Anclar"], emphasis: 0 }));
+    expect(screen.getByText("Leer").classList.contains("text-hg-amber")).toBe(true);
+    expect(stage(dark.container).dataset.theme).toBe("dark");
+  });
+
+  it("model: quién habla, una oración por ítem con su marca y el resto del cuerpo", () => {
+    const { container } = render0(
+      text(
+        { body: ">> Tres oraciones\n\nAndrés: «Bien.»" },
+        {
+          template: "model",
+          speaker: "Seba, a Andrés",
+          text: "«Es del mes pasado.» «Era mi responsabilidad.» «Te lo paso en veinte minutos.»",
+          marks: ["Nombrar", "Hacerse cargo"],
+        },
+      ),
+    );
+    expect(frame(container).dataset.template).toBe("model");
+    expect(screen.getByText("Seba, a Andrés")).toBeTruthy();
+    const items = screen.getAllByRole("listitem");
+    expect(items).toHaveLength(3);
+    expect(items[1].textContent).toContain("«Era mi responsabilidad.»Hacerse cargo");
+    expect(items[2].textContent).toContain("«Te lo paso en veinte minutos.»");
+    expect(screen.getByText("Andrés: «Bien.»")).toBeTruthy();
+  });
+
+  it("sin los campos, el cuerpo se ve como editorial", () => {
+    const { container } = render0(text({ body: "Solo cuerpo." }, { template: "recap", items: ["Uno"] }));
+    expect(frame(container).dataset.template).toBe("editorial");
+    expect(screen.getByText("Solo cuerpo.")).toBeTruthy();
+  });
+});
