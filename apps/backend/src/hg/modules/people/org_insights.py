@@ -159,20 +159,24 @@ def account_progress(
 def manager_engagement(
     db: Session,
     managers: list[User],
-    collaborators: list[User],
+    people: list[User],
     aggs: dict[UUID, ActivityAgg],
     org_names: dict[UUID, str],
 ) -> ManagerEngagementOut:
     """Qué tan enganchado está cada manager con el seguimiento de su equipo, en la
     ventana de actividad (21 d): a cuántos de sus reportes consultó el avance
     (``data_access_log``) y cuántos módulos asignó. "Con seguimiento" = hizo al menos
-    una de las dos. Los managers sin reportes en el alcance no cuentan en la tasa."""
+    una de las dos. Los managers sin reportes en el alcance no cuentan en la tasa.
+
+    ``people`` = todo el alcance, sin importar el rol: el equipo de un manager son sus
+    reportes directos con licencia (``is_active``), también si son managers o admins.
+    Equipo, activos y revisados salen de ese mismo conjunto."""
     now = now_utc()
     cutoff = now - timedelta(days=ACTIVE_WINDOW_DAYS)
     team: dict[UUID, list[UUID]] = defaultdict(list)
-    for c in collaborators:
-        if c.manager_id:
-            team[c.manager_id].append(c.id)
+    for p in people:
+        if p.manager_id and p.is_active:
+            team[p.manager_id].append(p.id)
 
     team_sets = {k: set(v) for k, v in team.items()}
     mids = [m.id for m in managers]

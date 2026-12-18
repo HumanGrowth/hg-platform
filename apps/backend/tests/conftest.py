@@ -1,11 +1,28 @@
 """Shared pytest fixtures."""
+# ruff: noqa: E402 — la base de tests se fija ANTES de importar `hg` (ver abajo).
 from __future__ import annotations
 
+import os
+import subprocess
+import sys
 from collections.abc import Callable, Generator
+from pathlib import Path
 from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
+from sqlalchemy.engine import make_url
+
+# Los tests commitean y borran datos: corren SIEMPRE contra una base propia, nunca
+# contra la de desarrollo. `DATABASE_URL` se ignora a propósito (puede apuntar a
+# `hg_dev` o a Neon); para usar otro servidor está `TEST_DATABASE_URL`.
+TEST_DATABASE_URL = os.environ.get(
+    "TEST_DATABASE_URL", "postgresql+psycopg://hg:hg@localhost:5432/hg_test"
+)
+if not (make_url(TEST_DATABASE_URL).database or "").endswith("_test"):
+    raise pytest.UsageError("TEST_DATABASE_URL tiene que apuntar a una base terminada en «_test».")
+os.environ["DATABASE_URL"] = TEST_DATABASE_URL
+
 from fastapi.testclient import TestClient
 from sqlalchemy import delete
 from sqlalchemy.engine import Connection
@@ -23,7 +40,32 @@ def client() -> TestClient:
 
 
 @pytest.fixture(scope="session", autouse=True)
-def _seed_assessment_catalog() -> None:
+def _test_database() -> None:
+    """Crea la base de tests si no existe y la lleva a la última migración."""
+    import psycopg
+    from psycopg import sql
+
+    url = make_url(TEST_DATABASE_URL)
+    name = url.database or ""
+    server = url.set(drivername="postgresql", database="postgres")
+    with psycopg.connect(
+        server.render_as_string(hide_password=False), autocommit=True
+    ) as conn:
+        if not conn.execute("SELECT 1 FROM pg_database WHERE datname = %s", (name,)).fetchone():
+            conn.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
+            conn.execute(
+                sql.SQL("ALTER DATABASE {} SET timezone = 'UTC'").format(sql.Identifier(name))
+            )
+    # En otro proceso: el env.py de Alembic reconfigura el logging y rompería `caplog`.
+    subprocess.run(
+        [sys.executable, "-m", "alembic", "upgrade", "head"],
+        cwd=Path(__file__).resolve().parents[1],
+        check=True,
+    )
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _seed_assessment_catalog(_test_database: None) -> None:
     """Asegura el catálogo de assessment (9 instrumentos + 57 items) en la DB.
 
     Global (sin RLS) e idempotente; necesario para los tests del motor de

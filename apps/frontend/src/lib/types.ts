@@ -321,8 +321,9 @@ export interface ManagerEngagementRow {
   full_name: string;
   org_id: string;
   org_name: string;
+  /** Reportes directos con licencia, de cualquier rol. */
   team_size: number;
-  /** Reportes con actividad en la ventana. */
+  /** Reportes con actividad en la ventana (mismo conjunto que `team_size`). */
   team_active: number;
   /** Reportes distintos cuyo avance consultó el manager en la ventana. */
   reviewed_members: number;

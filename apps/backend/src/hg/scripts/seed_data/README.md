@@ -41,6 +41,7 @@ al admin de la empresa.
 | Globex Ltd | `patricia.alvarez@globex.test` | `GlobexDemo#2026` | admin (gestiona toda Globex) |
 | Globex · Ventas | `ricardo.fonseca@globex.test` | `GlobexDemo#2026` | manager |
 | Globex · Soporte | `marcela.brenes@globex.test` | `GlobexDemo#2026` | manager |
+| Globex · Soporte | `silvia.montero@globex.test` | `GlobexDemo#2026` | manager (reporta a Marcela, sin equipo) |
 
 Todas las cuentas de una empresa comparten el password de esa empresa para
 simplificar la demo. Los colaboradores siguen el patrón `nombre.apellido@<dominio>`

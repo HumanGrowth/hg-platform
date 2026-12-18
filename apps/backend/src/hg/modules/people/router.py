@@ -880,22 +880,20 @@ def org_insights_endpoint(
     """Insights accionables para RRHH (v2). El colaborador autoriza a RRHH al
     ingresar, por eso no se filtra por consentimiento; nunca respuestas por ítem."""
     response.headers["Cache-Control"] = _WIDGET_CACHE
-    users, org_ids = _resolve_scope(db, current_user, org_id, company_id)
-    uids = [u.id for u in users]
-    aggs = activity_by_users(db, uids)
+    people, org_ids = _resolve_scope(db, current_user, org_id, company_id, roles=None)
+    users = [u for u in people if u.role in _COLLABORATORS]
+    managers = [u for u in people if u.role == UserRole.manager]
+    aggs = activity_by_users(db, [u.id for u in people])
     org_names = dict(
         db.execute(
             select(Organization.id, Organization.name).where(Organization.id.in_(org_ids))
         ).tuples().all()
     )
-    managers, _ = _resolve_scope(
-        db, current_user, org_id, company_id, roles=(UserRole.manager,)
-    )
     return OrgInsightsOut(
         assignments=org_insights.assignment_compliance(db, users, org_names),
         accounts=org_insights.account_progress(db, users, aggs, org_names),
         assessment=org_insights.assessment_overview(db, users),
-        managers=org_insights.manager_engagement(db, managers, users, aggs, org_names),
+        managers=org_insights.manager_engagement(db, managers, people, aggs, org_names),
     )
 
 

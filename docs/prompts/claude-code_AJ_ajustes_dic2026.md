@@ -198,18 +198,18 @@ Al terminar el último bloque: `docs/screenshots/AJ/RESUMEN.md` con el resumen d
 
 ### Bloque AJ-B · Seguimiento de managers: "equipo activo 0/#" (rama `feat/AJ-B-seguimiento-manager`)
 
-**AJ-B01 — Diagnóstico** `⬜`
-- [ ] Si existe `NEON_READONLY_URL`: con `psql` en modo de solo lectura (`SET default_transaction_read_only = on`), para los managers con `team_active = 0` y `team_size > 0`, listar sus reportes con rol, `last_login_at`, último `learning_unit_attempts.started_at/completed_at` y último `block_progress.submitted_at`. **No guardes nombres ni emails en el repo:** en el reporte, solo conteos y UUIDs truncados.
-- [ ] Si no existe: escribir esas consultas en `docs/screenshots/AJ-B/diagnostico.sql` para que Andy las corra, y diagnosticar reproduciendo en local con el seed.
-- [ ] Revisar las causas probables y marcar cuál se confirma: (a) los reportes con rol `manager`/`admin` quedan fuera de `collaborators` pero sí en `team_size`; (b) actividad real que no queda en `block_progress` (por ejemplo, ver un video sin que el bloque quede `completed`); (c) sin actividad real en 21 d (el dato es correcto; lo resuelve AJ-C); (d) `data_access_log` no se escribe al abrir `/team/[id]`.
+**AJ-B01 — Diagnóstico** `✅`
+- [x] Si existe `NEON_READONLY_URL`: con `psql` en modo de solo lectura (`SET default_transaction_read_only = on`), para los managers con `team_active = 0` y `team_size > 0`, listar sus reportes con rol, `last_login_at`, último `learning_unit_attempts.started_at/completed_at` y último `block_progress.submitted_at`. **No guardes nombres ni emails en el repo:** en el reporte, solo conteos y UUIDs truncados.
+- [x] Si no existe: escribir esas consultas en `docs/screenshots/AJ-B/diagnostico.sql` para que Andy las corra, y diagnosticar reproduciendo en local con el seed.
+- [x] Revisar las causas probables y marcar cuál se confirma: (a) los reportes con rol `manager`/`admin` quedan fuera de `collaborators` pero sí en `team_size`; (b) actividad real que no queda en `block_progress` (por ejemplo, ver un video sin que el bloque quede `completed`); (c) sin actividad real en 21 d (el dato es correcto; lo resuelve AJ-C); (d) `data_access_log` no se escribe al abrir `/team/[id]`.
 
-**AJ-B02 — Corrección** `⬜`
-- [ ] Corregir las causas (a), (b) y (d) que se confirmen. Para (a): `team_size` y `team_active` deben contar el mismo conjunto de personas (reportes directos con licencia, sin importar el rol). Default si hay duda: contar a todos los reportes directos.
-- [ ] Test de regresión por cada causa corregida.
-- [ ] Si la causa es solo (c), no cambiar código y documentarlo.
+**AJ-B02 — Corrección** `✅`
+- [x] Corregir las causas (a), (b) y (d) que se confirmen. Para (a): `team_size` y `team_active` deben contar el mismo conjunto de personas (reportes directos con licencia, sin importar el rol). Default si hay duda: contar a todos los reportes directos.
+- [x] Test de regresión por cada causa corregida.
+- [x] Si la causa es solo (c), no cambiar código y documentarlo.
 
-**AJ-B03 — Reporte del bloque y PR** `⬜`
-- [ ] §5 completo, con la tabla de causas (confirmada / descartada / no verificable). Screenshots de la tarjeta de seguimiento antes y después con datos de seed.
+**AJ-B03 — Reporte del bloque y PR** `✅`
+- [x] §5 completo, con la tabla de causas (confirmada / descartada / no verificable). Screenshots de la tarjeta de seguimiento antes y después con datos de seed.
 
 ### Bloque AJ-C · Periodos, adopción y engagement (rama `feat/AJ-C-periodos-dashboards`)
 
@@ -354,8 +354,8 @@ Un commit por área, en este orden: shell y nav → Inicio → Mi Ruta → Módu
 
 | Bloque | Estado | Rama | PR | Notas |
 |---|---|---|---|---|
-| AJ-A | ✅ | `feat/AJ-A-visual` | #184 | A00–A05; ver reporte |
-| AJ-B | ⬜ | `feat/AJ-B-seguimiento-manager` | — | |
+| AJ-A | ✅ | `feat/AJ-A-visual` | #184 | A00–A05; mergeado a `main` el 14-dic-2026 |
+| AJ-B | ✅ | `feat/AJ-B-seguimiento-manager` | #186 | Sale de `main` y apunta a `main` (A ya mergeado). Falta correr `diagnostico.sql` en producción |
 | AJ-C | ⬜ | `feat/AJ-C-periodos-dashboards` | — | |
 | AJ-D | ⬜ | `feat/AJ-D-material-de-apoyo` | — | |
 | AJ-E | ⬜ | `feat/AJ-E-historico-feedback` | — | |
@@ -373,7 +373,7 @@ Un commit por área, en este orden: shell y nav → Inicio → Mi Ruta → Módu
 - El catálogo local de units es chico (3 units publicadas de CP tras `seed_learning_units`), así que Mi Ruta casi no muestra hitos con datos de seed.
 
 **Hallazgos de entorno (no son del producto):**
-- Bug previo en tests: `tests/test_behavior_matrix_endpoints.py::test_matrix_includes_curated_coaching_tips_capped_and_active_only` usa su propia sesión con `commit` y en el `finally` **borra todos los tips de CP** de la base compartida `hg_dev`. Después de correr pytest, `pillar_coaching_tips` queda vacío en local. No se corrigió (fuera de alcance); para las capturas se restauraron en local los tips de la migración PF-03. Ver reporte de AJ-A.
+- Bug previo en tests: `tests/test_behavior_matrix_endpoints.py::test_matrix_includes_curated_coaching_tips_capped_and_active_only` usa su propia sesión con `commit` y en el `finally` **borra todos los tips de CP** de la base compartida `hg_dev`. Después de correr pytest, `pillar_coaching_tips` queda vacío en local. **Corregido en AJ-B:** pytest corre siempre contra `hg_test` y el test repone el catálogo.
 - Docker Desktop tenía las imágenes `hg-backend`/`hg-frontend` de producción (código viejo): las capturas usan backend (`uvicorn`) y frontend (`next start`) del host.
 
 ### Decisiones tomadas por defecto en el run
@@ -381,4 +381,5 @@ Un commit por área, en este orden: shell y nav → Inicio → Mi Ruta → Módu
 - AJ-A · Soporte sale también de la paleta ⌘K (comparte lista con el dock). Revertir: agregarlo como comando en `GlassCommandPalette.tsx`.
 - AJ-A · `MoreDrawer` (código muerto) también pierde Soporte, por consistencia.
 - AJ-A · Botón de hitos: «Ver todos los hitos (N)» / «Ver solo los próximos 5» (`MilestonesToggle` en `PathRoute.tsx`).
+- AJ-B · «Con licencia» = `is_active`; las cuentas desactivadas no cuentan en el equipo. Revertir: quitar `p.is_active` en `manager_engagement`.
 - AJ-A · Sin nombre de pila, «Para apoyar a esta persona» (`CoachingTips` en `BehaviorMatrixCard.tsx`).

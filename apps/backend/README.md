@@ -81,4 +81,4 @@ Seed de contenido placeholder: `uv run python -m hg.scripts.seed_learning_units`
 - Todas las queries filtran por `org_id` (multi-tenancy).
 - Tablas con datos de usuario llevan `org_id` y RLS habilitado.
 - Eventos en `activity_events` son **append-only**.
-- Tests con `pytest-asyncio` y base de datos efímera por test.
+- Tests contra `hg_test` (se crea y migra sola), nunca contra la base de desarrollo; otro servidor con `TEST_DATABASE_URL`.
