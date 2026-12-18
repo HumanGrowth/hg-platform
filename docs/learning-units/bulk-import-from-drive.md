@@ -197,3 +197,20 @@ python -m hg.scripts.wave3_export_inputs            # escribe en Docs/wave3, jun
 
 Los códigos sin guion, sin MP4 o que no respetan la convención salen al final, en la consola. Si faltan todos los guiones,
 la carpeta no está compartida con la service account.
+
+## Progreso actual de Carrera L1 a L3 (Wave 3)
+
+`hg.scripts.wave3_progress_report` resume, por unit de Carrera L1 a L3, cuántas personas la empezaron y la completaron,
+en cuántas empresas, la última actividad y si está en rutas custom o asignada. Solo escribe agregados: ningún nombre,
+correo, id ni empresa. Está pensado para producción y corre en una transacción `READ ONLY`. La conexión se pasa explícita
+(`--database-url` o `NEON_READONLY_URL`) y debe ser de solo lectura y ver a través de RLS; si no, los intentos salen en 0
+y lo avisa.
+
+El código de Wave 3 se arma con el pilar equivalente (`AI` → `FNDAI`; `FNDESP` y `FNDETH` no tienen units anteriores) y
+se cruza con el `inventario.csv` del script anterior.
+
+```bash
+cd apps/backend
+NEON_READONLY_URL=postgresql+psycopg://… python -m hg.scripts.wave3_progress_report
+# → Docs/wave3/progreso_actual.csv y Docs/wave3/progreso_sin_codigo_wave3.csv
+```
