@@ -1,8 +1,8 @@
 # ADR-0019 · Registros de pantalla y dinámicas de units
 
-- **Estado:** aceptado (Andrés, 2026-12-03). Modelo de la Fase 3: opción A, tabla genérica
+- **Estado:** aceptado (2026-12-03). Modelo de la Fase 3: opción A, tabla genérica
 - **Fecha:** 2026-12-02
-- **Autores:** Andrés (decisiones), Claude (redacción)
+- **Autores:** equipo de producto
 
 ## Contexto
 
@@ -105,7 +105,7 @@ que los fusione según `insert_after_position`.
 - **Trabajo de seguimiento:** encender el flag y retirar `TextBlockView`; configurar `CONTENT_FEEDBACK_SECRET` en
   producción antes de publicar.
 
-## Decisiones abiertas para Andrés
+## Decisiones abiertas
 
 1. ~~Modelo de datos de la Fase 3~~: opción A, aprobada con el ADR (2026-12-03).
 2. Si las dinámicas cuentan para el requisito de publicación «al menos un quiz o reflexión obligatorios».

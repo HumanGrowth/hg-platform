@@ -65,7 +65,7 @@ export function growthArchetype(radar: Record<string, number>): GrowthArchetype 
 
 // ─────────────────────────── Micro-reto semanal ───────────────────────────
 
-/** Catálogo base de retos por dimensión (careerPath P1..P6). Ampliable por Andy. */
+/** Catálogo base de retos por dimensión (careerPath P1..P6). Ampliable. */
 const WEEKLY_CHALLENGES: Record<string, string[]> = {
   P1: [
     "Pedí feedback concreto a alguien sobre una tarea reciente.",

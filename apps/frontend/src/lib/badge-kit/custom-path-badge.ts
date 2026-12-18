@@ -1,5 +1,5 @@
 /**
- * Multi-pillar badge for custom paths (Andy's call, see task brief): the kit
+ * Multi-pillar badge for custom paths: the kit
  * draws exactly one picto/accent per badge, but a custom path can span several
  * pillars. We reuse the kit's hexagonal frosted frame — including its banner
  * text, two-dot motif and lower-hemisphere caption — and only replace the
@@ -9,7 +9,7 @@
  * the medallion+rank-pips markup it always emits in non-compact mode and
  * inject our own row in the same slot.
  *
- * `title` = route name, `micro` = company name (Andy's decision). The kit
+ * `title` = route name, `micro` = company name. The kit
  * only renders `micro` when non-compact AND no `divName`/`code` are set, which
  * is exactly the combination we use here, so the company name comes through
  * the kit's own caption logic unmodified.

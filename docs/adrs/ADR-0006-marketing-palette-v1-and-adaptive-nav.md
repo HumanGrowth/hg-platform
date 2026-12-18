@@ -7,11 +7,11 @@
   (DS beta) en lo cromático/tipográfico.
 
 > Nota de numeración: los ADR previos llegan hasta 0003. Se conserva el número
-> ADR-0006 indicado en el prompt de FE-v2; 0004/0005 quedan reservados.
+> ADR-0006 asignado a FE-v2; 0004/0005 quedan reservados.
 
 ## Contexto
 
-Andrés firmó (Jun 15) la **paleta marketing v1** y la jerarquía tipográfica.
+El 15 de junio se aprobaron la **paleta marketing v1** y la jerarquía tipográfica.
 A la vez, las decisiones UX/UI v1 piden un sitio de marketing público y una
 navegación de app de **4 destinos** (Inicio · Mi Ruta · Mi Radar · Perfil) con
 sidebar colapsable en desktop y bottom nav en mobile, más un **Radar** como

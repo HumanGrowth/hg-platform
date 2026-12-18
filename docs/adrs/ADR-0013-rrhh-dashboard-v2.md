@@ -2,7 +2,7 @@
 
 - **Estado:** aceptado (implementado en local; pendiente de pasar a producción)
 - **Fecha:** 2026-10-27
-- **Autores:** @andy
+- **Autores:** equipo de producto
 
 ## Contexto
 

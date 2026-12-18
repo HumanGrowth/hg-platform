@@ -83,7 +83,7 @@ def _authorize_manage_target(db: Session, current_user: User, user_id: UUID) -> 
     orgs de la misma Empresa requeriría el patrón cross-tenant de
     ``company/router.py`` (``get_db_as_superadmin`` + scoping explícito por
     ``company_id``), que esta v1 no implementa. Ver decisión abierta #4 del
-    plan — confirmar con Andy si RRHH debe poder LEER (nunca calificar) la
+    plan — pendiente: definir si RRHH debe poder LEER (nunca calificar) la
     matriz cross-org antes de cablear ese segundo patrón de sesión."""
     if current_user.role not in _EVALUATE_ROLES:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="insufficient role")

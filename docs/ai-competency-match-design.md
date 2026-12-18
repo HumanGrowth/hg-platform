@@ -125,8 +125,8 @@ Si se quiere validar la idea con datos reales antes de construir el flujo comple
 1. Lee un manual de ejemplo (CSV local, no sube nada a la DB).
 2. Corre el Paso 0 (regla) + Paso 1 (LLM-judge, `claude-opus-5`, structured output) contra el catálogo HG real
    (units publicadas, vía una query de solo-lectura).
-3. Escribe un CSV de revisión (`competency_item, pilar_propuesto, confidence, rationale, method`) para que Andy/
-   Jorge lo miren offline.
+3. Escribe un CSV de revisión (`competency_item, pilar_propuesto, confidence, rationale, method`) para
+   revisarlo offline.
 
 Este PoC no requiere el modelo `CompetencyFramework`/`CurriculumCompetencyMatch` ni ningún endpoint — es un script
 de una sola corrida. Si el PoC valida la idea, recién ahí se construye el modelo de datos + endpoints + UI de

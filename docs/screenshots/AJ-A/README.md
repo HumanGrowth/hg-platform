@@ -1,6 +1,6 @@
 # AJ-A — Ajustes visuales
 
-## Qué cambió (para Andy, en lenguaje de producto)
+## Qué cambió (en lenguaje de producto)
 
 - **Soporte ya no está en la barra de navegación.** Se llega desde el menú de perfil (el círculo con tus iniciales, arriba a la derecha), en computadora y en celular. La barra queda con Inicio, Mi Ruta, Módulos, Plan de Acción, Eventos y el grupo de perfil.
 - **Los tips para el manager se ven sin hacer clic.** En el detalle de cada persona del equipo aparece «Para apoyar a {nombre}», con el pilar en curso y hasta 4 tips en tarjetas cortas. Antes estaban en un desplegable cerrado.

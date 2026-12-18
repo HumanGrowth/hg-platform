@@ -2,7 +2,7 @@
 
 - **Estado:** propuesto
 - **Fecha:** 2026-11-16
-- **Autores:** Andrés (decisiones), Claude Code (redacción)
+- **Autores:** equipo de producto
 
 ## Contexto
 
@@ -30,7 +30,7 @@ Hechos verificados en el código (rama `main`, 2026-11-16):
 1. **El estado de acceso de una empresa vive en `companies.status`** (varchar + CHECK, no enum de Postgres):
    `trial → active → grace → suspended → terminated`.
 2. **Gracia = solo lectura de progreso.** Duración `grace_days` (default 30, configurable por empresa; el default
-   está pendiente de confirmar por Andy). Termina en `grace_ends_at`.
+   está pendiente de confirmar). Termina en `grace_ends_at`.
 3. **`suspended` / `terminated`:** solo `superadmin` entra; el resto recibe 403. Los datos quedan intactos.
    `terminated` marca el inicio del reloj de retención (ADR-0017, pendiente).
 4. **Suspender una empresa no toca a sus usuarios.** Nunca más se corta una empresa desactivando usuarios en masa.
@@ -81,4 +81,4 @@ a retomar antes de un cliente con requisitos contractuales de confidencialidad d
 ## Nota de numeración
 
 El Project de Claude tiene otro `ADR-0013-assessment-conversacional-y-memoria-hugie` que choca con
-`ADR-0013-rrhh-dashboard-v2` del repo. No se renumera aquí; queda para que Andy decida.
+`ADR-0013-rrhh-dashboard-v2` del repo. No se renumera aquí; pendiente: definir la numeración.

@@ -62,7 +62,7 @@ cd apps/frontend && pnpm lint && pnpm typecheck && pnpm test && pnpm build
 
 Si un test ya fallaba antes del cambio, decirlo explícitamente; no "arreglarlo" en silencio.
 
-## 4. Invariantes — no se rompen sin aprobación explícita de Andy
+## 4. Invariantes — no se rompen sin aprobación explícita del responsable de producto
 
 1. **Multi-tenancy por RLS.** Toda tabla con datos de usuario lleva `org_id` + `ENABLE` y `FORCE ROW
    LEVEL SECURITY` + política `tenant_isolation`. Requests autenticados corren como `hg_app` con
@@ -101,8 +101,23 @@ Si un test ya fallaba antes del cambio, decirlo explícitamente; no "arreglarlo"
   requiere ADR en `docs/adrs/` (plantilla `docs/ADR-template.md`). Hoy existen 0001–0003, 0006–0016, 0018 y 0019 (0016 = ciclo de vida de empresa; 0017 reservado para retención y anonimización; 0018 = notificaciones; 0019 = registros y dinámicas de units).
 - **Docs:** si un cambio altera lo que describe `docs/ARCHITECTURE.md` o este archivo, actualizarlos
   en el mismo PR.
-- **Prompts largos de Claude Code** viven en `docs/prompts/` con el resume protocol; al cerrar se
-  mueven a `_archive/`.
+- **Prompts largos de Claude Code** viven en `docs/prompts/` con el resume protocol, fuera de git
+  (`.gitignore`); al cerrar se mueven a `_archive/`.
+- **PRs, commits y comentarios en GitHub:** el repo es visible para
+  terceros. Cada PR y cada commit describen solo el cambio: qué se
+  modificó, el motivo técnico, cómo probarlo y qué queda pendiente.
+  - No nombrar personas del equipo ni decir quién pidió, aprobó o hizo
+    cada cosa.
+  - No mencionar conversaciones, chats, prompts ni acuerdos internos
+    («según lo hablado», «como se decidió con…»). Si el cambio depende
+    de una decisión, se cita el ADR (`ADR-0019`), no quién la tomó.
+  - Sin trailers de autoría (`Co-Authored-By`) ni firmas de
+    herramientas.
+  - Sin nombres de empresas cliente, datos de personas, correos ni
+    enlaces internos (Drive, Notion, claude.ai).
+  - Lo que sigue abierto se escribe neutral: «Pendiente: definir si…».
+  - Los personajes de marca del contenido (Seba, Andrés, Tu Empresa)
+    no cuentan como personas del equipo.
 - **Pensar antes de agregar:** no introducir librerías, servicios o abstracciones sin una razón
   explícita. La opción simple que escala es la preferida.
 

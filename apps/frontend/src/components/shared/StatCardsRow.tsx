@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 /**
  * Las 4 tarjetas de datos del colaborador — mismo set y mismo orden en Inicio
  * y Mi Perfil (antes cada pantalla mostraba una mezcla distinta de 3). Orden
- * fijado por Andy: módulos completados, badges alcanzados, actividad del mes,
+ * fijo: módulos completados, badges alcanzados, actividad del mes,
  * días activo. La actividad se mide en BLOQUES completados (no hay minutos
  * reales de uso: ADR-0011), así que la tarjeta lo dice.
  */
