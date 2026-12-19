@@ -33,6 +33,8 @@ export function registerFor(
   if ("config" in block) return "vidrio"; // dinámicas: se tocan
   if (presentation?.template === "quote") return "pausa";
   if (presentation?.template === "stat") return "dato";
+  // Recap: palabras para recordar (dato); en oscuro es la versión pausa.
+  if (presentation?.template === "recap") return presentation.tone === "charcoal" ? "pausa" : "dato";
   return presentation?.tone === "charcoal" ? "pausa" : "aire";
 }
 

@@ -592,7 +592,10 @@ export type TemplateKind =
   | "interactive"
   | "video"
   | "announce"
-  | "data";
+  | "data"
+  | "contrast"
+  | "recap"
+  | "model";
 export type PresentationFormat = "story" | "feed" | "wide" | "portrait" | "li-infographic";
 export type PresentationTone = "cream" | "green" | "charcoal" | "dimension";
 export type PresentationAccent = "auto" | "green" | "amber" | "orange";
@@ -607,6 +610,17 @@ export interface BlockPresentation {
   emphasis_level?: EmphasisLevel | null;
   pull_quote?: { text: string; attribution?: string | null } | null;
   cta?: { label: string; href?: string | null } | null;
+  // W3-06 · contrast (≤ 30 / ≤ 160), recap (2–4 de ≤ 24, `emphasis` = índice) y
+  // model (≤ 40, ≤ 400, 0–4 marcas). Sin los campos que pide, la plantilla cae a Editorial.
+  left_label?: string | null;
+  left?: string | null;
+  right_label?: string | null;
+  right?: string | null;
+  items?: string[] | null;
+  emphasis?: number | null;
+  speaker?: string | null;
+  text?: string | null;
+  marks?: string[] | null;
 }
 
 export interface VideoBlock extends BlockBase {

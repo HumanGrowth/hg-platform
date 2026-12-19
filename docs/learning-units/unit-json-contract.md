@@ -40,6 +40,26 @@ La clave del tipo es `type` (no `block_type`); `required` es `true` si no viene.
 Los bloques de texto aceptan **tags de presentación planos**: `template`, `tone`, `format`, `accent`, `motif`,
 `emphasis_level`, `pull_quote` y `cta`. Un valor inválido se ignora con aviso.
 
+`template` admite `editorial`, `stat`, `quote`, `tip`, `steps`, `contrast`, `recap` y `model`. Las tres últimas
+llevan sus campos también planos en el bloque. Si falta un campo que la plantilla necesita, el bloque se ve como
+`editorial` con su `body`, que siempre es obligatorio. Cada campo se valida por separado: uno fuera de límite se
+ignora con aviso y no tira la unidad.
+
+| `template` | Campos | Cómo se ve |
+|---|---|---|
+| `contrast` | `left` y `right` (obligatorios, hasta 160), `left_label` y `right_label` (hasta 30) | Titular `>>` del `body`, los dos lados enfrentados con un «≠» y el resto del `body` como conclusión. Registro aire |
+| `recap` | `items` (obligatorio, 2 a 4 de hasta 24), `emphasis` (índice en `items`, 0 a 3) | Las palabras numeradas en grande, la de `emphasis` en acento, y el `body` debajo. Registro dato; con `tone: "charcoal"`, versión oscura (pausa) con acento ámbar |
+| `model` | `text` (obligatorio, hasta 400), `speaker` (hasta 40), `marks` (0 a 4 de hasta 30) | Titular `>>`, quién habla, `text` en oraciones numeradas con `marks[i]` debajo de la oración i, y el resto del `body`. Registro aire |
+
+En `model`, `text` se parte por línea si trae saltos; si no, por fin de oración. Las marcas que sobran no se
+muestran, y un `emphasis` fuera de `items` no resalta ninguna palabra.
+
+```json
+{ "type": "text_context", "template": "recap", "tone": "charcoal", "eyebrow": "Para recordar",
+  "items": ["Leer", "Anclar", "Proponer"], "emphasis": 2,
+  "body": "El cambio se elige mejor cuando se ve venir." }
+```
+
 Las cifras y fuentes salen siempre del JSON. La plataforma no inventa datos: sin dato, no hay cifra.
 
 ## Qué se ignora

@@ -49,7 +49,8 @@ class ChecklistItem(BaseModel):
 # tags SIN columna propia (eyebrow/hero_stat/checklist_items/keywords ya la tienen).
 
 PresentationTemplate = Literal[
-    "editorial", "stat", "quote", "tip", "steps", "interactive", "video", "announce", "data"
+    "editorial", "stat", "quote", "tip", "steps", "interactive", "video", "announce", "data",
+    "contrast", "recap", "model",
 ]
 PresentationFormat = Literal["story", "feed", "wide", "portrait", "li-infographic"]
 PresentationTone = Literal["cream", "green", "charcoal", "dimension"]
@@ -72,6 +73,17 @@ class PresentationCta(BaseModel):
     href: str | None = Field(default=None, max_length=500)
 
 
+ShortLabel = Annotated[str, Field(min_length=1, max_length=30)]
+ContrastSide = Annotated[str, Field(min_length=1, max_length=160)]
+RecapItems = Annotated[list[Annotated[str, Field(min_length=1, max_length=24)]], Field(min_length=2, max_length=4)]
+ModelMarks = Annotated[list[ShortLabel], Field(max_length=4)]
+# Los límites van en el tipo (no en `Field` del campo): `sanitize_presentation` valida
+# cada tag con un `TypeAdapter` de la anotación y no vería los del campo.
+RecapEmphasis = Annotated[int, Field(ge=0, le=3)]  # índice en `items`
+ModelSpeaker = Annotated[str, Field(min_length=1, max_length=40)]
+ModelText = Annotated[str, Field(min_length=1, max_length=400)]
+
+
 class BlockPresentation(BaseModel):
     """Tags de presentación opcionales de un text_block. Todo nullable: sin tags →
     el frontend auto-detecta la plantilla (look actual)."""
@@ -84,6 +96,17 @@ class BlockPresentation(BaseModel):
     emphasis_level: PresentationEmphasis | None = None
     pull_quote: PullQuote | None = None
     cta: PresentationCta | None = None
+    # W3-06 · campos de las plantillas contrast, recap y model. Cada uno se valida
+    # por separado: si falta uno que la plantilla necesita, el frontend cae a Editorial.
+    left_label: ShortLabel | None = None
+    left: ContrastSide | None = None
+    right_label: ShortLabel | None = None
+    right: ContrastSide | None = None
+    items: RecapItems | None = None
+    emphasis: RecapEmphasis | None = None
+    speaker: ModelSpeaker | None = None
+    text: ModelText | None = None
+    marks: ModelMarks | None = None
 
 
 # ─────────────────────────── Bloques · read ───────────────────────────

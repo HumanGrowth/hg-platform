@@ -103,6 +103,9 @@ const DEFAULT_MOTIF: Record<TextTemplate, PresentationMotif> = {
   quote: "quote",
   tip: "none",
   steps: "none", // `pencil` es opt-in: el aro con el mismo hue del badge se lee como mancha
+  contrast: "none",
+  recap: "none",
+  model: "none",
 };
 
 /**

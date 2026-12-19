@@ -21,7 +21,7 @@ import { DYNAMICS } from "./dynamics";
  * Monta el `UnitStoriesPlayer` REAL (9:16) con fixtures: una unit "vieja" sin
  * tags (se ve como siempre) y una "taggeada" (stat verde, quote, steps, tip).
  *
- *   /_showcase/lu-templates?unit=old|tagged|long|dynamics&block=0..N&player=stories|btb|auto|shell|opening|completion
+ *   /_showcase/lu-templates?unit=old|tagged|long|dynamics|wave3&block=0..N&player=stories|btb|auto|shell|opening|completion
  *
  * `player=auto` replica el switch de `ModuloDetailView` (breakpoint 769px) y, en
  * desktop, la cadena de alturas del shell glass (`SpatialCanvas`: main con
@@ -160,7 +160,56 @@ const VIDEO: Block[] = [
   ...TAGGED,
 ];
 
-const UNITS: Record<string, Block[]> = { old: OLD, tagged: TAGGED, long: LONG, video: VIDEO, dynamics: DYNAMICS };
+// ── Plantillas de Wave 3 (W3-06): contrast, recap (claro y oscuro), model y sus caídas a Editorial ──
+const WAVE3: Block[] = [
+  text("w1", "text_context", {
+    eyebrow: "La situación",
+    body: ">> Dijo una cosa. Escuchó ==otra==.\n\nLa primera frase ayuda a mejorar. La segunda, no.",
+    presentation: {
+      template: "contrast",
+      tone: "cream",
+      left_label: "Lo que dijo",
+      left: "Las conclusiones de la sección tres no están soportadas.",
+      right_label: "Lo que escuchó",
+      right: "Mi trabajo no es suficientemente bueno.",
+    },
+  }),
+  text("w2", "text_solution", {
+    eyebrow: "Para recordar",
+    body: "Diez minutos antes de tu hora, escribí qué avanzó hoy y qué sigue mañana.",
+    presentation: { template: "recap", tone: "cream", items: ["Hora", "Línea", "Silencio"], emphasis: 1 },
+  }),
+  text("w3", "text_solution", {
+    eyebrow: "Para recordar",
+    body: "El cambio se elige mejor cuando se ve venir.",
+    presentation: { template: "recap", tone: "charcoal", items: ["Leer", "Anclar", "Proponer"], emphasis: 2 },
+  }),
+  text("w4", "text_context", {
+    eyebrow: "Así suena",
+    body: ">> Tres oraciones, ==45== segundos\n\nAndrés: «Bien, antes de las seis.»",
+    presentation: {
+      template: "model",
+      tone: "cream",
+      speaker: "Seba, a Andrés",
+      text: "«El tipo de cambio del informe es el del mes pasado.» «Era mi responsabilidad verificarlo.» «Te paso el informe corregido en veinte minutos.»",
+      marks: ["Nombrar el problema", "Hacerse cargo", "Proponer con hora"],
+    },
+  }),
+  text("w5", "text_context", {
+    eyebrow: "Sin campos",
+    body: ">> Contrast sin sus dos lados.\n\nCae a Editorial con el cuerpo.",
+    presentation: { template: "contrast", tone: "cream", left: "Solo un lado" },
+  }),
+];
+
+const UNITS: Record<string, Block[]> = {
+  old: OLD,
+  tagged: TAGGED,
+  long: LONG,
+  video: VIDEO,
+  dynamics: DYNAMICS,
+  wave3: WAVE3,
+};
 
 function makeUnit(blocks: Block[], dimension_code: string): LearningUnitDetail {
   return {

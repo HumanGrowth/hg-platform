@@ -206,3 +206,41 @@ def test_ingest_is_idempotent_by_slug(db: Session) -> None:
     unit = upsert_unit_from_dict(db, sanitize_unit_json(_unit_dict(slug, template="steps")))
     assert db.scalars(select(LearningUnit).where(LearningUnit.slug == slug)).all() == [unit]
     assert _text_blocks(db, unit.id)[1].presentation == {"template": "steps"}
+
+
+# ─────────────── W3-06 · plantillas contrast, recap y model ───────────────
+
+
+def test_sanitize_presentation_keeps_contrast_recap_and_model_fields() -> None:
+    contrast = {"template": "contrast", "left_label": "Lo que dijo", "left": "Las conclusiones no están soportadas.",
+                "right_label": "Lo que escuchó", "right": "Mi trabajo no sirve."}
+    recap = {"template": "recap", "tone": "charcoal", "items": ["Leer", "Anclar", "Proponer"], "emphasis": 2}
+    model = {"template": "model", "speaker": "Seba, a Andrés", "text": "«Uno.» «Dos.» «Tres.»",
+             "marks": ["Nombrar", "Hacerse cargo", "Proponer con hora"]}
+    for tags in (contrast, recap, model):
+        assert sanitize_presentation({"type": "text_context", "body": "x", **tags}) == tags
+
+
+def test_sanitize_presentation_drops_out_of_range_template_fields(caplog) -> None:
+    with caplog.at_level(logging.WARNING, logger="hg.learning_units.services"):
+        out = sanitize_presentation({
+            "template": "recap",
+            "items": ["Solo uno"],                  # mínimo 2
+            "emphasis": 7,                          # índice de 0 a 3
+            "left": "x" * 161,                      # máximo 160
+            "marks": ["a", "b", "c", "d", "e"],     # máximo 4
+            "speaker": "Seba",
+        })
+    assert out == {"template": "recap", "speaker": "Seba"}
+    messages = " ".join(r.getMessage() for r in caplog.records)
+    assert all(tag in messages for tag in ("items", "emphasis", "left", "marks"))
+
+
+def test_ingest_persists_template_fields(db: Session) -> None:
+    ud = sanitize_unit_json(_unit_dict(
+        "pres-ingest-w306", template="model", speaker="Seba, a Andrés", text="«Uno.» «Dos.»", marks=["Nombrar"],
+    ))
+    unit = upsert_unit_from_dict(db, ud)
+    assert _text_blocks(db, unit.id)[1].presentation == {
+        "template": "model", "speaker": "Seba, a Andrés", "text": "«Uno.» «Dos.»", "marks": ["Nombrar"],
+    }

@@ -9,9 +9,12 @@ import { useShouldAnimate } from "@/lib/motion/useShouldAnimate";
 import { stripCitationMarkers } from "@/lib/parsers/stripCitationMarkers";
 import type { NarrativeTone, TextBlock } from "@/lib/types";
 
+import { ContrastTemplate } from "./ContrastTemplate";
 import { EditorialTemplate } from "./EditorialTemplate";
+import { ModelTemplate } from "./ModelTemplate";
 import type { TemplateProps } from "./parts";
 import { QuoteTemplate } from "./QuoteTemplate";
+import { RecapTemplate } from "./RecapTemplate";
 import { StatTemplate } from "./StatTemplate";
 import { StepsTemplate } from "./StepsTemplate";
 import { resolvePresentation } from "./style";
@@ -24,6 +27,9 @@ const TEMPLATES: Record<TextTemplate, React.ComponentType<TemplateProps>> = {
   quote: QuoteTemplate,
   tip: TipTemplate,
   steps: StepsTemplate,
+  contrast: ContrastTemplate,
+  recap: RecapTemplate,
+  model: ModelTemplate,
 };
 
 /**

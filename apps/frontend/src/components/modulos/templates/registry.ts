@@ -21,7 +21,7 @@ import { extractInlineStat } from "@/lib/markdown/markers";
 import type { Block, BlockPresentation, TemplateKind, TextBlock } from "@/lib/types";
 
 /** Plantillas de texto que esta sesión implementa. */
-export const TEXT_TEMPLATES = ["editorial", "stat", "quote", "tip", "steps"] as const;
+export const TEXT_TEMPLATES = ["editorial", "stat", "quote", "tip", "steps", "contrast", "recap", "model"] as const;
 export type TextTemplate = (typeof TEXT_TEMPLATES)[number];
 
 const isTextTemplate = (t: string | null | undefined): t is TextTemplate =>
@@ -39,6 +39,15 @@ const PRESENTATION_KEYS: (keyof BlockPresentation)[] = [
   "emphasis_level",
   "pull_quote",
   "cta",
+  "left_label",
+  "left",
+  "right_label",
+  "right",
+  "items",
+  "emphasis",
+  "speaker",
+  "text",
+  "marks",
 ];
 
 /** ¿El bloque trae algún tag de presentación? (`null`, `{}` o sólo nulls → no). */
@@ -121,9 +130,29 @@ export function templateFor(block: Block): TemplateKind {
 /**
  * Plantilla de texto efectivamente renderizable. Un `template` explícito que esta
  * sesión no implementa (announce/data/interactive/video sobre un bloque de texto)
- * cae al auto-detect en vez de romper.
+ * cae al auto-detect en vez de romper; contrast/recap/model sin sus campos, a Editorial.
  */
 export function resolveTextTemplate(block: TextBlock): TextTemplate {
   const kind = templateFor(block);
-  return isTextTemplate(kind) ? kind : detectTextTemplate(block);
+  if (!isTextTemplate(kind)) return detectTextTemplate(block);
+  return hasTemplateFields(kind, block.presentation) ? kind : "editorial";
+}
+
+const filled = (s: string | null | undefined): boolean => !!s?.trim();
+
+/**
+ * ¿Trae los campos que la plantilla necesita? (W3-06). Contrast: los dos lados; recap:
+ * al menos 2 ítems; model: el texto. Sin ellos, Editorial con el `body`.
+ */
+export function hasTemplateFields(template: TextTemplate, p: BlockPresentation | null | undefined): boolean {
+  switch (template) {
+    case "contrast":
+      return filled(p?.left) && filled(p?.right);
+    case "recap":
+      return (p?.items?.filter(filled).length ?? 0) >= 2;
+    case "model":
+      return filled(p?.text);
+    default:
+      return true;
+  }
 }
