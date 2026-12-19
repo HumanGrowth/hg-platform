@@ -743,6 +743,7 @@ export const en = {
       no: "No",
       comment: "What was missing? (optional)",
       commentPlaceholder: "An example closer to my team…",
+      commentNoNames: "Don't include people's names.",
       anonymous: "Anonymous: saved only by unit to improve the content.",
       error: "Not saved.",
       retry: "Retry",

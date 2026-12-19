@@ -107,7 +107,11 @@ export function ContentFeedback({ unitId, lang }: { unitId: string; lang?: Lang 
               placeholder={c.commentPlaceholder}
               onChange={(e) => update({ comment: e.target.value })}
               onBlur={save}
+              aria-describedby="fb-comment-hint"
             />
+            <p id="fb-comment-hint" className="font-sans text-xs text-fg-muted">
+              {c.commentNoNames}
+            </p>
           </motion.div>
         )}
       </div>

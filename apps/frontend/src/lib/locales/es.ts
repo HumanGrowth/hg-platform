@@ -746,6 +746,7 @@ export const es = {
       no: "No",
       comment: "¿Qué le faltó? (opcional)",
       commentPlaceholder: "Un ejemplo más cercano a mi equipo…",
+      commentNoNames: "No incluyas nombres de personas.",
       anonymous: "Anónimo: se guarda solo por unidad para mejorar el contenido.",
       error: "No se guardó.",
       retry: "Reintentar",
