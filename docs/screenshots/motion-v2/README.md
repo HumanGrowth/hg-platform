@@ -1,6 +1,6 @@
 # motion-v2 — enriquecimiento de la capa de motion
 
-Sprint sobre PR #18 (`feat/motion-layer`, motion-v1). Feedback de Andrés: los
+Sprint sobre PR #18 (`feat/motion-layer`, motion-v1). Feedback recibido: los
 efectos v1 eran "poco notorios". Este sprint suma 6 features nuevas (más
 notorias pero igual de elegantes) sobre la base de v1, sin tocar la app
 autenticada ni instalar dependencias nuevas.

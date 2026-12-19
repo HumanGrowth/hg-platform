@@ -382,8 +382,8 @@ def list_modulos_by_dimension(
     Agrupación por `dimension_code` (la dimensión Drive CP/PR/RE/SA/PI/ES = los 6
     pilares de la app). El frontend pide por career path (P1..P6) y se traduce a
     su(s) dimensión(es) Drive vía `dimensions_for_career_paths`. Hoy solo CP tiene
-    contenido → P1 (Carrera) trae las units, P2-P6 quedan vacíos hasta que Jorge
-    suba esas dimensiones al Drive.
+    contenido → P1 (Carrera) trae las units, P2-P6 quedan vacíos hasta que esas
+    dimensiones tengan contenido en el Drive.
 
     Orden por la convención del Drive `Dimensión-Nivel-Pilar-Número`: dentro de la
     dimensión, `level_code` ASC → `pillar_code` ASC → `unit_number` ASC (no por

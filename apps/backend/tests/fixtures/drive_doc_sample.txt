@@ -1,6 +1,6 @@
 CP-L1-P2-002 — Propósito diario
 
-Documento de contenido · Jorge Araya · v2
+Documento de contenido · v2
 
 Este es el texto tal como lo exporta Google Docs a texto plano: la prosa de
 arriba y de abajo NO es parte del JSON, y el bloque JSON viene con los escapes
@@ -12,7 +12,7 @@ de markdown que Docs mete sobre los guiones bajos y corchetes (\_, \[, \]).
   "pillar_code": "P2",
   "competency_code": "C2",
   "level_code": "L1",
-  "mentor_name": "Jorge",
+  "mentor_name": "Mentor",
   "estimated_duration_seconds": 240,
   "blocks": [
     {

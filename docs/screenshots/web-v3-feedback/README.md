@@ -1,4 +1,4 @@
-# web-v3 · Jorge feedback addendum · screenshots
+# web-v3 · feedback addendum · screenshots
 
 Chrome headless contra `localhost:3000`.
 
@@ -19,6 +19,6 @@ Chrome headless contra `localhost:3000`.
   el fix es visible en las cards de /metodo y cubierto por pillars.test.ts.
 
 ## TODOs documentados en código
-1. Copy pilares /metodo → `src/lib/locales/es.ts` (TODO(Andrés) inline).
+1. Copy pilares /metodo → `src/lib/locales/es.ts` (TODO inline).
 2. Screenshots app → `public/marketing/screens/` + flag `HAS_SCREENS` en ProductStack.tsx.
 3. Contenido real de Perspectivas → post CMS (prompt `claude-code_perspectivas_cms.md`).

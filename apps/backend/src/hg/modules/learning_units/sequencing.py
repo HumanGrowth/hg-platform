@@ -11,8 +11,8 @@ numerado o estado ``V0..V5`` por su número) → número de unidad ↑.
 **Nivel del usuario según el score (piso Y tope).** La dimensión Carrera (CP) es
 la única con escala de nivel en el assessment (``L1..L6``, general = eslabón más
 débil de las 5 competencias); el contenido del Drive tiene niveles ``L1..L3``. La
-equivalencia (:data:`ASSESSMENT_TO_CONTENT_LEVEL`) es DE A PARES — validar con
-Jorge; es un único dict editable. Sin assessment el nivel es L1; las demás
+equivalencia (:data:`ASSESSMENT_TO_CONTENT_LEVEL`) es DE A PARES — pendiente de
+validar con contenido; es un único dict editable. Sin assessment el nivel es L1; las demás
 dimensiones no tienen escala de nivel en el assessment y también son L1. Si el
 nivel del score supera el contenido publicado, se usa el más alto que exista.
 
@@ -54,7 +54,7 @@ from hg.modules.learning_units.pillars import pillar_rank
 from hg.modules.paths.resolution import custom_path_unit_order, resolve_custom_path
 
 # Nivel del assessment de Carrera (L1..L6) → nivel de contenido (L1..L3).
-# De a pares. Editar acá si Jorge define otra equivalencia.
+# De a pares. Editar acá si contenido define otra equivalencia.
 ASSESSMENT_TO_CONTENT_LEVEL: dict[int, int] = {1: 1, 2: 1, 3: 2, 4: 2, 5: 3, 6: 3}
 
 # Dimensión de contenido cuyo assessment trae escala de nivel, y su código de assessment.

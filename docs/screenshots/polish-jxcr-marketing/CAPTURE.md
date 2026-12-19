@@ -11,7 +11,7 @@ Solo páginas de marketing (sin auth).
 | `04-contacto-with-socials.png` | `/contacto` — bloque "Otras formas de contacto" (email + LinkedIn) |
 | `05-ciencia-page.png` | `/ciencia` — page nueva: 6 instrumentos + postura "por qué no usamos AI generativo" |
 
-Decisiones de Andrés aplicadas: rutas aspiracionales tal cual, mentores/badges como
+Decisiones aplicadas: rutas aspiracionales tal cual, mentores/badges como
 placeholders honestos ("En roadmap Q4 2026"), LogoCloud con blur, pricing 1 tarjeta,
 contacto con socials, login "Bienvenido/a", tab "La Ciencia", footer+nav único,
 quote de Jorge Araya.

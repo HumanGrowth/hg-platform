@@ -2,7 +2,7 @@
 
 > Campos y reglas del contenido: [contrato de `unit.json`](unit-json-contract.md).
 
-Jorge Araya publica units en un folder de Google Drive. Cada sub-folder
+El equipo de contenido publica units en un folder de Google Drive. Cada sub-folder
 (`CP-L1-P{n}-{seq}`) trae 1-2 videos MP4 y un Google Doc con el **JSON de la
 unit embebido** (mismo formato que `HG-P1-L1-001.json`). El script
 `hg.scripts.sync_units_from_drive` recorre esos sub-folders, sube los MP4 a R2,
@@ -147,14 +147,14 @@ corre las posiciones.
 ### `duration_seconds` de los videos
 
 Es un placeholder fijo (`60s`) — leer la duración real de un MP4 necesitaría
-`ffprobe`/`moviepy` (deps que no están en el runtime). Andrés puede ajustarlo
+`ffprobe`/`moviepy` (deps que no están en el runtime). Se puede ajustar
 post-import, o se completa cuando se agregue lectura de metadata.
 
 ---
 
 ## Agregar más units en el futuro
 
-Jorge sube el nuevo sub-folder al mismo folder raíz → corré el script de nuevo.
+Se sube el nuevo sub-folder al mismo folder raíz → corré el script de nuevo.
 Es idempotente por slug: las units ya importadas se recrean desde el JSON
 actual (sin duplicar), y las nuevas se agregan. Para importar sólo la nueva:
 `--only CP-L1-P2-007`.

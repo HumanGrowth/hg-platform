@@ -92,16 +92,16 @@ Todo es reversible mientras no se anonimice (y la anonimización no existe todav
 Como los usuarios nunca se tocaron, **volver a `active` restaura el acceso de todos al instante**: los tokens ya emitidos
 vuelven a ser válidos y no hay que reactivar a nadie.
 
-## Caso especial: una empresa cerrada "a mano" (p. ej. CESA)
+## Caso especial: una empresa cerrada "a mano"
 
 Si la empresa se cerró antes de existir este modelo, desactivando usuarios uno por uno:
 1. **No hay forma de saber** cuáles desactivó el cierre y cuáles ya estaban inactivos desde antes.
 2. Corré el script en **dry-run** (no escribe nada) para ver el estado y la lista de inactivos:
    ```bash
    cd apps/backend
-   DATABASE_URL=<url de producción> uv run python scripts/lc_migrate_company.py --slug <slug-de-cesa>
+   DATABASE_URL=<url de producción> uv run python scripts/lc_migrate_company.py --slug <slug>
    # y, para decidir a quiénes restaurar, exportar la lista:
-   DATABASE_URL=<url de producción> uv run python scripts/lc_migrate_company.py --slug <slug-de-cesa> --inactive-csv inactivos-cesa.csv
+   DATABASE_URL=<url de producción> uv run python scripts/lc_migrate_company.py --slug <slug> --inactive-csv inactivos.csv
    ```
    El script **imprime a qué base se conecta** antes de hacer nada y nunca muestra credenciales. Verificá que sea la que querés.
 3. Decidí a mano a cuáles restaurar (el script **no reactiva a nadie**, por diseño: `PATCH /admin/users/{id}` desde el panel).

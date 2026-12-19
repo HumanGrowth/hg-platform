@@ -1,6 +1,6 @@
 """Bulk import de Learning Units desde Google Drive → R2 → DB (TASK lu-refine-A-11).
 
-Jorge Araya publica units en un folder raíz de Drive; cada sub-folder de unidad
+El equipo de contenido publica units en un folder raíz de Drive; cada sub-folder de unidad
 trae 1-2 videos MP4 y un **``unit.json``** (fuente de verdad del contenido; mismo
 formato que ``HG-P1-L1-001.json``). Fallback legacy: si el folder no tiene
 ``unit.json`` se usa el JSON embebido en un Google Doc. Este script recorre
@@ -79,7 +79,7 @@ log = logging.getLogger("hg.sync_units_from_drive")
 DEFAULT_ROOT_FOLDER_ID = "1JeGr5jYk5IjarRxigtsyGEcZy_VXzNb3"
 R2_KEY_PREFIX = "learning-units"
 # Sin ffprobe/moviepy (regla dura: sin deps nuevas) no hay duración real del
-# MP4 — placeholder. Andrés puede ajustar post-import cuando se lea metadata.
+# MP4 — placeholder. Se puede ajustar post-import cuando se lea metadata.
 PLACEHOLDER_VIDEO_DURATION = 60
 
 _VIDEO_MIME = "video/mp4"
@@ -93,10 +93,10 @@ _DRAFT_DYNAMICS_NAME = "borrador_dinamicas.json"
 # `hg-rc-004-slug`, `hg-pr-v0-001-slug`, `hg-sb-000-slug` → número de unidad.
 _SLUG_NUMBER_RE = re.compile(r"^hg-[a-z]{2,3}(?:-[a-z]\d+)?-(\d{1,4})(?:-|$)")
 
-# tiers de evidencia que acepta el schema CitationOut. Los Docs de Jorge traen
+# tiers de evidencia que acepta el schema CitationOut. Los Docs de contenido traen
 # valores fuera de este enum (``teórico``, ``neuroscience``) — se mapean al piso
 # más conservador (``expert_opinion``) para no sobrevender la fuerza de la
-# evidencia, con un warning para que Andrés corrija en la fuente.
+# evidencia, con un warning para corregir en la fuente.
 _ALLOWED_TIERS = frozenset({"meta_analysis", "rct", "observational", "expert_opinion"})
 _FALLBACK_TIER = "expert_opinion"
 
@@ -268,7 +268,7 @@ def extract_json_from_doc_text(doc_text: str) -> dict[str, Any]:
 
 
 def _sanitize_citation(citation: dict[str, Any], slug: str) -> dict[str, Any]:
-    """Ajusta una citación de un Doc de Jorge al schema ``CitationOut`` (estricto)
+    """Ajusta una citación de un Doc de contenido al schema ``CitationOut`` (estricto)
     sin perder información:
 
     - ``doi_or_url`` ausente o vacío → ``""`` (la unit queda como borrador: la
@@ -323,7 +323,7 @@ def _sanitize_visual_slots(block: dict[str, Any], slug: str) -> dict[str, Any]:
 
 
 def sanitize_unit_json(unit_json: dict[str, Any]) -> dict[str, Any]:
-    """Normaliza un Doc de Jorge para que sea ingestable por
+    """Normaliza un Doc de contenido para que sea ingestable por
     ``upsert_unit_from_dict`` (schemas + enums estrictos), sin perder contenido:
 
     - ``competency_code`` con un label libre (no C1-C5) → ``null`` (nullable, no
@@ -385,7 +385,7 @@ def build_video_blocks(video_urls: list[str]) -> list[dict[str, Any]]:
 
 
 def _fill_video_slot(slot: dict[str, Any], url: str) -> dict[str, Any]:
-    """Convierte un slot de video del JSON de Jorge en un video_block válido:
+    """Convierte un slot de video del JSON de contenido en un video_block válido:
     setea ``video_url`` con la URL real de R2, conserva ``duration_seconds`` /
     ``eyebrow_label`` / ``required`` / ``subtitle_url`` / ``transcript_text`` y descarta los campos placeholder de
     referencia que traen los Docs (``video_id``, ``youtube_video_id``,
@@ -408,7 +408,7 @@ def assemble_unit_dict(unit_json: dict[str, Any], video_urls: list[str]) -> dict
     """Combina el JSON de la unit con los MP4 reales (URLs de R2) y devuelve el
     dict listo para :func:`upsert_unit_from_dict`.
 
-    Dos formas de JSON conviven en el Drive de Jorge:
+    Dos formas de JSON conviven en el Drive de contenido:
 
     - **Familia A** — el JSON ya trae slots de video (``video_intro`` /
       ``video_teaching`` / ``video_closing``) en sus posiciones, con duraciones
@@ -421,7 +421,7 @@ def assemble_unit_dict(unit_json: dict[str, Any], video_urls: list[str]) -> dict
     - **Familia B** — el JSON no trae slots; se prepend-ean los MP4 como
       ``video_intro`` + ``video_teaching`` (``build_video_blocks``).
 
-    ``requires_evidence_position`` en el JSON de Jorge apunta al índice real del
+    ``requires_evidence_position`` en el JSON de contenido apunta al índice real del
     ``text_evidence`` (verificado: incluye los video slots), así que se resuelve
     a ese bloque antes de mover nada y se reescribe al índice final.
     """

@@ -161,7 +161,7 @@ Cuando autorices el MCP de Claude Design y me pases el file, revisamos este plan
 |---|---|
 | DS v2 en Claude Design está incompleto (falta variants/states/tokens) | DS-01 lo detecta antes de arrancar. Ajustamos scope de DS-04 a lo que hay. |
 | Recharts widgets rompen con el token swap (leen CSS vars antiguos) | Hacer TASK 5.2 (`getChartColor` helper) ANTES del token swap. Si el nombre de la var cambia, un solo lugar edita. |
-| Componentes nuevos (Select/Table) requieren `@radix-ui/*` — deps nuevas | Confirmar con Andrés antes de instalar. Alternativa: portar de shadcn/ui manual. |
+| Componentes nuevos (Select/Table) requieren `@radix-ui/*` — deps nuevas | Confirmar antes de instalar. Alternativa: portar de shadcn/ui manual. |
 | Aliases legacy `orange-500 × 25` se rompen si eliminamos | Fase de deprecation: mantener aliases 1 sprint más, marcar con `/** @deprecated use bg-accent */` en JSDoc y grep para migrar gradual. |
 | DS v2 usa fonts distintas (ya no Anton/Poppins/Manrope) | next/font se re-configura en `layout.tsx`. FOUT si no se preloadea. Testear en producción. |
 
@@ -169,7 +169,7 @@ Cuando autorices el MCP de Claude Design y me pases el file, revisamos este plan
 
 ## 8 · Próximos pasos
 
-- [ ] Andrés autoriza el connector `plugin:design:figma` (o el equivalente de Claude Design) en Claude Desktop → Settings → Connectors
+- [ ] Autorizar el connector `plugin:design:figma` (o el equivalente de Claude Design) en Claude Desktop → Settings → Connectors
 - [ ] Pasás la URL o file ID de Claude Design (`d4717488-d06f-45aa-b713-a1bc6bc559f1` no es fetcheable sin auth)
 - [ ] Corremos DS-01 Discovery → genero `DS_v2_delta.md` con la comparación real
 - [ ] Aprobás plan de fases (mantener DS-02..06 o ajustar)

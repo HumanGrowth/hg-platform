@@ -1,7 +1,7 @@
 """LC-08 · Inspecciona y (opcionalmente) cambia el estado de ciclo de vida de UNA Empresa.
 
 Pensado para migrar al modelo nuevo (ADR-0016) una empresa que se cerró "a mano"
-desactivando usuarios (caso CESA) y, en general, para cerrar pilotos desde consola.
+desactivando usuarios y, en general, para cerrar pilotos desde consola.
 
 SEGURO POR DEFECTO:
   - **Dry-run por defecto**: sin ``--apply`` solo lee. No escribe nada.

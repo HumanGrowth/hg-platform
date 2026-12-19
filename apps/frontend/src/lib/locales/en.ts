@@ -385,7 +385,7 @@ export const en = {
       title: "What each dimension measures.",
       body: "What each pillar evaluates and what its growth path looks like. No jargon: the full research lives in our internal framework.",
     },
-    // TODO(Andrés): review/edit pillar copy post-merge (web-v3-08).
+    // TODO: review/edit pillar copy post-merge (web-v3-08).
     pillars: [
       {
         code: "P1", name: "Career & impact", tag: "6 levels",

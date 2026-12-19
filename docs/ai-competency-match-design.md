@@ -36,7 +36,7 @@ paso manual antes de la carga tabular, no como parte del pipeline automático.
 - `competency_code` (C1–C5, enum `CompetencyCode` en `learning/models.py`) — mapea 1:1 a los pilares de Carrera
   (`pillars.py`: C1=P1 Adaptabilidad de aprendizaje, C2=P2 Excelencia operativa, C3=P3 Experticia y pensamiento
   estratégico, C4=P4 Comunicación e influencia, C5=P5 Inteligencia emocional y social). Es la señal más fuerte y
-  ya está curada por un humano (Jorge) — cualquier estrategia de matching debe **empezar por acá**, no ignorarla.
+  ya está curada por un humano (contenido) — cualquier estrategia de matching debe **empezar por acá**, no ignorarla.
 - `dimension_code` / `pillar_code` / `level_code` — contexto adicional (a qué dimensión/nivel pertenece la unit).
 - `keywords` (JSONB, tags libres) — señal explícita para búsqueda/matching, ya pensada para esto ("keywords: tags
   unit-level (search / AI futuro)" dice el comment del modelo).

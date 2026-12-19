@@ -2,8 +2,8 @@
 
 Decisión de negocio: se **preservan** (archivadas, con su progreso) solo las
 unidades de Carrera Profesional L1/L2 de Adaptabilidad (P1), Experticia (P3) y
-Comunicación (P4) que ya estaban publicadas — las que usa Grupo CESA con
-usuarios reales. Todo el resto del catálogo se borra (CASCADE: intentos,
+Comunicación (P4) que ya estaban publicadas — las que ya tienen usuarios
+reales. Todo el resto del catálogo se borra (CASCADE: intentos,
 progreso, asignaciones, ítems de ruta).
 
 "Archivar" = la unidad vieja queda **reemplazada** (``superseded_by_unit_id``)
