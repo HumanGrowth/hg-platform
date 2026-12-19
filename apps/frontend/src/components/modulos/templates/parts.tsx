@@ -54,7 +54,8 @@ export function TemplateFooter({
 }) {
   const label = source ?? block.citation?.source;
   const url = block.citation?.doi_or_url;
-  const isValidUrl = !!url && /^https?:\/\//.test(url) && !source;
+  // Con `source` propio (la fuente del dato) el link es de la cita: solo se muestra con la cita completa.
+  const isValidUrl = !!url && /^https?:\/\//.test(url) && (!source || fullCitation);
   const canSave = !!saveText?.trim();
   if (!label && !canSave) return null;
   return (

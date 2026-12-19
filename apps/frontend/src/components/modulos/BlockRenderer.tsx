@@ -1,4 +1,3 @@
-import { unitsV3Look } from "@/lib/flags";
 import type {
   Block,
   InteractiveLast,
@@ -12,7 +11,6 @@ import { BlockUnavailable } from "./blocks/dynamics/BlockUnavailable";
 import { DynamicBlockView } from "./blocks/dynamics/DynamicBlockView";
 import { QuizBlockView } from "./blocks/QuizBlockView";
 import { ReflectionBlockView } from "./blocks/ReflectionBlockView";
-import { TextBlockView } from "./blocks/TextBlockView";
 import { VideoBlockView } from "./blocks/VideoBlockView";
 import { PillarMarkContext } from "./blocks/pillar-mark-context";
 import { hasPresentation } from "./templates/registry";
@@ -49,10 +47,8 @@ export interface BlockRendererProps extends BlockRendererHandlers {
  * Router polimórfico por block_type (TASK B-06). Las dinámicas (ADR-0019) van todas
  * por `DynamicBlockView`; un tipo que este build no conoce muestra un aviso discreto.
  *
- * Los bloques de texto CON `presentation` (tags de plantilla social) delegan el
- * layout a `templateFor(block)` vía `TemplatedTextBlock`; los que no la traen —
- * todas las units ya creadas — siguen en `TextBlockView`, sin cambios, salvo con
- * el flag `unitsV3Look` encendido (UR-03).
+ * Todo bloque de texto va por `TemplatedTextBlock`: con `presentation` manda el tag
+ * del autor; sin tags, el auto-detect de `templateFor` (W3-09 · ADR-0019, decisión 6).
  */
 export function BlockRenderer({
   showPillarMark = true,
@@ -88,21 +84,11 @@ function BlockRendererInner({
     case "text_evidence":
     case "text_solution":
     case "text_reflection":
-      if (hasPresentation(block) || unitsV3Look()) {
-        return (
-          <TemplatedTextBlock
-            block={block}
-            dimensionCode={dimensionCode}
-            narrativeTone={narrativeTone}
-            isCompleted={handlers.isCompleted}
-            onCompleteBlock={handlers.onCompleteBlock}
-          />
-        );
-      }
       return (
-        <TextBlockView
+        <TemplatedTextBlock
           block={block}
           dimensionCode={dimensionCode}
+          narrativeTone={narrativeTone}
           isCompleted={handlers.isCompleted}
           onCompleteBlock={handlers.onCompleteBlock}
         />

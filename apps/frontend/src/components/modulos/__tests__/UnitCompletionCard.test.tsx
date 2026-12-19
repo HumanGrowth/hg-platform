@@ -106,6 +106,9 @@ describe("feedback", () => {
     expect(screen.queryByLabelText("¿Qué le faltó? (opcional)")).toBeNull();
     fireEvent.click(thumb(USEFUL, "No"));
     const field = screen.getByLabelText("¿Qué le faltó? (opcional)");
+    const hint = document.getElementById(field.getAttribute("aria-describedby")!)!;
+    expect(hint.textContent).toBe("No incluyas nombres de personas.");
+    expect(hint.className).toContain("text-xs"); // 12 px
     fireEvent.change(field, { target: { value: " Un ejemplo " } });
     fireEvent.blur(field);
     await tick();

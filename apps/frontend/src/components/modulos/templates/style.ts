@@ -165,8 +165,8 @@ export interface ResolvedPresentation {
   careerPath: string;
   /** Nombre corto de la dimensión (para aria/alt) o undefined. */
   dimensionName: string | undefined;
-  /** Bloque SIN tags (flag `unitsV3Look`): conserva lo que hacía `TextBlockView`,
-   * checks persistentes y cita completa. */
+  /** Bloque SIN tags: conserva lo que hacía el look clásico (checks persistentes y
+   * cita completa con nivel de evidencia y link). */
   untagged: boolean;
   /** Registro de pantalla y escenario (UR-01). */
   register: UnitRegister;

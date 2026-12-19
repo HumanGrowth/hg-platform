@@ -1,8 +1,5 @@
 import { resolveTextTemplate, type TextTemplate } from "@/components/modulos/templates/registry";
-import { unitsV3Look } from "@/lib/flags";
 import type { Block } from "@/lib/types";
-
-import { hasPresentation } from "../templates/registry";
 
 export const BLOCK_TYPE_LABEL: Record<Block["block_type"], string> = {
   video_intro: "Video",
@@ -36,7 +33,7 @@ const TEMPLATE_LABEL: Partial<Record<TextTemplate, string>> = {
 /** Nombre de un paso: por plantilla si el bloque la usa; si no, por tipo. */
 export function blockLabel(block: Block): string {
   const isText = block.block_type.startsWith("text_") && block.block_type !== "text_reflection";
-  if (isText && "variant" in block && (hasPresentation(block) || unitsV3Look())) {
+  if (isText && "variant" in block) {
     const label = TEMPLATE_LABEL[resolveTextTemplate(block)];
     if (label) return label;
   }

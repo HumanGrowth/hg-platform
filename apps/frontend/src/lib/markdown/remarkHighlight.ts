@@ -2,7 +2,7 @@
  * Plugin remark mínimo (sin deps nuevas) que convierte `==texto==` en un nodo
  * que `mdast-to-hast` renderiza como `<mark>` (vía `data.hName`). GFM no
  * soporta `==highlight==`, así que lo agregamos a mano para el resaltado ámbar
- * documentado en la guía de templates (`TextBlockView` estila el `<mark>`).
+ * documentado en la guía de templates (`MarkdownBody` estila el `<mark>`).
  *
  * Camina el árbol mdast a mano (sin `unist-util-visit`) partiendo cada nodo
  * `text` que contenga `==...==` en text + mark + text.

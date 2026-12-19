@@ -247,12 +247,10 @@ export function UnitStoriesPlayer({ unit, attempt, onClose }: UnitStoriesPlayerP
     </div>
   );
   const stage = blockStage(unit, currentBlock);
-  const content = stage ? (
+  const content = (
     <UnitStage theme={stage.theme} boost={stage.boost} dimensionCode={unit.dimension_code}>
       {screen}
     </UnitStage>
-  ) : (
-    screen
   );
 
   return (

@@ -233,7 +233,7 @@ export function UnitBackToBackPlayer({ unit, attempt, onClose }: UnitBackToBackP
           )}
         >
           <VideoBridgeContext.Provider value={isVideoBlock ? bridge : null}>
-            {stage && !isVideoBlock ? (
+            {!isVideoBlock ? (
               <UnitStage theme={stage.theme} boost={stage.boost} dimensionCode={unit.dimension_code}>
                 {blockEl}
               </UnitStage>

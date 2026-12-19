@@ -19,7 +19,8 @@ units publicadas no pueden romperse y toda tabla con datos de usuario lleva `org
    `pausa` (pensar, siempre oscuro). Los elige una función pura en `components/modulos/stage/registers.ts`.
 2. **Un escenario común** (`UnitStage`): fija `data-theme` en su subárbol y usa `AmbientBackdrop` con el primer blob en
    el color de la dimensión. `presentation.tone` no cambia de contrato: ahora elige tema y luz, nunca un fondo plano.
-3. **Units sin tags**: siguen con el look anterior hasta encender `NEXT_PUBLIC_UNITS_V3_LOOK` (global, en el build).
+3. **Units sin tags**: van por las mismas plantillas, con la plantilla auto-detectada desde el cuerpo y sobre el
+   escenario, sin flag (W3-09). La vista clásica (`TextBlockView`) se retiró.
 4. **Cierre**: `learning_units.closing_message` es texto escrito por el equipo, sin AI. La síntesis personalizada
    sigue siendo el punto de entrada de AI #3, apagado.
 5. **Feedback de contenido sin `user_id`** (`unit_content_feedback`): dos booleanos y un comentario opcional.
@@ -28,6 +29,7 @@ units publicadas no pueden romperse y toda tabla con datos de usuario lleva `org
    - **Límite:** es un seudónimo, no anonimato absoluto. Quien tenga el secreto y los ids de usuario puede recalcular
      el hash. El secreto vive en la configuración, sin valor por defecto: sin él, el endpoint responde 503.
    - Rotar el secreto permite que una persona vuelva a responder como si fuera nueva.
+   - Bajo el comentario libre, un aviso: «No incluyas nombres de personas.» Sin revisión previa.
 6. **Importador**: los campos editoriales inválidos se descartan con aviso; un `type` desconocido hace fallar esa unit
    con un error que dice la posición. Contrato en `docs/learning-units/unit-json-contract.md`.
 
@@ -79,8 +81,8 @@ En los dos casos `unit_block_type` es un enum de Postgres: sumar valores exige m
 
 ### Formas precisadas al implementar (UR-10 a UR-14)
 
-La tabla de arriba fija nombres y campos. Donde dejaba lugar a dudas, se eligió lo más simple; el detalle y los límites
-están en `docs/learning-units/unit-json-contract.md`.
+La tabla de arriba fija nombres y campos. Donde dejaba lugar a dudas, se eligió lo más simple; estas formas quedaron
+confirmadas (2026-12-18). El detalle y los límites están en `docs/learning-units/unit-json-contract.md`.
 
 - `answer` de `sort_cards` y del juego `sort`: índice del grupo, desde 0.
 - `allocate.reference`: `{values, source}`, con un número por opción que suma `total`. La marca es el porcentaje de
@@ -108,15 +110,18 @@ que los fusione según `insert_after_position`.
 - **Feedback sin ninguna identificación**: más anónimo, pero permite votos duplicados y no deja cambiar la respuesta.
 - **Saltear con aviso un `type` desconocido**: la unit quedaría distinta de lo que escribió el equipo, sin que nadie lo
   note.
-- **Migrar todas las units al look nuevo sin flag**: sin vuelta atrás rápida para units ya publicadas.
+- **Mantener el look nuevo detrás de un flag global o por empresa**: dos looks en paralelo, con su propio test de
+  regresión, para units que las plantillas ya cubren (citas, checklist persistente, dato destacado y guardar tip).
 
 ## Consecuencias
 
 - **Positivas:** una sola forma de dibujar pantallas; contenido puede decidir qué actualizar con datos; el importador deja
   de perder campos en silencio.
-- **Negativas / riesgos:** dos looks conviven mientras el flag esté apagado; el comentario libre puede traer nombres de
-  personas; el texto sobre el escenario usa tokens propios para llegar a AA y hay que mantenerlos junto al design system.
-- **Trabajo de seguimiento:** encender el flag y retirar `TextBlockView`; configurar `CONTENT_FEEDBACK_SECRET` en
+- **Negativas / riesgos:** sin flag no hay vuelta atrás rápida al look anterior para las units sin tags (se vuelve con
+  un revert); el comentario libre puede traer nombres de
+  personas pese al aviso; el texto sobre el escenario usa tokens propios para llegar a AA y hay que mantenerlos junto al
+  design system.
+- **Trabajo de seguimiento:** configurar `CONTENT_FEEDBACK_SECRET` en
   producción antes de publicar.
 
 ## Decisiones abiertas
@@ -125,11 +130,13 @@ que los fusione según `insert_after_position`.
 2. ~~Si las dinámicas cuentan para el requisito de publicación «al menos un quiz o reflexión obligatorios»~~: no
    cuentan (2026-12-17).
 3. ~~Guardar el historial de `spectrum` y la mejor marca de juegos~~: se guardan y solo los ve la persona (2026-12-17).
-4. Mantener `respondent_hash` o pasar a feedback sin ninguna identificación.
-5. Aviso bajo el comentario libre, o revisión previa, por si contiene nombres.
-6. Flag de look v3 para todas las empresas a la vez o por empresa (hoy es global).
-7. Voz para el audio de `contemplation`.
-8. Criterio legal sobre `org_id` en la tabla de feedback.
+4. ~~Mantener `respondent_hash` o pasar a feedback sin ninguna identificación~~: se mantiene `respondent_hash`
+   (2026-12-18).
+5. ~~Aviso bajo el comentario libre, o revisión previa, por si contiene nombres~~: aviso, sin revisión previa
+   (2026-12-18).
+6. ~~Flag de look v3 para todas las empresas a la vez o por empresa~~: sin flag, el look nuevo es el único (2026-12-18).
+7. Voz para el audio de `contemplation`: pospuesta, Wave 3 no usa audio.
+8. Criterio legal sobre `org_id` en la tabla de feedback. Pendiente; no bloquea.
 
 ## Fuera de alcance
 

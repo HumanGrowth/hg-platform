@@ -4,16 +4,15 @@
  * `templateFor(block)` decide QUÉ plantilla social le corresponde a un bloque:
  *  1. `presentation.template` explícito (tag del autor) → gana siempre.
  *  2. Si no, AUTO-DETECT por tipo de bloque + señales del contenido, con el mismo
- *     criterio que el look histórico (`TextBlockView`): evidence con número →
- *     Stat, solution con lista → Steps, etc.
+ *     criterio que el look clásico: evidence con número → Stat, solution con lista → Steps, etc.
  *
  * Es una función PURA (sin React) — testeable y reusable por un futuro endpoint
  * de exportación a tamaño social.
  *
- * OJO con el contrato de backward-compat: `templateFor` sólo se consulta para
- * bloques CON `presentation` (ver `hasPresentation` y `BlockRenderer`). Un bloque
- * sin tags sigue por `TextBlockView` — el DOM histórico, garantizado por el test
- * de regresión — así que el auto-detect nunca puede cambiar una unit ya creada.
+ * Desde W3-09 todo bloque de texto pasa por acá (también los que no traen tags), así
+ * que el auto-detect decide el look de las units ya creadas. Lo que hacía el look
+ * clásico (checks persistentes, cita completa) lo conservan las plantillas con
+ * `untagged` (ver `style.ts`).
  */
 import { detectChecklistItems, detectHeroStat } from "@/lib/parsers/autoDetect";
 import { stripCitationMarkers } from "@/lib/parsers/stripCitationMarkers";
