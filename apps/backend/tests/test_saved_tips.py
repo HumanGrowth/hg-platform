@@ -2,8 +2,12 @@
 from __future__ import annotations
 
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 
 from hg.modules.identity.models import UserRole
+from hg.modules.learning_units.models import UnitBlock
+
+from ._lu_helpers import cleanup_units, make_unit
 
 
 def _user(factory):
@@ -70,3 +74,28 @@ def test_ai_summary_disabled_by_flag(client: TestClient, factory, auth_headers) 
     assert res.status_code == 200
     assert res.json()["enabled"] is False
     assert res.json()["suggestions"] == []
+
+
+def test_save_tip_derives_unit_from_served_block_id(client: TestClient, factory, auth_headers) -> None:
+    """El player manda el `id` del bloque que sirve la unit (`UnitBlock.id`, ver `_build_block_union` en
+    `router.py`); con él se deriva la unit del tip."""
+    user = _user(factory)
+    s = factory.session
+    unit = make_unit(s, n_blocks=2)
+    try:
+        served = s.scalars(select(UnitBlock).where(UnitBlock.unit_id == unit.id).order_by(UnitBlock.position)).all()
+        r = client.post("/api/v1/me/tips", headers=auth_headers(user), json={
+            "tip_text": "Probarlo esta semana", "source": "solution", "block_id": str(served[1].id),
+        })
+        assert r.status_code == 201, r.text
+        assert r.json()["unit_slug"] == unit.slug
+        assert r.json()["block_id"] == str(served[1].id)
+
+        # El id del contenido (polimórfico) no es lo que sirve la unit: no se adivina.
+        other = client.post("/api/v1/me/tips", headers=auth_headers(user), json={
+            "tip_text": "Otro", "block_id": str(served[1].block_id),
+        })
+        assert other.status_code == 201
+        assert other.json()["unit_slug"] is None
+    finally:
+        cleanup_units(s, [unit.id])

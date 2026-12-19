@@ -93,7 +93,8 @@ def save_tip(
     unit_id = body.unit_id
     if unit_id is None and body.block_id is not None:
         # Las plantillas del player no conocen su unit: se deriva del índice de bloques.
-        unit_id = db.scalar(select(UnitBlock.unit_id).where(UnitBlock.block_id == body.block_id).limit(1))
+        # El cliente manda el `id` del bloque tal como lo sirve la unit (`UnitBlock.id`).
+        unit_id = db.scalar(select(UnitBlock.unit_id).where(UnitBlock.id == body.block_id))
     tip = SavedTip(
         org_id=user.org_id, user_id=user.id, tip_text=body.tip_text.strip(), source=body.source,
         learning_unit_id=unit_id, block_id=body.block_id, dimension_code=body.dimension_code,
@@ -198,6 +199,6 @@ def ai_summary(
     La integración real con el LLM se conecta cuando se confirme el presupuesto."""
     if not get_settings().ai_recommendations_enabled:
         return AiSummaryOut(enabled=False, suggestions=[])
-    # TODO(Andrés): conectar el LLM (usa los últimos 20 tips no completados del
+    # TODO: conectar el LLM (usa los últimos 20 tips no completados del
     # user). Por ahora, con el flag on, devolvemos vacío hasta cablear el proveedor.
     return AiSummaryOut(enabled=True, suggestions=[], generated_at=datetime.now(UTC))
