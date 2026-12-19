@@ -511,7 +511,9 @@ Ver [ADR-0019](adrs/ADR-0019-registros-y-dinamicas-de-units.md) y el
 [contrato de `unit.json`](learning-units/unit-json-contract.md).
 
 - **Pantallas:** `components/modulos/stage/` (`UnitStage` + registros `aire`, `dato`, `vidrio`, `pausa`). Los dos
-  players, `UnitStoriesPlayer` (móvil) y `UnitBackToBackPlayer` (escritorio), comparten `PlayerChrome`.
+  players, `UnitStoriesPlayer` (móvil) y `UnitBackToBackPlayer` (escritorio), comparten `PlayerChrome`. Toda pantalla
+  que no es video va sobre el escenario; los bloques de texto van por las plantillas de
+  `components/modulos/templates/`, con o sin `presentation` (sin tags, la plantilla se auto-detecta del cuerpo).
 - **Cierre:** `learning_units.closing_message` y `title_emphasis` vienen del `unit.json` o de `/admin/contenido`.
 - **Feedback de contenido:** tabla `unit_content_feedback` (RLS, sin `user_id`). `GET/PUT
   /me/units/{unit_id}/content-feedback` y `GET /admin/learning-units/content-feedback` (solo superadmin). Necesita

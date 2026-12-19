@@ -15,11 +15,13 @@ const video = (id: string): Block => ({
   id, position: 1, required: false, block_type: "video_intro", video_url: "https://x/v.mp4",
   poster_url: null, duration_seconds: 5, subtitle_url: null, transcript_text: null, eyebrow_label: "V", chapters: null,
 });
-const textBlock = (id: string, eyebrow: string): Block => ({
-  id, position: 2, required: false, block_type: "text_context", variant: "context", eyebrow, body: "Cuerpo.",
-  citation: null, applies_to: null, requires_evidence_block_id: null, hero_stat: null, checklist_items: null,
+// La metáfora del pilar vive en las pantallas sin plantilla (quiz, reflexión): los bloques
+// de texto van siempre por las plantillas (W3-09).
+const screenBlock = (id: string, eyebrow: string): Block => ({
+  id, position: 2, required: false, block_type: "reflection_write", eyebrow, prompt: "¿Qué harías?",
+  min_chars: 10, max_chars: 500, example: null,
 });
-const blocks: Block[] = [video("v"), textBlock("t1", "PRIMERO"), textBlock("t2", "SEGUNDO")];
+const blocks: Block[] = [video("v"), screenBlock("t1", "PRIMERO"), screenBlock("t2", "SEGUNDO")];
 
 const unit: LearningUnitDetail = {
   id: "u", slug: "u", title: "Unidad", dimension_code: "CP", pillar_code: null, unit_number: 1, competency_code: null,
@@ -60,19 +62,18 @@ describe("Fase 5 · un solo nivel de encabezado (metáfora del pilar sólo en el
     expect(isPillarMarkBlock([video("v")], 0)).toBe(true);
   });
 
-  it("player mobile: 1º bloque de pantalla con metáfora, el siguiente sin ella", () => {
-    const { container } = render(<UnitStoriesPlayer unit={{ ...unit, blocks: blocks.slice(1) }} attempt={attempt} onClose={() => {}} />);
+  // En los players toda pantalla va sobre el escenario (registro vidrio), que no lleva la
+  // metáfora: el pilar lo identifica el escenario. La metáfora queda para BlockRenderer suelto.
+  it.each([
+    ["mobile", UnitStoriesPlayer],
+    ["desktop", UnitBackToBackPlayer],
+  ])("player %s: las pantallas van sobre el escenario, sin metáfora del pilar", (_n, Player) => {
+    const { container } = render(<Player unit={{ ...unit, blocks: blocks.slice(1) }} attempt={attempt} onClose={() => {}} />);
     expect(screen.getByText("PRIMERO")).toBeTruthy();
-    expect(pillarMark(container)).not.toBeNull();
+    expect(container.querySelector("[data-stage]")).not.toBeNull();
+    expect(pillarMark(container)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
     expect(screen.getByText("SEGUNDO")).toBeTruthy();
-    expect(pillarMark(container)).toBeNull();
-  });
-
-  it("player desktop: idem", () => {
-    const { container } = render(<UnitBackToBackPlayer unit={{ ...unit, blocks: blocks.slice(1) }} attempt={attempt} onClose={() => {}} />);
-    expect(pillarMark(container)).not.toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
     expect(pillarMark(container)).toBeNull();
   });
 });

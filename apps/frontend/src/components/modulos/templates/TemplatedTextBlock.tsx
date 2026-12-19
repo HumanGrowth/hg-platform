@@ -33,10 +33,9 @@ const TEMPLATES: Record<TextTemplate, React.ComponentType<TemplateProps>> = {
 };
 
 /**
- * Bloque de texto renderizado como plantilla social (sólo para bloques CON
- * `presentation`; los demás siguen en `TextBlockView`). Resuelve tone/format/
- * accent/motif/énfasis, monta la plantilla dentro de `BlockScreenLayout` y
- * conserva el auto-complete a los 3s del look clásico.
+ * Bloque de texto renderizado como plantilla social (todos los bloques de texto,
+ * con o sin `presentation`: W3-09). Resuelve tone/format/accent/motif/énfasis,
+ * monta la plantilla dentro de `BlockScreenLayout` y se completa solo a los 3 s.
  */
 export function TemplatedTextBlock({
   block,

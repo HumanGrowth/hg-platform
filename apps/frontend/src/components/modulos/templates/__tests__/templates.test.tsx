@@ -220,13 +220,13 @@ describe("resolvePresentation · énfasis y accent", () => {
   });
 });
 
-describe("BlockRenderer · bloques SIN tags siguen por la vista clásica", () => {
-  it("presentation ausente / null / {} → sin marco social", () => {
+describe("BlockRenderer · bloques SIN tags van por las plantillas (auto-detect)", () => {
+  it("presentation ausente / null / {} → misma plantilla auto-detectada", () => {
     for (const presentation of [undefined, null, {}] as const) {
       const { container, unmount } = render(
         <BlockRenderer block={text({}, presentation)} dimensionCode="CP" {...handlers} />,
       );
-      expect(container.querySelector("[data-template]")).toBeNull();
+      expect(container.querySelector("[data-template]")?.getAttribute("data-template")).toBe("editorial");
       unmount();
     }
   });

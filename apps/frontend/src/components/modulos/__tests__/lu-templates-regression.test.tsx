@@ -1,9 +1,8 @@
 /**
- * REGRESIÓN de las plantillas sociales (feat/lu-templates): un bloque SIN
- * `presentation` tiene que renderizar EXACTAMENTE el mismo DOM que antes de
- * introducir el registry de plantillas. Los snapshots (`__snapshots__/`) se
- * generaron contra el render pre-plantillas; si este test falla, se rompió el
- * "no afecta a las unidades ya creadas".
+ * REGRESIÓN de los bloques que no son de texto (quiz, reflexión, video) y de las piezas
+ * que las plantillas reusan (`HeroDataPoint`, `InteractiveChecklist`): el DOM queda
+ * congelado en `__snapshots__/`. Los bloques de texto ya no tienen look clásico
+ * (W3-09): sus garantías viven en `untagged-text-blocks.test.tsx`.
  *
  * `useShouldAnimate` se fija en false para que el DOM sea determinista (sin
  * counter animation ni transiciones de entrada).
@@ -14,7 +13,6 @@ import { describe, expect, it, vi } from "vitest";
 import { BlockRenderer } from "../BlockRenderer";
 import { HeroDataPoint } from "../blocks/HeroDataPoint";
 import { InteractiveChecklist } from "../blocks/InteractiveChecklist";
-import { TextBlockView } from "../blocks/TextBlockView";
 import type { Block, TextBlock } from "@/lib/types";
 
 vi.mock("@/lib/motion/useShouldAnimate", () => ({ useShouldAnimate: () => false }));
@@ -135,21 +133,7 @@ const OTHER_FIXTURES: Record<string, Block> = {
   },
 };
 
-describe("regresión: bloques sin presentation renderizan como antes", () => {
-  for (const [name, block] of Object.entries(TEXT_FIXTURES)) {
-    it(`TextBlockView · ${name}`, () => {
-      const { container } = render(
-        <TextBlockView block={block} isCompleted onCompleteBlock={noop} dimensionCode="P3" />,
-      );
-      expect(container.firstChild).toMatchSnapshot();
-    });
-
-    it(`BlockRenderer · ${name}`, () => {
-      const { container } = render(<BlockRenderer block={block} dimensionCode="CP" {...handlers} />);
-      expect(container.firstChild).toMatchSnapshot();
-    });
-  }
-
+describe("regresión: bloques que no son de texto y sin tags", () => {
   for (const [name, block] of Object.entries(OTHER_FIXTURES)) {
     it(`BlockRenderer · ${name}`, () => {
       const { container } = render(<BlockRenderer block={block} dimensionCode="CP" {...handlers} />);
@@ -159,7 +143,7 @@ describe("regresión: bloques sin presentation renderizan como antes", () => {
 
   // El backend devuelve `presentation: null` para las units ya creadas (columna
   // NULL); un `{}` también es "sin tags". Ambos deben dar el MISMO DOM que el
-  // bloque sin el campo (el snapshot de arriba).
+  // bloque sin el campo.
   for (const [name, block] of Object.entries(TEXT_FIXTURES)) {
     for (const presentation of [null, {}] as const) {
       it(`BlockRenderer · ${name} · presentation=${JSON.stringify(presentation)} ≡ sin campo`, () => {

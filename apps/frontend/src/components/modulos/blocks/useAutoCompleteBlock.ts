@@ -6,8 +6,7 @@ const AUTO_COMPLETE_MS = 3000;
 
 /**
  * Los bloques de texto no bloquean la navegación: se marcan completed solos a
- * los 3s de montarse (TASK B-06). Compartido por `TextBlockView` (look clásico)
- * y `TemplatedTextBlock` (plantillas sociales) para que ambos completen igual.
+ * los 3s de montarse (TASK B-06). Lo usa `TemplatedTextBlock`.
  */
 export function useAutoCompleteBlock(
   blockId: string,

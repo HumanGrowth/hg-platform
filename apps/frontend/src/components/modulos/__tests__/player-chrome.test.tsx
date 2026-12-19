@@ -73,7 +73,7 @@ describe.each([
     expect(screen.getByText("T")).toBeTruthy();
   });
 
-  it("cada pantalla fija su tema; sin tags y con el flag apagado no hay escenario", () => {
+  it("cada pantalla fija su tema; sin tags también va sobre el escenario", () => {
     const unit = unitOf([textBlock("uno", "cream"), textBlock("dos", "charcoal")]);
     const { container, unmount } = render(<Player unit={unit} attempt={done(["uno", "dos"])} onClose={() => {}} />);
     const stages = () => [...container.querySelectorAll<HTMLElement>("[data-stage]")].map((s) => s.dataset.theme);
@@ -83,21 +83,23 @@ describe.each([
     fireEvent.click(screen.getByRole("button", { name: "Volver" }));
     expect(stages()).toEqual(["light"]);
     unmount();
-    const classic = render(<Player unit={unitOf([textBlock("uno")])} attempt={done(["uno"])} onClose={() => {}} />);
-    expect(classic.container.querySelector("[data-stage]")).toBeNull();
+    const untagged = render(<Player unit={unitOf([textBlock("uno")])} attempt={done(["uno"])} onClose={() => {}} />);
+    expect(untagged.container.querySelectorAll("[data-stage]")).toHaveLength(1);
   });
 });
 
 describe("toque lateral en mobile", () => {
   it("navega en el 15 % lateral, pero no sobre algo interactivo", () => {
     const unit = unitOf([textBlock("uno", "cream"), textBlock("dos", "cream")]);
-    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({ left: 0, top: 0, width: 400, height: 700 } as DOMRect);
+    const rect = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockReturnValue({ left: 0, top: 0, width: 400, height: 700 } as DOMRect);
     render(<UnitStoriesPlayer unit={unit} attempt={done(["uno", "dos"])} onClose={() => {}} />);
     fireEvent.click(screen.getByText("UNO"), { clientX: 200 });
     expect(screen.getByText("UNO")).toBeTruthy();
     fireEvent.click(screen.getByText("UNO"), { clientX: 390 });
     expect(screen.getByText("DOS")).toBeTruthy();
-    vi.restoreAllMocks();
+    rect.mockRestore(); // restoreAllMocks borraría también el stub global de matchMedia
   });
 });
 

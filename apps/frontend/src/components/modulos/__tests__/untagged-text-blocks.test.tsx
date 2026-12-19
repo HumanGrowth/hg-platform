@@ -1,7 +1,7 @@
 /**
- * Flag `NEXT_PUBLIC_UNITS_V3_LOOK` encendido (UR-03): los bloques SIN tags van por las
- * plantillas y conservan lo que hacía `TextBlockView`. Con el flag apagado manda
- * `lu-templates-regression.test.tsx`.
+ * Bloques de texto SIN tags (W3-09): van por las plantillas y conservan lo que hacía
+ * el look clásico: citas sin marcadores [n] y con nivel de evidencia y link,
+ * checklist persistente, el dato con `HeroDataPoint` y «Guardar en mi cuaderno».
  */
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -31,7 +31,6 @@ const show = (b: TextBlock) => render(<BlockRenderer block={b} dimensionCode="CP
 const template = (c: HTMLElement) => c.querySelector<HTMLElement>("[data-template]")?.dataset.template;
 
 beforeEach(() => {
-  vi.stubEnv("NEXT_PUBLIC_UNITS_V3_LOOK", "true");
   // El localStorage de jsdom no está disponible en todas las versiones de Node.
   const store = new Map<string, string>();
   vi.stubGlobal("localStorage", {
@@ -40,7 +39,6 @@ beforeEach(() => {
   });
 });
 afterEach(() => {
-  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 
@@ -75,8 +73,23 @@ describe("look v3 para bloques sin tags", () => {
     expect(screen.getByRole("link", { name: "Ver fuente" }).getAttribute("href")).toBe(CITATION.doi_or_url);
   });
 
-  it("flag apagado: look clásico", () => {
-    vi.stubEnv("NEXT_PUBLIC_UNITS_V3_LOOK", "false");
-    expect(template(show(text({})).container)).toBeUndefined();
+  it("el dato con fuente propia conserva el link de la cita", () => {
+    const { container } = show(
+      text({
+        block_type: "text_evidence",
+        variant: "evidence",
+        hero_stat: { value: "79%", label: "de las renuncias", source: "WEF 2025" },
+        citation: CITATION,
+      }),
+    );
+    expect(template(container)).toBe("stat");
+    expect(container.querySelector("[data-hero-value], .font-display")?.textContent).toContain("79");
+    expect(screen.getByRole("link", { name: "Ver fuente" }).getAttribute("href")).toBe(CITATION.doi_or_url);
+  });
+
+  it("práctica: checklist del cuerpo con su «Guardar»", () => {
+    show(text({ block_type: "text_reflection", variant: "reflection", body: "Elegí una:\n\n- [ ] Notar cuándo aparece.\n- [ ] Anotarlo." }));
+    expect(screen.getByText("Notar cuándo aparece.")).toBeTruthy();
+    expect(screen.getAllByText("Guardar en mi cuaderno").length).toBeGreaterThan(0);
   });
 });

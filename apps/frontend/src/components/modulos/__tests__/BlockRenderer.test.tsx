@@ -101,7 +101,7 @@ describe("BlockRenderer", () => {
     expect(screen.queryByText("Ya lo vi")).toBeNull();
   });
 
-  it("renders TextBlockView for text_context/text_evidence/text_solution", () => {
+  it("renders text blocks through the templates (W3-09)", () => {
     render(<BlockRenderer block={textBlock} {...handlers} />);
     expect(screen.getByText("Cuerpo del bloque de texto.")).toBeTruthy();
     expect(screen.getByText("SITUACIÓN")).toBeTruthy();
@@ -118,7 +118,7 @@ describe("BlockRenderer", () => {
     expect(screen.getByPlaceholderText("Escribí tu reflexión…")).toBeTruthy();
   });
 
-  it("renders text_reflection (classic look) as an interactive practice checklist", () => {
+  it("renders text_reflection as an interactive practice checklist", () => {
     render(<BlockRenderer block={practiceBlock} {...handlers} />);
     expect(screen.getByText("TU PRÁCTICA")).toBeTruthy();
     expect(screen.getByText("Notar cuándo aparece la preocupación.")).toBeTruthy();
