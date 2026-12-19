@@ -48,7 +48,7 @@ LEADER_DIGEST_KIND: Final = "leader_weekly_digest"
 # no está disponible (ADR-0016) y "Seguí aprendiendo" sería engañoso.
 ALLOWED_COMPANY_STATUSES: Final[frozenset[str]] = frozenset({"trial", "active"})
 
-# Decisión de Andrés (2026-11-19): un aviso de aprendizaje por persona por semana.
+# Un aviso de aprendizaje por persona por semana (ADR-0018).
 LEARNING_CAP: Final = timedelta(days=7)
 # Kinds que se saltan el tope. Vacío a propósito: decisión de producto pendiente
 # (p. ej. eximir "assignment_due_today"). No requiere migración.
@@ -58,7 +58,7 @@ CAP_EXEMPT_KINDS: Final[frozenset[str]] = frozenset()
 # se descarte por una diferencia de minutos.
 DIGEST_MIN_INTERVAL: Final = timedelta(days=6)
 # Con menos reportes directos, los totales identificarían a una persona.
-# Valor provisional, pendiente de confirmación de Andrés (ADR-0018).
+# Valor provisional, pendiente de confirmación (ADR-0018).
 DIGEST_MIN_TEAM_SIZE: Final = 3
 
 # Scopes en consent_change_log (columna String(16)).

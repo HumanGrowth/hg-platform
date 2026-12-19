@@ -84,7 +84,7 @@ def test_extract_json_from_real_doc_fixture() -> None:
 
     assert unit["slug"] == "hg-p2-l1-002-proposito-diario"
     # El extract devuelve el JSON crudo del Doc, cuya clave legacy es `pillar_code`
-    # (dato externo de Jorge). El override a `dimension_code` ocurre después, en
+    # (dato externo del Drive). El override a `dimension_code` ocurre después, en
     # build_unit_from_folder — no acá.
     assert unit["pillar_code"] == "P2"
     assert len(unit["blocks"]) == 5
@@ -162,7 +162,7 @@ def test_assemble_unit_dict_no_videos_leaves_positions() -> None:
 
 
 def _family_a_json() -> dict[str, object]:
-    """Forma real de los Docs de Jorge (familia A): 3 slots de video en sus
+    """Forma real de los Docs de contenido (familia A): 3 slots de video en sus
     posiciones, requires_evidence_position apuntando al índice real (=4)."""
     return {
         "slug": "hg-p3-l1-003-el-que-ya-lo-sabe",

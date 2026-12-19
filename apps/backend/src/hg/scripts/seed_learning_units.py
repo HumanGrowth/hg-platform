@@ -7,12 +7,12 @@ Reemplaza el script placeholder de Fase 1 (A-09) — 3 units publicadas:
    ``HG/1.Product/5. Videos Final Version/HG-P1-L1-001.json``.
 2. ``hg-p3-l1-001-feedback-directo`` — generada por Claude siguiendo la
    misma estructura/reglas (Composición C, retrieval por reflection), copy
-   marcado ``[GENERADO POR CLAUDE · Andrés valida]``.
+   marcado ``[GENERADO POR CLAUDE · pendiente de validar]``.
 3. ``hg-p4-l1-001-micro-descansos`` — generada por Claude, quiz mixto
    (multiple_choice + true_false), mismo marcado.
 
 **Fuente de contenido no versionada**: ``HG/1.Product/5. Videos Final
-Version/`` vive fuera de ``hg-platform`` (Google Drive local de Andrés, no
+Version/`` vive fuera de ``hg-platform`` (Google Drive local, no
 está en git) — no existe en CI ni en la máquina de otro desarrollador. Si
 el directorio no se encuentra, el script cae a una copia embebida del JSON
 real (``_EMBEDDED_UNIT_1``) para que el seed siga funcionando en cualquier
@@ -63,8 +63,8 @@ from hg.modules.learning_units.services import (
 
 log = logging.getLogger("hg.seed_learning_units")
 
-GENERATED_TAG = "[GENERADO POR CLAUDE · Andrés valida]"
-PLACEHOLDER_VIDEO_TAG = "[PLACEHOLDER · Andrés reemplaza]"
+GENERATED_TAG = "[GENERADO POR CLAUDE · pendiente de validar]"
+PLACEHOLDER_VIDEO_TAG = "[PLACEHOLDER · pendiente de reemplazar]"
 FALLBACK_VIDEO_URL = "https://cdn.humangrowth.io/placeholder/no-video-available.mp4"
 PLACEHOLDER_DURATION_SECONDS = 30  # sin ffprobe/moviepy (sin deps nuevas) no hay duración real
 
@@ -142,7 +142,7 @@ def _build_video_specs(
 
 # ─────────────────────────── JSON real: unit 1 ───────────────────────────
 
-# Copia embebida de HG-P1-L1-001.json — usada si el Drive local de Andrés
+# Copia embebida de HG-P1-L1-001.json — usada si el Drive local
 # no está montado en esta máquina (CI, otro dev). Debe mantenerse en sync
 # con el JSON real si éste cambia (el script prioriza el archivo real
 # cuando lo encuentra, esto es solo fallback).
@@ -298,7 +298,7 @@ def _patch_missing_citation_urls(spec: dict[str, Any]) -> dict[str, Any]:
         else:
             log.warning(
                 "citation %r en %r tiene doi_or_url vacío y no hay URL conocida para parchear "
-                "— la unit no va a poder publicarse hasta que Andrés complete el campo en la fuente",
+                "— la unit no va a poder publicarse hasta que se complete el campo en la fuente",
                 citation.get("text"), spec.get("slug"),
             )
     return spec
@@ -312,7 +312,7 @@ def _load_unit_1_spec() -> tuple[dict[str, Any], Path | None]:
             log.info("cargando unit 1 desde JSON real: %s", json_path)
             text = json_path.read_text(encoding="utf-8")
             # El archivo de producción trae un caracter invisible suelto
-            # después del `}` de cierre (visto en el JSON real de Andrés) —
+            # después del `}` de cierre (visto en un JSON real) —
             # raw_decode parsea el primer objeto JSON válido e ignora
             # cualquier basura de más, en vez de que json.load reviente con
             # "Extra data".
@@ -328,7 +328,7 @@ def _load_unit_1_spec() -> tuple[dict[str, Any], Path | None]:
 # ─────────────────────────── Units 2 y 3: generadas por Claude ───────────────────────────
 # Misma estructura/reglas que HG_Guia_Diseno_Modulos_Templates.md. Citations
 # reales (Edmondson 1999, Sianoja et al. 2018) ya usadas y verificadas en el
-# seed de Fase 1 — reusadas acá, copy marcado como generado para que Andrés
+# seed de Fase 1 — reusadas acá, copy marcado como generado para que contenido
 # sepa que necesita validación editorial (no es contenido oficial del coach).
 
 _UNIT_2_FEEDBACK_DIRECTO: dict[str, Any] = {

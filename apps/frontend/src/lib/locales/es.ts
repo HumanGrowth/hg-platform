@@ -385,7 +385,7 @@ export const es = {
       title: "Qué mide cada dimensión.",
       body: "Qué evalúa cada pilar y cómo es su ruta de crecimiento. Sin jerga: la investigación completa vive en nuestro marco interno.",
     },
-    // TODO(Andrés): revisar/editar el copy de cada pilar post-merge (web-v3-08).
+    // TODO: revisar/editar el copy de cada pilar post-merge (web-v3-08).
     pillars: [
       {
         code: "P1", name: "Carrera e impacto", tag: "6 niveles",

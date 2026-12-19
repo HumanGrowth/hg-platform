@@ -9,7 +9,7 @@ Convención de naming del Drive: ``Dimensión-Nivel-Pilar-Número`` (``CP-L1-P2-
 La app usa códigos de career_path (``P1..P6``); este registro los puentea con las
 dimensiones Drive. Hoy solo hay contenido de la dimensión **CP (Carrera)** en la
 DB → todas las units publicadas viven bajo Carrera (P1); el resto de dimensiones
-quedan vacías hasta que Jorge las suba al Drive.
+quedan vacías hasta que su contenido se suba al Drive.
 """
 from __future__ import annotations
 

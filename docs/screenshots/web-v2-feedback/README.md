@@ -1,4 +1,4 @@
-# web-v2 · Jorge feedback · screenshots
+# web-v2 · feedback · screenshots
 
 Capturados con Chrome headless (`--screenshot`) contra `localhost:3000`, DS v2.
 

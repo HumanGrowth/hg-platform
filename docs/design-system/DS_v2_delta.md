@@ -282,7 +282,7 @@ Amber sobre cream tiene contraste inferior a orange sobre cream (~3.5:1 vs ~4.2:
 
 El DS trae `SKILL.md` con frontmatter `user-invocable: true`. Podría instalarse como skill en Cowork ("humangrowth-design") para que futuros prompts lo invoquen automáticamente.
 
-**Mi voto:** Sumar como skill user-installed en la carpeta `~/.claude/skills/` de Andrés + copiar al plugin `hg-plugin` si lo estamos armando. Sirve para que cualquier `/effort` o Cowork task futura tenga contexto del DS sin re-explicarlo.
+**Mi voto:** Sumar como skill user-installed en la carpeta `~/.claude/skills/` local + copiar al plugin `hg-plugin` si lo estamos armando. Sirve para que cualquier `/effort` o Cowork task futura tenga contexto del DS sin re-explicarlo.
 
 ---
 
